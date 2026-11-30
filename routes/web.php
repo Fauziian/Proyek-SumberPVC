@@ -1,14 +1,13 @@
 <?php
 
 use App\Http\Controllers\AbsensiController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 // Redirection root page ke login
 Route::get('/', function () {
@@ -17,24 +16,12 @@ Route::get('/', function () {
 
 // Middleware auth dan active untuk semua route terautentikasi
 Route::middleware(['auth', 'active'])->group(function () {
-    // Dashboard umum (accessible untuk semua role terautentikasi dan aktif)
-    Route::get('/dashboard', function (Request $request) {
-        return Inertia::render('RoleDashboard', [
-            'section' => 'general',
-            'title' => 'Dashboard Utama',
-            'role' => $request->user()->getRoleNames()->first() ?? $request->user()->role,
-        ]);
-    })->name('dashboard');
+    // TASK-024 — Dashboard utama dengan ringkasan dan grafik Recharts sesuai role
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Route terproteksi Role: admin (Spatie RoleMiddleware)
     Route::middleware(['role:admin'])->group(function () {
-        Route::get('/admin/dashboard', function () {
-            return Inertia::render('RoleDashboard', [
-                'section' => 'admin',
-                'title' => 'Area Administrator',
-                'role' => 'admin',
-            ]);
-        })->name('admin.dashboard');
+        Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
         // TASK-019 — Modul Admin: manajemen pengguna
         Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
@@ -65,13 +52,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Route terproteksi Role: hr (Spatie RoleMiddleware)
     Route::middleware(['role:hr'])->group(function () {
-        Route::get('/hr/dashboard', function () {
-            return Inertia::render('RoleDashboard', [
-                'section' => 'hr',
-                'title' => 'Area HR',
-                'role' => 'hr',
-            ]);
-        })->name('hr.dashboard');
+        Route::get('/hr/dashboard', [DashboardController::class, 'index'])->name('hr.dashboard');
 
         // TASK-020 — Modul HR: data master karyawan
         Route::get('/hr/employees', [KaryawanController::class, 'index'])->name('employees.index');
@@ -100,13 +81,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Route terproteksi Role: warehouse / Gudang (Spatie RoleMiddleware)
     Route::middleware(['role:warehouse'])->group(function () {
-        Route::get('/warehouse/dashboard', function () {
-            return Inertia::render('RoleDashboard', [
-                'section' => 'warehouse',
-                'title' => 'Area Gudang',
-                'role' => 'warehouse',
-            ]);
-        })->name('warehouse.dashboard');
+        Route::get('/warehouse/dashboard', [DashboardController::class, 'index'])->name('warehouse.dashboard');
 
         // TASK-022 — Modul Gudang: stok barang jadi tersedia
         Route::get('/stock/available', [StockController::class, 'index'])->name('stock.available');
