@@ -94,6 +94,9 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
     if (flash?.error) {
       toast.error(flash.error);
     }
+    if (flash?.info) {
+      toast.info(flash.info);
+    }
   }, [flash]);
 
   // Handle klik di luar user dropdown
@@ -173,6 +176,7 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
             {navItems.filter((item) => route().has(item.route)).map((item) => {
               // Cek active route
               const active = route().current(item.route) ||
+                             (item.id === "dashboard" && route().current("*.dashboard")) ||
                              (item.id === "employees" && route().current("employees.*")) ||
                              (item.id === "payroll" && route().current("payroll.*"));
               const Icon = item.icon;
