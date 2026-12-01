@@ -3,13 +3,13 @@ import { Head, router } from "@inertiajs/react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import SumberPvcLayout from "@/Layouts/SumberPvcLayout";
 import ProductVariantFields, { StockProduct } from "@/Components/ProductVariantFields";
+import { productLabel, todayWib } from "@/lib/format";
 
 interface Line { id_barang:number|string; tanggal:string; jumlah:number|string; keterangan:string }
 interface Props { transactions:any; barang_list:StockProduct[]; filters:{search?:string} }
 
 export default function Incoming({ transactions, barang_list, filters }: Props) {
-  const now = new Date();
-  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const today = todayWib();
   const empty = ():Line => ({ id_barang: barang_list[0]?.id || "", tanggal: today, jumlah: 1, keterangan: "" });
   const [search,setSearch] = useState(filters.search || "");
   const [lines,setLines] = useState<Line[]>([empty()]);
@@ -56,7 +56,7 @@ export default function Incoming({ transactions, barang_list, filters }: Props) 
     </form>
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <form onSubmit={e=>{e.preventDefault();router.get(route("stock.incoming"),{search},{preserveState:true})}} className="p-4 border-b relative max-w-sm"><Search size={14} className="absolute left-7 top-7 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari produk..." className="w-full pl-9 rounded-lg border-slate-200 text-xs"/></form>
-      <div className="overflow-x-auto"><table className="w-full text-xs"><thead className="bg-slate-50 text-slate-400 uppercase text-[10px]"><tr><th className="p-4 text-left">Transaksi</th><th className="p-4 text-left">Produk</th><th className="p-4 text-left">Tanggal</th><th className="p-4 text-left">Jumlah</th><th className="p-4 text-left">Keterangan</th></tr></thead><tbody className="divide-y">{transactions.data.map((t:any)=><tr key={t.id}><td className="p-4 font-mono">BM-{String(t.id).padStart(4,"0")}</td><td className="p-4 font-semibold">{t.barang_pvc.kategori} — {t.barang_pvc.jenis} — {t.barang_pvc.warna}</td><td className="p-4">{String(t.tanggal).slice(0,10)}</td><td className="p-4 font-bold text-green-600">+{t.jumlah} kodi</td><td className="p-4 text-slate-500">{t.keterangan||"-"}</td></tr>)}</tbody></table></div>
+      <div className="overflow-x-auto"><table className="w-full text-xs"><thead className="bg-slate-50 text-slate-400 uppercase text-[10px]"><tr><th className="p-4 text-left">Transaksi</th><th className="p-4 text-left">Produk</th><th className="p-4 text-left">Tanggal</th><th className="p-4 text-left">Jumlah</th><th className="p-4 text-left">Keterangan</th></tr></thead><tbody className="divide-y">{transactions.data.map((t:any)=><tr key={t.id}><td className="p-4 font-mono">BM-{String(t.id).padStart(4,"0")}</td><td className="p-4 font-semibold">{productLabel(t.barang_pvc)}{t.jenis_transaksi === "stok_awal" && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">STOK AWAL</span>}</td><td className="p-4">{String(t.tanggal).slice(0,10)}</td><td className="p-4 font-bold text-green-600">+{t.jumlah} kodi</td><td className="p-4 text-slate-500">{t.keterangan||"-"}</td></tr>)}</tbody></table></div>
     </div>
   </SumberPvcLayout>;
 }

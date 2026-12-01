@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -62,6 +63,23 @@ class BarangPvc extends Model
             return 'menipis';
         }
         return 'aman';
+    }
+
+    /**
+     * Filter produk berdasarkan status stok. Aturannya sama dengan
+     * getStatusStokAttribute() agar semua halaman memakai definisi yang sama.
+     */
+    public function scopeStatusStok(Builder $query, string $status): Builder
+    {
+        $menipis = 'stok_minimum * ' . self::THRESHOLD_MENIPIS_MULTIPLIER;
+
+        return match ($status) {
+            'kosong'  => $query->where('stok_saat_ini', 0),
+            'kritis'  => $query->where('stok_saat_ini', '>', 0)->whereColumn('stok_saat_ini', '<=', 'stok_minimum'),
+            'menipis' => $query->whereColumn('stok_saat_ini', '>', 'stok_minimum')->whereRaw("stok_saat_ini <= ({$menipis})"),
+            'aman'    => $query->whereRaw("stok_saat_ini > ({$menipis})"),
+            default   => $query,
+        };
     }
 
     // ─── Relationships ────────────────────────────────────────────────────────────

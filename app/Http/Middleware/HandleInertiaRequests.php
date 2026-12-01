@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\NotifikasiStok;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -46,6 +47,11 @@ class HandleInertiaRequests extends Middleware
                     'is_active' => $user->is_active,
                 ] : null,
             ],
+
+            // TASK-022 — Jumlah notifikasi stok kritis yang belum dibaca (badge menu Gudang)
+            'unread_notifications_count' => fn () => $user && $user->hasRole('warehouse')
+                ? NotifikasiStok::where('is_read', false)->count()
+                : 0,
 
             // Flash messages untuk toast notification
             'flash' => [

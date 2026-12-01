@@ -7,7 +7,7 @@ use App\Models\BarangMasuk;
 use App\Models\BarangKeluar;
 use App\Models\NotifikasiStok;
 use Illuminate\Support\Facades\DB;
-use Exception;
+use InvalidArgumentException;
 
 class StockService
 {
@@ -35,7 +35,7 @@ class StockService
     public function recordIncoming(array $data): BarangMasuk
     {
         return DB::transaction(function () use ($data) {
-            $barang = BarangPvc::findOrFail($data['id_barang']);
+            $barang = BarangPvc::lockForUpdate()->findOrFail($data['id_barang']);
 
             // Buat record transaksi barang masuk
             $masuk = BarangMasuk::create([
@@ -44,10 +44,15 @@ class StockService
                 'jumlah' => $data['jumlah'],
                 'pemasok' => $data['pemasok'] ?? null,
                 'keterangan' => $data['keterangan'] ?? null,
+                'jenis_transaksi' => $data['jenis_transaksi'] ?? BarangMasuk::JENIS_PRODUKSI,
             ]);
 
             // Update stok fisik (increment)
             $barang->increment('stok_saat_ini', $data['jumlah']);
+            $barang->refresh();
+
+            // Stok sudah kembali di atas minimum: notifikasi kritis lama tidak relevan lagi
+            $this->resolveNotificationsIfRecovered($barang);
 
             return $masuk;
         });
@@ -64,7 +69,7 @@ class StockService
 
             // Validasi apakah stok mencukupi
             if ($barang->stok_saat_ini < $data['jumlah']) {
-                throw new Exception("Stok tidak mencukupi. Stok saat ini: {$barang->stok_saat_ini} {$barang->satuan}, diminta: {$data['jumlah']} {$barang->satuan}.");
+                throw new InvalidArgumentException("Stok {$barang->nama_barang} ({$barang->kode_barang}) tidak mencukupi. Stok saat ini: {$barang->stok_saat_ini} {$barang->satuan}, diminta: {$data['jumlah']} {$barang->satuan}.");
             }
 
             // Buat record transaksi barang keluar
@@ -113,5 +118,17 @@ class StockService
         }
 
         return null;
+    }
+
+    /**
+     * Tandai notifikasi kritis produk sebagai terbaca bila stok sudah di atas minimum.
+     */
+    public function resolveNotificationsIfRecovered(BarangPvc $barang): void
+    {
+        if ($barang->stok_saat_ini > $barang->stok_minimum) {
+            NotifikasiStok::where('id_barang', $barang->id)
+                ->where('is_read', false)
+                ->update(['is_read' => true]);
+        }
     }
 }

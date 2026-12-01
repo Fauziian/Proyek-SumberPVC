@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
-use Exception;
 use Carbon\Carbon;
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -67,15 +66,9 @@ class StockController extends Controller
             });
         }
 
-        // Filter status stok (kosong, menipis, aman)
+        // Filter status stok (kosong, kritis, menipis, aman) memakai aturan yang sama dengan model
         if ($status = $request->input('status')) {
-            if ($status === 'kosong') {
-                $query->where('stok_saat_ini', 0);
-            } elseif ($status === 'menipis') {
-                $query->whereRaw('stok_saat_ini > 0 AND stok_saat_ini <= (stok_minimum * 1.3)');
-            } elseif ($status === 'aman') {
-                $query->whereRaw('stok_saat_ini > (stok_minimum * 1.3)');
-            }
+            $query->statusStok($status);
         }
 
         if ($kategori = $request->input('kategori')) {
@@ -134,10 +127,12 @@ class StockController extends Controller
         $item = BarangPvc::create($validated);
 
         if ($item->stok_saat_ini > 0) {
+            // Dicatat sebagai stok awal, bukan hasil cetak, agar laporan produksi tidak menggelembung.
             BarangMasuk::create([
                 'id_barang' => $item->id,
                 'tanggal' => now()->toDateString(),
                 'jumlah' => $item->stok_saat_ini,
+                'jenis_transaksi' => BarangMasuk::JENIS_STOK_AWAL,
                 'keterangan' => 'Stok awal sistem',
             ]);
         }
@@ -168,6 +163,7 @@ class StockController extends Controller
         $item->update($validated);
 
         $this->stockService->checkAndNotifyStock($item);
+        $this->stockService->resolveNotificationsIfRecovered($item);
 
         return redirect()->back()->with('success', 'Data produk berhasil diperbarui.');
     }

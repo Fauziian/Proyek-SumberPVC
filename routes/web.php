@@ -95,6 +95,22 @@ Route::middleware(['auth', 'active'])->group(function () {
                 'role' => 'warehouse',
             ]);
         })->name('warehouse.dashboard');
+
+        // TASK-022 — Modul Gudang: stok barang jadi tersedia
+        Route::get('/stock/available', [StockController::class, 'index'])->name('stock.available');
+
+        // TASK-022 — Modul Gudang: transaksi barang masuk (hasil cetak harian)
+        Route::get('/stock/incoming', [StockController::class, 'incoming'])->name('stock.incoming');
+        Route::post('/stock/incoming', [StockController::class, 'storeIncoming'])->name('stock.incoming.store');
+
+        // TASK-022 — Modul Gudang: transaksi barang keluar (pengiriman ke pelanggan)
+        Route::get('/stock/outgoing', [StockController::class, 'outgoing'])->name('stock.outgoing');
+        Route::post('/stock/outgoing', [StockController::class, 'storeOutgoing'])->name('stock.outgoing.store');
+
+        // TASK-022 — Modul Gudang: alert stok kritis
+        Route::get('/stock/notifications', [StockController::class, 'notifications'])->name('stock.notifications');
+        Route::put('/stock/notifications/{notification}/read', [StockController::class, 'markAsRead'])->name('stock.notifications.read');
+        Route::post('/stock/notifications/read-all', [StockController::class, 'readAllNotifications'])->name('stock.notifications.read-all');
     });
 });
 
