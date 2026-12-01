@@ -3,6 +3,7 @@
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -54,6 +55,12 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         // TASK-020 — Admin hanya melihat data karyawan (tanpa tambah/ubah/hapus)
         Route::get('/admin/employees', [KaryawanController::class, 'index'])->name('admin.employees');
+
+        // TASK-023 — Modul Laporan (Admin): rekap absensi PDF, payroll Excel, mutasi stok Excel
+        Route::get('/admin/reports', [ReportController::class, 'index'])->name('admin.reports');
+        Route::get('/admin/reports/attendance/pdf', [ReportController::class, 'downloadAttendancePdf'])->name('admin.reports.attendance.pdf');
+        Route::get('/admin/reports/payroll/excel', [ReportController::class, 'exportPayrollExcel'])->name('admin.reports.payroll.excel');
+        Route::get('/admin/reports/stock/excel', [ReportController::class, 'exportStockExcel'])->name('admin.reports.stock.excel');
     });
 
     // Route terproteksi Role: hr (Spatie RoleMiddleware)
@@ -84,6 +91,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/hr/payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
         Route::put('/hr/payroll/{payroll}/finalize', [PayrollController::class, 'finalize'])->name('payroll.finalize');
         Route::get('/hr/payroll/{payroll}/pdf', [PayrollController::class, 'downloadPdf'])->name('payroll.pdf');
+
+        // TASK-023 — Modul Laporan (HR/Keuangan): rekap absensi PDF dan payroll Excel
+        Route::get('/hr/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/hr/reports/attendance/pdf', [ReportController::class, 'downloadAttendancePdf'])->name('reports.attendance.pdf');
+        Route::get('/hr/reports/payroll/excel', [ReportController::class, 'exportPayrollExcel'])->name('reports.payroll.excel');
     });
 
     // Route terproteksi Role: warehouse / Gudang (Spatie RoleMiddleware)
@@ -111,6 +123,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/stock/notifications', [StockController::class, 'notifications'])->name('stock.notifications');
         Route::put('/stock/notifications/{notification}/read', [StockController::class, 'markAsRead'])->name('stock.notifications.read');
         Route::post('/stock/notifications/read-all', [StockController::class, 'readAllNotifications'])->name('stock.notifications.read-all');
+
+        // TASK-023 — Modul Laporan (Gudang): mutasi stok mingguan/bulanan, ekspor Excel dan PDF
+        Route::get('/stock/weekly-report', [StockController::class, 'weeklyReport'])->name('stock.weekly-report');
+        Route::get('/stock/report/excel', [StockController::class, 'exportStockReportExcel'])->name('stock.report.excel');
+        Route::get('/stock/report/pdf', [StockController::class, 'exportStockReportPdf'])->name('stock.report.pdf');
     });
 });
 

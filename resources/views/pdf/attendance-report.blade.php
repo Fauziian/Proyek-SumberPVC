@@ -97,9 +97,9 @@
                 <th style="width: 30%;">Nama Karyawan</th>
                 <th style="width: 25%;">Jabatan</th>
                 <th style="width: 10%; text-align: center;">Hadir Normal</th>
-                <th style="width: 10%; text-align: center;">Jam Lebih</th>
                 <th style="width: 10%; text-align: center;">Lembur</th>
                 <th style="width: 10%; text-align: center;">Setengah Hari</th>
+                <th style="width: 10%; text-align: center;">Belum Pulang</th>
             </tr>
         </thead>
         <tbody>
@@ -109,9 +109,9 @@
                     <td>{{ $r['nama'] }}</td>
                     <td>{{ $r['jabatan'] }}</td>
                     <td class="center-cell">{{ $r['penuh'] }}</td>
-                    <td class="center-cell">{{ $r['jam_lebih'] }}</td>
                     <td class="center-cell">{{ $r['lembur'] }}</td>
                     <td class="center-cell">{{ $r['setengah_hari'] }}</td>
+                    <td class="center-cell">{{ $r['belum_pulang'] }}</td>
                 </tr>
             @endforeach
         </tbody>

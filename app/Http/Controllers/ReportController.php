@@ -91,13 +91,16 @@ class ReportController extends Controller
             $rowNum++;
         }
 
-        // Total
-        $sheet->setCellValue('D' . $rowNum, 'TOTAL');
-        $sheet->setCellValue('F' . $rowNum, "=SUM(F5:F" . ($rowNum - 1) . ")");
-        $sheet->setCellValue('G' . $rowNum, "=SUM(G5:G" . ($rowNum - 1) . ")");
-        $sheet->setCellValue('H' . $rowNum, "=SUM(H5:H" . ($rowNum - 1) . ")");
-        $sheet->setCellValue('I' . $rowNum, "=SUM(I5:I" . ($rowNum - 1) . ")");
-        $sheet->setCellValue('J' . $rowNum, "=SUM(J5:J" . ($rowNum - 1) . ")");
+        // Total (rumus SUM hanya bila ada data agar tidak menghasilkan rentang terbalik)
+        if ($payroll->isEmpty()) {
+            $sheet->setCellValue('A5', 'Belum ada slip gaji pada periode ini.');
+            $sheet->mergeCells('A5:J5');
+        } else {
+            $sheet->setCellValue('D' . $rowNum, 'TOTAL');
+            foreach (['F', 'G', 'H', 'I', 'J'] as $col) {
+                $sheet->setCellValue($col . $rowNum, "=SUM({$col}5:{$col}" . ($rowNum - 1) . ")");
+            }
+        }
 
         $writer = new Xlsx($spreadsheet);
 
@@ -123,7 +126,8 @@ class ReportController extends Controller
         $barangs = BarangPvc::all();
 
         // Optimasi: Agregasi mutasi tanpa query berulang (N+1)
-        $incomingTotals = BarangMasuk::whereYear('tanggal', substr($bulan, 0, 4))
+        $incomingTotals = BarangMasuk::produksi()
+            ->whereYear('tanggal', substr($bulan, 0, 4))
             ->whereMonth('tanggal', substr($bulan, 5, 2))
             ->groupBy('id_barang')
             ->selectRaw('id_barang, SUM(jumlah) as total')
@@ -196,20 +200,26 @@ class ReportController extends Controller
             })
             ->get();
 
+        // Ambil seluruh absensi bulan ini sekali saja (hindari query per karyawan)
+        $absensiBulan = Absensi::whereIn('id_karyawan', $karyawans->pluck('id'))
+            ->whereYear('tanggal', substr($bulan, 0, 4))
+            ->whereMonth('tanggal', substr($bulan, 5, 2))
+            ->get()
+            ->groupBy('id_karyawan');
+
         $rekap = [];
-        foreach ($karyawans as $emp) {
-            $abs = Absensi::where('id_karyawan', $emp->id)
-                ->whereYear('tanggal', substr($bulan, 0, 4))
-                ->whereMonth('tanggal', substr($bulan, 5, 2))
-                ->get();
+        foreach ($karyawans->sortBy('nama') as $emp) {
+            $abs = $absensiBulan->get($emp->id, collect());
+            // Status baru final setelah jam pulang dicatat; absensi terbuka dihitung terpisah.
+            $selesai = $abs->where('sudah_pulang', true);
 
             $rekap[] = [
                 'nama' => $emp->nama,
                 'jabatan' => $emp->jabatan,
-                'penuh' => $abs->where('status_kehadiran', 'Penuh')->count(),
-                'jam_lebih' => $abs->where('status_kehadiran', 'Jam Lebih')->count(),
-                'lembur' => $abs->where('status_kehadiran', 'Lembur')->count(),
-                'setengah_hari' => $abs->where('status_kehadiran', 'Setengah Hari')->count(),
+                'penuh' => $selesai->where('status_kehadiran', 'Penuh')->count(),
+                'lembur' => $selesai->where('status_kehadiran', 'Lembur')->count(),
+                'setengah_hari' => $selesai->where('status_kehadiran', 'Setengah Hari')->count(),
+                'belum_pulang' => $abs->where('sudah_pulang', false)->count(),
                 'total_hadir' => $abs->count(),
             ];
         }

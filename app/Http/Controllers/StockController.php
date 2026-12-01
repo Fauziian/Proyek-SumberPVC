@@ -390,7 +390,7 @@ class StockController extends Controller
         $start = $type === 'monthly' ? $date->copy()->startOfMonth() : $date->copy()->startOfWeek(Carbon::MONDAY);
         $end = $type === 'monthly' ? $date->copy()->endOfMonth() : $date->copy()->endOfWeek(Carbon::SUNDAY);
 
-        $incoming = BarangMasuk::query()
+        $incoming = BarangMasuk::produksi()
             ->whereDate('tanggal', '>=', $start->toDateString())
             ->whereDate('tanggal', '<=', $end->toDateString())
             ->selectRaw('id_barang, SUM(jumlah) as total')
