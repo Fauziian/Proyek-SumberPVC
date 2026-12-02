@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:00:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="UseCase_05_Pimpinan_KepalaGudang_baru" name="UseCase_05_Pimpinan_KepalaGudang_baru">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Sistem Informasi Sumber PVC — Kepala Gudang &amp; Pimpinan" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=1;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="710" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="kg" value="Kepala Gudang" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="110" width="50" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="pm" value="Pimpinan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="340" width="50" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="k_kor" value="Periksa &amp; Putuskan Koreksi Stok" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="70" width="205" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ttd" value="Unggah Foto Tanda Tangan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="175" width="220" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="k_fw" value="Teruskan Koreksi Hilang / Rusak" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="70" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_stk" value="Lihat Stok Barang Jadi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="165" width="205" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rep" value="Lihat &amp; Unduh Laporan Gudang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="225" width="205" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pdf" value="Unduh PDF Pengesahan &amp; Harian" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="285" width="205" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_acc" value="Sahkan Barang Masuk &amp; Keluar" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="360" width="205" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p_kor" value="Putuskan Akhir Koreksi Hilang / Rusak" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="265" y="425" width="205" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p_rej" value="Tolak Pengajuan Mutasi Stok" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="425" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ek1" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="kg" target="k_kor">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ek2" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="kg" target="s_stk">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ek3" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="kg" target="s_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ek4" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="kg" target="s_pdf">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ep1" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pm" target="s_stk">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ep2" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pm" target="s_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ep3" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pm" target="s_pdf">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ep4" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pm" target="p_acc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ep5" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pm" target="p_kor">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rk1" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_kor" target="k_ttd">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rk2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_fw" target="k_kor">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp1" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_acc" target="k_ttd">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_rej" target="p_acc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_rej" target="p_kor">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

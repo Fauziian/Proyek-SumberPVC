@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:28:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="Wireframe_16_DetailPengesahan_baru" name="Wireframe_16_DetailPengesahan_baru">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="15" y="15" width="1170" height="630" as="geometry" />
+        </mxCell>
+        <mxCell id="sb" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;strokeWidth=1.2;" vertex="1" parent="1">
+              <mxGeometry x="15" y="15" width="210" height="630" as="geometry" />
+            </mxCell>
+        <mxCell id="brand" value="SUMBER PVC" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1e293b;fontFamily=Arial;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+              <mxGeometry x="25" y="30" width="190" height="40" as="geometry" />
+            </mxCell>
+        <mxCell id="nav_0" value="Dashboard" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+                  <mxGeometry x="30" y="95" width="180" height="38" as="geometry" />
+                </mxCell>
+        <mxCell id="nav_1" value="Stok Tersedia" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+                  <mxGeometry x="30" y="143" width="180" height="38" as="geometry" />
+                </mxCell>
+        <mxCell id="nav_2" value="Pengesahan Stok" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+                  <mxGeometry x="30" y="191" width="180" height="38" as="geometry" />
+                </mxCell>
+        <mxCell id="nav_3" value="Laporan" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+                  <mxGeometry x="30" y="239" width="180" height="38" as="geometry" />
+                </mxCell>
+        <mxCell id="hdr" value="Rincian Pengajuan &amp; Pengesahan Stok" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;fontColor=#1e293b;fontFamily=Arial;fontSize=19;fontStyle=1;align=left;spacingLeft=26;" vertex="1" parent="1">
+              <mxGeometry x="225" y="15" width="960" height="68" as="geometry" />
+            </mxCell>
+        <mxCell id="w_1" value="Nomor: MS-000001  |  Jenis: Barang Masuk / Keluar / Koreksi  |  Status: Menunggu Pimpinan" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;fontColor=#1e293b;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="102" width="890" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="w_2" value="Varian Produk &amp; Ukuran" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+              <mxGeometry x="260.0" y="212" width="222.5" height="36" as="geometry" />
+            </mxCell>
+        <mxCell id="w_3" value="Warna / Merek" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+              <mxGeometry x="482.5" y="212" width="222.5" height="36" as="geometry" />
+            </mxCell>
+        <mxCell id="w_4" value="Jumlah (Kodi)" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+              <mxGeometry x="705.0" y="212" width="222.5" height="36" as="geometry" />
+            </mxCell>
+        <mxCell id="w_5" value="Saldo Saat Ini" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+              <mxGeometry x="927.5" y="212" width="222.5" height="36" as="geometry" />
+            </mxCell>
+        <mxCell id="w_6" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="260.0" y="248" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_7" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="482.5" y="248" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_8" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="705.0" y="248" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_9" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="927.5" y="248" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_10" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;" vertex="1" parent="1">
+                  <mxGeometry x="260.0" y="282" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_11" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;" vertex="1" parent="1">
+                  <mxGeometry x="482.5" y="282" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_12" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;" vertex="1" parent="1">
+                  <mxGeometry x="705.0" y="282" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_13" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;" vertex="1" parent="1">
+                  <mxGeometry x="927.5" y="282" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_14" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="260.0" y="316" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_15" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="482.5" y="316" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_16" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="705.0" y="316" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_17" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;" vertex="1" parent="1">
+                  <mxGeometry x="927.5" y="316" width="222.5" height="34" as="geometry" />
+                </mxCell>
+        <mxCell id="w_18" value="Foto Bukti Pengaju + Foto Kepala Gudang" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;fontColor=#1e293b;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="368" width="420" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="w_19" value="[Pratinjau Foto Bukti Transaksi / Fisik]" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=12.5;fontStyle=0;align=center;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="285" y="415" width="370" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="w_20" value="Panel Pengesahan Pimpinan / Kepala" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;fontColor=#1e293b;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="700" y="368" width="450" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="w_21" value="Unggah Foto Tanda Tangan Basah (Wajib)" style="text;html=0;align=left;verticalAlign=bottom;strokeColor=none;fillColor=none;fontColor=#475569;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="405" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w_22" value="Pilih file gambar..." style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#64748b;fontFamily=Arial;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="428" width="410" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="w_23" value="Sahkan Pengajuan" style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="720" y="485" width="195" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="w_24" value="Tolak (+ Alasan)" style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="935" y="485" width="195" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="w_25" value="Unduh Lembar Pengesahan / Pemeriksaan (PDF)" style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="720" y="538" width="410" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

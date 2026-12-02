@@ -1,0 +1,171 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:10:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="Sequence_07_BarangMasuk_rev" name="Sequence_07_BarangMasuk_rev">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1012" pageHeight="740" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sequence Diagram Pengajuan Barang Masuk" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="972" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="box_g" value="&lt;&lt;actor&gt;&gt; Staf Gudang" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="55" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_g" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="105" as="sourcePoint" />
+            <mxPoint x="95" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_v" value="Stock/Incoming.tsx" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="210.0" y="55" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_v" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="105" as="sourcePoint" />
+            <mxPoint x="290" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_c" value="StockController" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="405.0" y="55" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_c" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="105" as="sourcePoint" />
+            <mxPoint x="480" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_s" value="StockApprovalService" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="602.5" y="55" width="175" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_s" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="105" as="sourcePoint" />
+            <mxPoint x="690" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_m" value="PengajuanStok &amp;
+Storage / DB" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="817.5" y="55" width="165" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_m" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="900" y="105" as="sourcePoint" />
+            <mxPoint x="900" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_1" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="285" y="135" width="10" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="m_2" value="Pilih varian uk. 35–43, jumlah &amp; foto" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="145" as="sourcePoint" />
+            <mxPoint x="285" y="145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_3" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="475" y="165" width="10" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="m_4" value="POST /stock/incoming" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="172" as="sourcePoint" />
+            <mxPoint x="475" y="172" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm_5" value="Validasi item aktif, foto &amp; tanggal" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;spacingLeft=6;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="485" y="188" as="sourcePoint" />
+            <mxPoint x="485" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="540" y="188" />
+              <mxPoint x="540" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_6" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="25" y="240" width="960" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="frl_7" value="alt [data dan foto valid]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="27" y="242" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="frs_8" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=5 4;" edge="1" parent="1">
+                  <mxGeometry relative="1" as="geometry">
+                    <mxPoint x="25" y="535" as="sourcePoint" />
+                    <mxPoint x="985" y="535" as="targetPoint" />
+                  </mxGeometry>
+                </mxCell>
+        <mxCell id="frsc_9" value="[data atau foto tidak valid]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+                      <mxGeometry x="27" y="537" width="420" height="22" as="geometry" />
+                    </mxCell>
+        <mxCell id="act_10" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="685" y="275" width="10" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="m_11" value="submit(user, 'masuk', items, foto)" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="285" as="sourcePoint" />
+            <mxPoint x="685" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_12" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="895" y="305" width="10" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="m_13" value="Cek varian aktif &amp; simpan foto bukti" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="315" as="sourcePoint" />
+            <mxPoint x="895" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" value="Snapshot varian &amp; path foto" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="895" y="350" as="sourcePoint" />
+            <mxPoint x="695" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_15" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="895" y="375" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m_16" value="INSERT pengajuan_stok (menunggu_pimpinan)" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="385" as="sourcePoint" />
+            <mxPoint x="895" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" value="MS-XXXXXX tersimpan (stok tetap)" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="895" y="412" as="sourcePoint" />
+            <mxPoint x="695" y="412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_18" value="Objek PengajuanStok" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="442" as="sourcePoint" />
+            <mxPoint x="485" y="442" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_19" value="Redirect ke rincian pengajuan" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="475" y="475" as="sourcePoint" />
+            <mxPoint x="295" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_20" value="Tampilkan status Menunggu Pimpinan" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="500" as="sourcePoint" />
+            <mxPoint x="100" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" value="Kembalikan error validasi" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="475" y="585" as="sourcePoint" />
+            <mxPoint x="295" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_22" value="Tampilkan pesan kesalahan" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="620" as="sourcePoint" />
+            <mxPoint x="100" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

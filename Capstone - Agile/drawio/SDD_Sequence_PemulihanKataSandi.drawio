@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T00:00:00Z" agent="Antigravity" version="24.0.0">
+  <diagram id="d1" name="SDD Sequence Pemulihan Kata Sandi">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c3" value="Sequence Diagram Pemulihan Kata Sandi dengan Kode Admin" style="text;html=1;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="30" y="15" width="920" height="28" as="geometry"/></mxCell>
+        <mxCell id="c4" value="«actor»&lt;br&gt;Pengguna" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="45" y="55" width="150" height="52" as="geometry"/></mxCell>
+        <mxCell id="c5" value="" style="text;html=1;" vertex="1" parent="1"><mxGeometry x="116" y="460" width="8" height="8" as="geometry"/></mxCell>
+        <mxCell id="c6" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="c4" target="c5"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c7" value="ForgotPassword.tsx&lt;br&gt;(View)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="225" y="55" width="150" height="52" as="geometry"/></mxCell>
+        <mxCell id="c8" value="" style="text;html=1;" vertex="1" parent="1"><mxGeometry x="296" y="460" width="8" height="8" as="geometry"/></mxCell>
+        <mxCell id="c9" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="c7" target="c8"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c10" value="RecoveryPasswordController&lt;br&gt;(Controller)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="405" y="55" width="150" height="52" as="geometry"/></mxCell>
+        <mxCell id="c11" value="" style="text;html=1;" vertex="1" parent="1"><mxGeometry x="476" y="460" width="8" height="8" as="geometry"/></mxCell>
+        <mxCell id="c12" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="c10" target="c11"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c13" value="AccountRecovery&lt;br&gt;(Service)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="605" y="55" width="150" height="52" as="geometry"/></mxCell>
+        <mxCell id="c14" value="" style="text;html=1;" vertex="1" parent="1"><mxGeometry x="676" y="460" width="8" height="8" as="geometry"/></mxCell>
+        <mxCell id="c15" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="c13" target="c14"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c16" value="account_recovery_codes&lt;br&gt;&amp; users (DB)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="795" y="55" width="150" height="52" as="geometry"/></mxCell>
+        <mxCell id="c17" value="" style="text;html=1;" vertex="1" parent="1"><mxGeometry x="866" y="460" width="8" height="8" as="geometry"/></mxCell>
+        <mxCell id="c18" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="c16" target="c17"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c19" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="117" y="145" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c20" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="297" y="145" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c21" value="1. Isi username, kode 32-hex, sandi baru" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" edge="1" parent="1" source="c19" target="c20"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c22" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="297" y="198" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c23" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="477" y="198" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c24" value="2. POST /lupa-kata-sandi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" edge="1" parent="1" source="c22" target="c23"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c25" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="477" y="252" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c26" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="677" y="252" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c27" value="3. reset(username, code, password)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" edge="1" parent="1" source="c25" target="c26"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c28" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="677" y="306" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c29" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="867" y="306" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c30" value="4. Cek HMAC digest &amp; expires_at" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" edge="1" parent="1" source="c28" target="c29"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c31" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="867" y="360" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c32" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="677" y="360" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c33" value="5. Update sandi &amp; hapus kode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="c31" target="c32"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c34" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="477" y="418" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c35" value="" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="117" y="418" width="6" height="6" as="geometry"/></mxCell>
+        <mxCell id="c36" value="6. Redirect /login (sukses)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=10;strokeColor=#000000;strokeWidth=2;fontColor=#000000;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="c34" target="c35"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

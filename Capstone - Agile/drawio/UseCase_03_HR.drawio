@@ -1,0 +1,154 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:00:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="UseCase_03_HR_rev" name="UseCase_03_HR_rev">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="970" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Sistem Informasi Sumber PVC — HR / Keuangan" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=1;strokeWidth=2;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="210" y="20" width="740" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="hr" value="HR / Keuangan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="360" width="50" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="h_emp" value="Kelola Data Karyawan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="110" width="175" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_e1" value="Tambah Karyawan Baru" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="55" width="185" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_e1a" value="Tautkan Akun Sistem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="55" width="145" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_e2" value="Ubah Data Karyawan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="100" width="185" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_e3" value="Hapus / Nonaktifkan Karyawan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="145" width="185" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_att" value="Pencatatan Kehadiran Harian" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="255" width="175" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a1" value="Catat Jam Masuk (Check-in)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="195" width="200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a2" value="Catat Jam Pulang (Check-out)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="240" width="200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a3" value="Hapus Data Absensi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="285" width="200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a4" value="Hitung Jam Normal &amp; Lembur" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_exc" value="Kelola Ketidakhadiran" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="430" width="175" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_x1" value="Catat Izin, Sakit &amp; Tanpa Ket." style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="380" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_x2" value="Verifikasi / Batalkan Catatan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="425" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_x3" value="Atur Aturan Absensi &amp; Jatah Izin" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="470" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_pay" value="Hitung &amp; Finalisasi Gaji" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="575" width="175" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_p1" value="Ambil Acuan Tarif Parameter" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="520" width="210" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_p2" value="Hitung Gaji Per Periode" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="565" width="210" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_p3" value="Finalisasi Slip Gaji" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="610" width="210" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_slip" value="Lihat Detail &amp; Unduh Slip Gaji PDF" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="650" width="195" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_rep" value="Lihat &amp; Unduh Laporan HR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="245" y="745" width="175" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="h_r1" value="Unduh Rekap Kehadiran PDF" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="690" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_r2" value="Unduh Laporan Gaji Excel (2 Sheet)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="735" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h_r3" value="Unduh Laporan Stok Excel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="780" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="eh1" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_emp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="eh2" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_att">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="eh3" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_exc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="eh4" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_pay">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="eh5" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_slip">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="eh6" value="" style="endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hr" target="h_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="re1" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_e1" target="h_emp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="re1a" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_e1a" target="h_e1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="re2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_e2" target="h_emp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="re3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_e3" target="h_emp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ra1" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_a1" target="h_att">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ra2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_a2" target="h_att">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ra3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_a3" target="h_att">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="ra4" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_att" target="h_a4">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rx1" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_x1" target="h_exc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rx2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_x2" target="h_exc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rx3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_x3" target="h_exc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp1" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_pay" target="h_p1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp2" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_pay" target="h_p2">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rp3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_p3" target="h_pay">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rr1" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_r1" target="h_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rr2" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_r2" target="h_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="rr3" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="h_r3" target="h_rep">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

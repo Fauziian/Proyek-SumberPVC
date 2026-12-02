@@ -1,0 +1,1296 @@
+================ Charter: Project_Charter_SumberPVC_Agile.docx ================
+Paragraphs: 4 | Tables: 1 | Sections: 1
+Top styles: [('Normal', 4)]
+  Sec0: orient=PORTRAIT (0) w=7556500 h=10693400 hdr='' ftr=''
+--- HEADINGS ---
+  P   0 [Normal]: LAMPIRAN 1
+Embedded blip paragraphs: 0 | Field instructions: []
+Captions/Gambar/Tabel markers (0):
+--- TABLES (1) ---
+  T00: 16x2 hdr=['Nama Proyek Capstone', 'Sistem Informasi Operasional pada S']
+--- STALE / AGILE SWEEP ---
+  Pattern [waterfall_seq]: 4 hits
+    - P3: Petunjuk Pengisian: Dokumen Project Charter diselesaikan pada Minggu ke-3. Dokumen ini menjadi kontrak awal ya
+    - T0R5: Metodologi Pengembangan | Agile Software Development dengan kerangka kerja Scrum, menggantikan pendekatan beru
+    - T0R11: Manajemen Perubahan Kebutuhan | Ruang lingkup tidak dibekukan dan tidak ada pembekuan setelah dokumen kebutuha
+    - T0R14: Batasan Realistis (Realistic Constraints) | •  Waktu : Tuntas dalam enam Sprint iteratif-inkremental sepanjang
+  Pattern [old_roles]: 3 hits
+    - T0R8: Tujuan Proyek (SMART Objectives) | 1. Specific — Mengembangkan lanjut purwarupa hasil Kerja Praktik menjadi si
+    - T0R12: Ruang Lingkup Pekerjaan (In-Scope) | 1. Penyempurnaan purwarupa hasil Kerja Praktik: audit kode dan basis data
+    - T0R13: Batasan Di Luar Lingkup (Out-of-Scope) | 1. Pengelolaan stok bahan baku mentah (bijih plastik PVC); modul guda
+  Pattern [old_db_ent]: 1 hits
+    - T0R12: Ruang Lingkup Pekerjaan (In-Scope) | 1. Penyempurnaan purwarupa hasil Kerja Praktik: audit kode dan basis data
+  Pattern [old_kp_refs]: 5 hits
+    - T0R6: Susunan Tim Pengembang | Nama tim: OUTSOLERS (Kelompok 17). Total beban 584 jam pada 45 paket kerja, dari kapa
+    - T0R7: Latar Belakang Masalah (Problem Statement) | Sumber PVC menjalankan seluruh tata kelola operasionalnya secara 
+    - T0R8: Tujuan Proyek (SMART Objectives) | 1. Specific — Mengembangkan lanjut purwarupa hasil Kerja Praktik menjadi si
+    - T0R12: Ruang Lingkup Pekerjaan (In-Scope) | 1. Penyempurnaan purwarupa hasil Kerja Praktik: audit kode dan basis data
+    - T0R14: Batasan Realistis (Realistic Constraints) | •  Waktu : Tuntas dalam enam Sprint iteratif-inkremental sepanjang
+  Pattern [sprint_count]: 3 hits
+    - T0R5: Metodologi Pengembangan | Agile Software Development dengan kerangka kerja Scrum, menggantikan pendekatan beru
+    - T0R8: Tujuan Proyek (SMART Objectives) | 1. Specific — Mengembangkan lanjut purwarupa hasil Kerja Praktik menjadi si
+    - T0R14: Batasan Realistis (Realistic Constraints) | •  Waktu : Tuntas dalam enam Sprint iteratif-inkremental sepanjang
+  IDs KF (0): [] (max=-)
+  IDs KNF (0): [] (max=-)
+  IDs UC (0): [] (max=-)
+  IDs BR (0): [] (max=-)
+  IDs SP (0): [] (max=-)
+  IDs WP (0): [] (max=-)
+================ WBS: WBS Sumber PVC Berbasis Sprint.docx ================
+Paragraphs: 6 | Tables: 2 | Sections: 1
+Top styles: [('Normal', 5), ('Title', 1)]
+  Sec0: orient=PORTRAIT (0) w=7556500 h=10693400 hdr='' ftr=''
+--- HEADINGS ---
+  P   0 [Normal]: LAMPIRAN 2
+Embedded blip paragraphs: 0 | Field instructions: []
+Captions/Gambar/Tabel markers (0):
+--- TABLES (2) ---
+  T00: 54x6 hdr=['Kode WBS Sprint ID', 'Nama Paket Kerja / Aktivitas', 'Estimasi Waktu', 'Person In Charge (PIC)', 'Dependensi tugas atau baseline', 'Luaran / Deliverable']
+  T01: 53x14 hdr=['Kode', 'Paket Kerja / Aktivitas', 'Mulai', 'Selesai', 'SP-01 19/10', 'SP-02 26/10', 'SP-03 02/11', 'SP-04 09/11', 'SP-05 16/11', 'SP-06 23/11', 'SP-07 30/11', 'SP-08 07/12', 'SP-09 14/12', 'SP-10 21/12']
+--- STALE / AGILE SWEEP ---
+  Pattern [waterfall_seq]: 10 hits
+    - T0R21: 3.8 SP-03 | Manajemen proyek: pemantauan progres & penyiapan sign-off Fase F3 | 6 Jam | Rifqi Fauzi Anwar | - 
+    - T0R35: 4.12 SP-04 | Manajemen proyek: koordinasi mingguan & penyiapan sign-off Fase F4 | 12 Jam | Rifqi Fauzi Anwar |
+    - T0R43: 5.7 SP-08 | Manajemen proyek: pemantauan pengujian & penyiapan sign-off Fase F5 | 6 Jam | Rifqi Fauzi Anwar | 
+    - T0R48: 6.4 SP-09 | Manajemen proyek: verifikasi deployment & penyiapan sign-off Fase F6 | 4 Jam | Rifqi Fauzi Anwar |
+    - T0R51: 7.2 SP-10 | Penyusunan Berita Acara Serah Terima (BAST) & finalisasi Laporan Kerja Praktik | 16 Jam | Rifqi Fa
+    - T1R21: 3.8 | Manajemen proyek: pemantauan progres & penyiapan sign-off Fase F3 | 02/11 | 10/11 |  |  |  |  |  |  |  |
+    - T1R35: 4.12 | Manajemen proyek: koordinasi mingguan & penyiapan sign-off Fase F4 | 11/11 | 08/12 |  |  |  |  |  |  | 
+    - T1R43: 5.7 | Manajemen proyek: pemantauan pengujian & penyiapan sign-off Fase F5 | 09/12 | 15/12 |  |  |  |  |  |  | 
+    - T1R48: 6.4 | Manajemen proyek: verifikasi deployment & penyiapan sign-off Fase F6 | 18/12 | 18/12 |  |  |  |  |  |  |
+    - T1R51: 7.2 | Penyusunan Berita Acara Serah Terima (BAST) & finalisasi Laporan Kerja Praktik | 23/12 | 25/12 |  |  |  
+  Pattern [old_roles]: 3 hits
+    - T0R9: 2.2 SP-02 | Pemodelan sistem dengan Use Case Diagram dan spesifikasi skenario use case | 12 Jam | Rizky Ramadh
+    - T0R47: 6.3 SP-09 | Penyusunan materi pelatihan operator Admin, HR, dan Gudang | 8 Jam | Rizky Ramadhan | 6.2 | Materi
+    - T1R47: 6.3 | Penyusunan materi pelatihan operator Admin, HR, dan Gudang | 17/12 | 18/12 |  |  |  |  |  |  |  |  |  | 
+  Pattern [old_db_ent]: 4 hits
+    - T0R14: 3.1 SP-03 | Perancangan skema database relasional (ERD 9 entitas) dan kamus data | 12 Jam | Rizky Ramadhan | 2
+    - T0R24: 4.1 SP-04 | Inisialisasi project Laravel 12, Inertia React, Tailwind, & migrasi 10 tabel DB | 16 Jam | Rifqi F
+    - T1R14: 3.1 | Perancangan skema database relasional (ERD 9 entitas) dan kamus data | 02/11 | 03/11 |  |  |  |  |  |  |
+    - T1R24: 4.1 | Inisialisasi project Laravel 12, Inertia React, Tailwind, & migrasi 10 tabel DB | 11/11 | 13/11 |  |  | 
+  Pattern [old_kp_refs]: 3 hits
+    - T0R49: 7.0 F7 baseline | MAINTENANCE & SERAH TERIMA | 1 Minggu | Rifqi, Haerul, Rizky | 6.0 | BAST, laporan akhir ker
+    - T0R51: 7.2 SP-10 | Penyusunan Berita Acara Serah Terima (BAST) & finalisasi Laporan Kerja Praktik | 16 Jam | Rifqi Fa
+    - T1R51: 7.2 | Penyusunan Berita Acara Serah Terima (BAST) & finalisasi Laporan Kerja Praktik | 23/12 | 25/12 |  |  |  
+  Pattern [sprint_count]: 0 hits
+  IDs KF (0): [] (max=-)
+  IDs KNF (0): [] (max=-)
+  IDs UC (0): [] (max=-)
+  IDs BR (0): [] (max=-)
+  IDs SP (10): ['SP-01', 'SP-02', 'SP-03', 'SP-04', 'SP-05', 'SP-06', 'SP-07', 'SP-08', 'SP-09', 'SP-10'] (max=SP-10)
+  IDs WP (52): ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '3.0', '3.1', '3.2']... (max=7.3)
+================ SRS: SRS_SumberPVC.docx ================
+Paragraphs: 308 | Tables: 47 | Sections: 3
+Top styles: [('Normal', 51), ('Table of Figures1', 50), ('Caption Tabel', 43), ('List Paragraph', 39), ('toc 3', 21), ('Heading 3', 21), ('toc 2', 20), ('Heading 2', 20), ('toc 1', 9), ('Heading 1', 9), ('Gambar', 7), ('Caption Gambar', 7)]
+  Sec0: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec1: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr='1'
+  Sec2: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr='1'
+--- HEADINGS ---
+  P   1 [Judul Dokumen]: Software Requirements Specification (SRS)
+  P   3 [Judul Bagian Awal]: Informasi Dokumen
+  P   4 [Judul Bagian Awal]: Lembar Pengesahan
+  P   6 [Judul Bagian Awal]: Riwayat Revisi
+  P   7 [Judul Bagian Awal]: Daftar Isi
+  P   8 [toc 1]: BAB I  INTRODUCTION	1
+  P   9 [toc 2]: I.1. Purpose	1
+  P  10 [toc 2]: I.2. Intended Audience and Reading Suggestions	2
+  P  11 [toc 2]: I.3. Project Scope	2
+  P  12 [toc 2]: I.4. Metode Pengumpulan Kebutuhan	4
+  P  13 [toc 1]: BAB II  OVERALL DESCRIPTION	6
+  P  14 [toc 2]: II.1. Product Perspective	6
+  P  15 [toc 2]: II.2. Batasan, Asumsi, dan Ketergantungan	7
+  P  16 [toc 2]: II.3. Product Functions	8
+  P  17 [toc 2]: II.4. User Classes and Characteristics	9
+  P  18 [toc 1]: BAB III  FUNCTIONAL REQUIREMENTS	10
+  P  19 [toc 2]: III.1. Detailed Functional Requirements	10
+  P  20 [toc 3]: III.1.1. Aturan bisnis	10
+  P  21 [toc 3]: III.1.2. M1 Autentikasi dan Master Data	11
+  P  22 [toc 3]: III.1.3. M2 Karyawan dan Presensi	12
+  P  23 [toc 3]: III.1.4. M3 Penggajian dan Slip Gaji	13
+  P  24 [toc 3]: III.1.5. M4 Stok Gudang dan Mutasi	13
+  P  25 [toc 3]: III.1.6. M5 Laporan dan Dashboard	14
+  P  26 [toc 3]: III.1.7. Matriks hak akses	15
+  P  27 [toc 3]: III.1.8. Product Backlog dan User Stories	16
+  P  28 [toc 2]: III.2. Use Case Diagram	21
+  P  29 [toc 2]: III.3. Use Case Scenario	24
+  P  30 [toc 3]: III.3.1. UC-01 Login dan logout	24
+  P  31 [toc 3]: III.3.2. UC-02 Manajemen pengguna	25
+  P  32 [toc 3]: III.3.3. UC-03 Manajemen karyawan	26
+  P  33 [toc 3]: III.3.4. UC-04 Check-in kehadiran	27
+  P  34 [toc 3]: III.3.5. UC-05 Check-out kehadiran	28
+  P  35 [toc 3]: III.3.6. UC-06 Kalkulasi gaji periode	29
+  P  36 [toc 3]: III.3.7. UC-07 Pencatatan barang masuk	30
+  P  37 [toc 3]: III.3.8. UC-08 Pencatatan barang keluar	31
+  P  38 [toc 3]: III.3.9. UC-09 Ekspor laporan	32
+  P  39 [toc 3]: III.3.10. UC-10 Finalisasi dan unduh slip gaji	33
+  P  40 [toc 3]: III.3.11. UC-11 Kelola master produk dan tarif	34
+  P  41 [toc 3]: III.3.12. UC-12 Lihat dashboard dan notifikasi stok	35
+  P  42 [toc 3]: III.3.13. UC-13 Ubah profil dan kata sandi	36
+  P  43 [toc 2]: III.4. Performance Requirements	36
+  P  44 [toc 2]: III.5. Safety Requirements	37
+  P  45 [toc 2]: III.6. Software Quality Attributes	38
+  P  46 [toc 2]: III.7. Kebutuhan Legal dan Privasi Data	39
+  P  47 [toc 1]: BAB IV  DATA REQUIREMENTS	41
+  P  48 [toc 2]: IV.1. Input	43
+  P  49 [toc 2]: IV.2. Output	44
+  P  50 [toc 1]: BAB V  INTERFACE REQUIREMENTS	46
+  P  51 [toc 2]: V.1. Hardware Interface	46
+  P  52 [toc 2]: V.2. Software Interface	46
+  P  53 [toc 2]: V.3. Communication Interface	47
+  P  54 [toc 1]: LAMPIRAN A  Backlog Refinement Issues (Daftar Isu Terbuka yang Dikonfirmasi Bertahap Sesuai Sprint)	49
+  P  55 [toc 1]: LAMPIRAN B  Ketertelusuran	52
+  P  56 [toc 1]: LAMPIRAN C  Daftar Istilah dan Singkatan	54
+  P  59 [Judul Bagian Awal]: Daftar Gambar
+  P  67 [Judul Bagian Awal]: Daftar Tabel
+  P 112 [Heading 1]: BAB I  INTRODUCTION
+  P 113 [Heading 2]: I.1. Purpose
+  P 123 [Heading 2]: I.2. Intended Audience and Reading Suggestions
+  P 126 [Heading 2]: I.3. Project Scope
+  P 137 [Heading 2]: I.4. Metode Pengumpulan Kebutuhan
+  P 141 [Heading 1]: BAB II  OVERALL DESCRIPTION
+  P 142 [Heading 2]: II.1. Product Perspective
+  P 150 [Heading 2]: II.2. Batasan, Asumsi, dan Ketergantungan
+  P 154 [Heading 2]: II.3. Product Functions
+  P 157 [Heading 2]: II.4. User Classes and Characteristics
+  P 161 [Heading 1]: BAB III  FUNCTIONAL REQUIREMENTS
+  P 162 [Heading 2]: III.1. Detailed Functional Requirements
+  P 164 [Heading 3]: III.1.1. Aturan bisnis
+  P 167 [Heading 3]: III.1.2. M1 Autentikasi dan Master Data
+  P 169 [Heading 3]: III.1.3. M2 Karyawan dan Presensi
+  P 171 [Heading 3]: III.1.4. M3 Penggajian dan Slip Gaji
+  P 173 [Heading 3]: III.1.5. M4 Stok Gudang dan Mutasi
+  P 175 [Heading 3]: III.1.6. M5 Laporan dan Dashboard
+  P 177 [Heading 3]: III.1.7. Matriks hak akses
+  P 180 [Heading 3]: III.1.8. Product Backlog dan User Stories
+  P 184 [Heading 2]: III.2. Use Case Diagram
+  P 199 [Heading 2]: III.3. Use Case Scenario
+  P 202 [Heading 3]: III.3.1. UC-01 Login dan logout
+  P 204 [Heading 3]: III.3.2. UC-02 Manajemen pengguna
+  P 206 [Heading 3]: III.3.3. UC-03 Manajemen karyawan
+  P 208 [Heading 3]: III.3.4. UC-04 Check-in kehadiran
+  P 210 [Heading 3]: III.3.5. UC-05 Check-out kehadiran
+  P 212 [Heading 3]: III.3.6. UC-06 Kalkulasi gaji periode
+  P 214 [Heading 3]: III.3.7. UC-07 Pencatatan barang masuk
+  P 216 [Heading 3]: III.3.8. UC-08 Pencatatan barang keluar
+  P 218 [Heading 3]: III.3.9. UC-09 Ekspor laporan
+  P 220 [Heading 3]: III.3.10. UC-10 Finalisasi dan unduh slip gaji
+  P 223 [Heading 3]: III.3.11. UC-11 Kelola master produk dan tarif
+  P 226 [Heading 3]: III.3.12. UC-12 Lihat dashboard dan notifikasi stok
+  P 229 [Heading 3]: III.3.13. UC-13 Ubah profil dan kata sandi
+  P 231 [Heading 2]: III.4. Performance Requirements
+  P 234 [Heading 2]: III.5. Safety Requirements
+  P 238 [Heading 2]: III.6. Software Quality Attributes
+  P 241 [Heading 2]: III.7. Kebutuhan Legal dan Privasi Data
+  P 244 [Heading 1]: BAB IV  DATA REQUIREMENTS
+  P 256 [Heading 2]: IV.1. Input
+  P 259 [Heading 2]: IV.2. Output
+  P 262 [Heading 1]: BAB V  INTERFACE REQUIREMENTS
+  P 264 [Heading 2]: V.1. Hardware Interface
+  P 268 [Heading 2]: V.2. Software Interface
+  P 272 [Heading 2]: V.3. Communication Interface
+  P 274 [Heading 1]: LAMPIRAN A  Backlog Refinement Issues (Daftar Isu Terbuka yang Dikonfirmasi Bertahap Sesuai Sprint)
+  P 277 [Heading 1]: LAMPIRAN B  Ketertelusuran
+  P 281 [Heading 1]: LAMPIRAN C  Daftar Istilah dan Singkatan
+  P 283 [Heading 1]: DAFTAR PUSTAKA
+Embedded blip paragraphs: 7 | Field instructions: ['PAGEREF', 'TC', 'TOC']
+Captions/Gambar/Tabel markers (98):
+  P  60 [Table of Figures1]: Gambar 2.1 Konteks sistem Sumber-PVC	7
+  P  61 [Table of Figures1]: Gambar 3.1 Use Case Diagram Sumber-PVC (ringkasan 13 use case)	21
+  P  62 [Table of Figures1]: Gambar 3.2 Use Case Diagram Autentikasi dan Profil Pengguna	22
+  P  63 [Table of Figures1]: Gambar 3.3 Use Case Diagram Admin	22
+  P  64 [Table of Figures1]: Gambar 3.4 Use Case Diagram HR/Keuangan	23
+  P  65 [Table of Figures1]: Gambar 3.5 Use Case Diagram Staf Gudang (Warehouse)	23
+  P  66 [Table of Figures1]: Gambar 4.1 Entity Relationship Diagram	42
+  P  68 [Table of Figures1]: Tabel 1.1 Pembaca SRS dan bagian yang perlu dibaca	2
+  P  69 [Table of Figures1]: Tabel 1.2 Cakupan SRS per modul	2
+  P  70 [Table of Figures1]: Tabel 1.3 Kegiatan pengumpulan kebutuhan dan keluarannya	4
+  P  71 [Table of Figures1]: Tabel 2.1 Masalah sistem berjalan dan kebutuhan yang menjawabnya	6
+  P  72 [Table of Figures1]: Tabel 2.2 Batasan yang mengikat perancangan dan implementasi	7
+  P  73 [Table of Figures1]: Tabel 2.3 Fungsi produk per modul	8
+  P  74 [Table of Figures1]: Tabel 2.4 Kelas pengguna dan karakteristiknya	9
+  P  75 [Table of Figures1]: Tabel 3.1 Aturan bisnis	10
+  P  76 [Table of Figures1]: Tabel 3.2 Kebutuhan fungsional modul M1	11
+  P  77 [Table of Figures1]: Tabel 3.3 Kebutuhan fungsional modul M2	12
+  P  78 [Table of Figures1]: Tabel 3.4 Kebutuhan fungsional modul M3	13
+  P  79 [Table of Figures1]: Tabel 3.5 Kebutuhan fungsional modul M4	13
+  P  80 [Table of Figures1]: Tabel 3.6 Kebutuhan fungsional modul M5	14
+  P  81 [Table of Figures1]: Tabel 3.7 Matriks hak akses per peran	15
+  P  82 [Table of Figures1]: Tabel 3.8 Product Backlog dan User Stories Sumber-PVC	16
+  P  83 [Table of Figures1]: Tabel 3.9 Daftar use case dan kebutuhan yang dipenuhinya	23
+  P  84 [Table of Figures1]: Tabel 3.10 Skenario UC-01 Login dan logout	24
+  P  85 [Table of Figures1]: Tabel 3.11 Skenario UC-02 Manajemen pengguna	25
+  P  86 [Table of Figures1]: Tabel 3.12 Skenario UC-03 Manajemen karyawan	26
+  P  87 [Table of Figures1]: Tabel 3.13 Skenario UC-04 Check-in kehadiran	27
+  P  88 [Table of Figures1]: Tabel 3.14 Skenario UC-05 Check-out kehadiran	28
+  P  89 [Table of Figures1]: Tabel 3.15 Skenario UC-06 Kalkulasi gaji periode	29
+  P  90 [Table of Figures1]: Tabel 3.16 Skenario UC-07 Pencatatan barang masuk	30
+  P  91 [Table of Figures1]: Tabel 3.17 Skenario UC-08 Pencatatan barang keluar	31
+  P  92 [Table of Figures1]: Tabel 3.18 Skenario UC-09 Ekspor laporan	32
+  P  93 [Table of Figures1]: Tabel 3.19 Skenario UC-10 Finalisasi dan unduh slip gaji	33
+  P  94 [Table of Figures1]: Tabel 3.20 Skenario UC-11 Kelola master produk dan tarif	34
+  P  95 [Table of Figures1]: Tabel 3.21 Skenario UC-12 Lihat dashboard dan notifikasi stok	35
+  P  96 [Table of Figures1]: Tabel 3.22 Skenario UC-13 Ubah profil dan kata sandi	36
+  P  97 [Table of Figures1]: Tabel 3.23 Kebutuhan kinerja (target usulan)	37
+  P  98 [Table of Figures1]: Tabel 3.24 Kebutuhan keamanan	37
+  P  99 [Table of Figures1]: Tabel 3.25 Atribut mutu perangkat lunak	38
+  P 100 [Table of Figures1]: Tabel 3.26 Kebutuhan legal dan privasi data (usulan)	39
+  P 101 [Table of Figures1]: Tabel 4.1 Entitas data Sumber-PVC	41
+  P 102 [Table of Figures1]: Tabel 4.2 Data masukan dan aturan validasi	43
+  P 103 [Table of Figures1]: Tabel 4.3 Keluaran sistem	44
+  P 104 [Table of Figures1]: Tabel 5.1 Perangkat keras	46
+  P 105 [Table of Figures1]: Tabel 5.2 Perangkat lunak dan pustaka	47
+  P 106 [Table of Figures1]: Tabel 5.3 Antarmuka komunikasi	47
+  P 125 [Caption Tabel]: Tabel 1.1. Pembaca SRS dan bagian yang perlu dibaca
+  P 128 [Caption Tabel]: Tabel 1.2. Cakupan SRS per modul
+  P 139 [Caption Tabel]: Tabel 1.3. Kegiatan pengumpulan kebutuhan dan keluarannya
+  P 145 [Caption Tabel]: Tabel 2.1. Masalah sistem berjalan dan kebutuhan yang menjawabnya
+  P 149 [Caption Gambar]: Gambar 2.1. Konteks sistem Sumber-PVC. Tidak ada integrasi dengan layanan pihak ketiga: aplikasi hanya berhubungan denga
+  P 152 [Caption Tabel]: Tabel 2.2. Batasan yang mengikat perancangan dan implementasi
+  P 156 [Caption Tabel]: Tabel 2.3. Fungsi produk per modul
+  P 159 [Caption Tabel]: Tabel 2.4. Kelas pengguna dan karakteristiknya
+  P 166 [Caption Tabel]: Tabel 3.1. Aturan bisnis
+  P 168 [Caption Tabel]: Tabel 3.2. Kebutuhan fungsional modul M1
+  P 170 [Caption Tabel]: Tabel 3.3. Kebutuhan fungsional modul M2
+  P 172 [Caption Tabel]: Tabel 3.4. Kebutuhan fungsional modul M3
+  P 174 [Caption Tabel]: Tabel 3.5. Kebutuhan fungsional modul M4
+  P 176 [Caption Tabel]: Tabel 3.6. Kebutuhan fungsional modul M5
+  P 178 [Normal]: Tabel 3.7 menurunkan batas wewenang tiap peran dari KF-01 sampai KF-32. Batas akses per menu masih menunggu konfirmasi K
+  P 179 [Caption Tabel]: Tabel 3.7. Matriks hak akses per peran
+  P 182 [Caption Tabel]: Tabel 3.8. Product Backlog dan User Stories Sumber-PVC
+  P 188 [Caption Gambar]: Gambar 3.1. Use Case Diagram Sumber-PVC.
+  P 191 [Caption Gambar]: Gambar 3.2. Use Case Diagram Autentikasi dan Profil Pengguna
+  P 193 [Caption Gambar]: Gambar 3.3. Use Case Diagram Admin
+  P 195 [Caption Gambar]: Gambar 3.4. Use Case Diagram HR/Keuangan
+  P 197 [Caption Gambar]: Gambar 3.5. Use Case Diagram Staf Gudang (Warehouse)
+  P 198 [Caption Tabel]: Tabel 3.9. Daftar use case dan kebutuhan yang dipenuhinya
+  P 203 [Caption Tabel]: Tabel 3.10. Skenario UC-01 Login dan logout
+  P 205 [Caption Tabel]: Tabel 3.11. Skenario UC-02 Manajemen pengguna
+  P 207 [Caption Tabel]: Tabel 3.12. Skenario UC-03 Manajemen karyawan
+  P 209 [Caption Tabel]: Tabel 3.13. Skenario UC-04 Check-in kehadiran
+  P 211 [Caption Tabel]: Tabel 3.14. Skenario UC-05 Check-out kehadiran
+  P 213 [Caption Tabel]: Tabel 3.15. Skenario UC-06 Kalkulasi gaji periode
+  P 215 [Caption Tabel]: Tabel 3.16. Skenario UC-07 Pencatatan barang masuk
+  P 217 [Caption Tabel]: Tabel 3.17. Skenario UC-08 Pencatatan barang keluar
+  P 219 [Caption Tabel]: Tabel 3.18. Skenario UC-09 Ekspor laporan
+  P 221 [Caption Tabel]: Tabel 3.19. Skenario UC-10 Finalisasi dan unduh slip gaji
+  P 224 [Caption Tabel]: Tabel 3.20. Skenario UC-11 Kelola master produk dan tarif
+  P 227 [Caption Tabel]: Tabel 3.21. Skenario UC-12 Lihat dashboard dan notifikasi stok
+  P 230 [Caption Tabel]: Tabel 3.22. Skenario UC-13 Ubah profil dan kata sandi
+  P 233 [Caption Tabel]: Tabel 3.23. Kebutuhan kinerja (target usulan)
+  P 236 [Caption Tabel]: Tabel 3.24. Kebutuhan keamanan
+  P 239 [Normal]: Tabel 3.25 menetapkan atribut mutu yang harus dibuktikan sebelum serah terima pada Sprint 5, beserta cara pembuktiannya.
+  P 240 [Caption Tabel]: Tabel 3.25. Atribut mutu perangkat lunak
+  P 243 [Caption Tabel]: Tabel 3.26. Kebutuhan legal dan privasi data (usulan)
+  P 246 [Caption Tabel]: Tabel 4.1. Entitas data Sumber-PVC
+  P 247 [Normal]: Gambar 4.1 adalah ERD purwarupa dengan sembilan entitas.
+  P 249 [Caption Gambar]: Gambar 4.1. Entity Relationship Diagram
+  P 257 [Normal]: Tabel 4.2 mendaftar data yang dimasukkan pengguna beserta aturan validasinya. Seluruh isian wajib divalidasi di sisi ser
+  P 258 [Caption Tabel]: Tabel 4.2. Data masukan dan aturan validasi
+  P 260 [Normal]: Tabel 4.3 mendaftar keluaran sistem. Berkas PDF dan Excel dibuat saat diminta dan dialirkan langsung ke pengguna tanpa d
+  P 261 [Caption Tabel]: Tabel 4.3. Keluaran sistem
+  P 266 [Caption Tabel]: Tabel 5.1. Perangkat keras
+  P 269 [Normal]: Tabel 5.2 mendaftar perangkat lunak yang berinteraksi dengan Sumber-PVC. Versi dikutip dari dokumentasi purwarupa versi 
+  P 270 [Caption Tabel]: Tabel 5.2. Perangkat lunak dan pustaka
+  P 273 [Caption Tabel]: Tabel 5.3. Antarmuka komunikasi
+--- TABLES (47) ---
+  T00: 1x2 hdr=['SOFTWARE REQUIREMENTS SPECIFICATION', '']
+  T01: 8x2 hdr=['Butir', 'Keterangan']
+  T02: 5x5 hdr=['Peran', 'Nama', 'Jabatan', 'Tanda tangan', 'Tanggal']
+  T03: 5x4 hdr=['Versi', 'Tanggal', 'Perubahan', 'Penyusun']
+  T04: 8x3 hdr=['Pembaca', 'Kepentingan terhadap SRS', 'Bagian yang dibaca']
+  T05: 6x3 hdr=['Modul', 'Termasuk dalam SRS', 'Tidak termasuk']
+  T06: 7x5 hdr=['Tahap', 'Kegiatan dan metode', 'Pelaksana dan waktu', 'Keluaran', 'Status bukti']
+  T07: 6x4 hdr=['No', 'Masalah di lapangan', 'Dampak', 'Kebutuhan pada SRS ini']
+  T08: 8x3 hdr=['Batasan', 'Ketetapan', 'Sumber']
+  T09: 6x4 hdr=['Modul', 'Fungsi utama', 'Pengguna', 'Kebutuhan']
+  T10: 5x4 hdr=['Kelas pengguna', 'Karakteristik', 'Hak akses', 'Kewajiban']
+  T11: 18x3 hdr=['ID', 'Aturan', 'Sumber']
+  T12: 8x6 hdr=['Kode', 'Sistem harus', 'Peran', 'Alokasi Sprint', 'Prioritas MoSCoW', 'Catatan']
+  T13: 7x6 hdr=['Kode', 'Sistem harus', 'Peran', 'Alokasi Sprint', 'Prioritas MoSCoW', 'Catatan']
+  T14: 6x6 hdr=['Kode', 'Sistem harus', 'Peran', 'Alokasi Sprint', 'Prioritas MoSCoW', 'Catatan']
+  T15: 8x6 hdr=['Kode', 'Sistem harus', 'Peran', 'Alokasi Sprint', 'Prioritas MoSCoW', 'Catatan']
+  T16: 8x6 hdr=['Kode', 'Sistem harus', 'Peran', 'Alokasi Sprint', 'Prioritas MoSCoW', 'Catatan']
+  T17: 14x4 hdr=['Fungsi', 'Admin', 'HR', 'Warehouse']
+  T18: 33x6 hdr=['ID Backlog', 'Modul / Epic', 'User Story', 'Acceptance Criteria (Kriteria Pener', 'Estimasi (SP)', 'Target Sprint']
+  T19: 14x4 hdr=['Kode', 'Use case', 'Aktor', 'Kebutuhan']
+  T20: 25x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T21: 23x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T22: 25x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T23: 21x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T24: 26x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T25: 25x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T26: 23x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T27: 22x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T28: 24x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T29: 20x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T30: 26x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T31: 19x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T32: 19x4 hdr=['SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE', 'SKENARIO USE CASE']
+  T33: 6x4 hdr=['ID', 'Kebutuhan', 'Target usulan', 'Cara uji']
+  T34: 10x3 hdr=['ID', 'Kebutuhan', 'Keterangan']
+  T35: 9x4 hdr=['Atribut', 'Kebutuhan', 'Rujukan', 'Pembuktian']
+  T36: 6x3 hdr=['ID', 'Kebutuhan', 'Keterangan']
+  T37: 10x3 hdr=['Entitas', 'Isi', 'Catatan kebutuhan']
+  T38: 13x4 hdr=['Masukan', 'Isian', 'Aturan validasi', 'Kebutuhan']
+  T39: 10x5 hdr=['Keluaran', 'Format', 'Isi', 'Penerima', 'Kebutuhan']
+  T40: 5x3 hdr=['Perangkat', 'Dipakai oleh', 'Kebutuhan']
+  T41: 15x3 hdr=['Komponen', 'Versi purwarupa', 'Fungsi dalam sistem']
+  T42: 5x3 hdr=['Antarmuka', 'Protokol', 'Ketentuan']
+  T43: 23x5 hdr=['No', 'Isu', 'Usulan SRS', 'Pemutus', 'Target Sprint Penyelesaian']
+  T44: 9x3 hdr=['Butir', 'Ringkasan', 'Dipenuhi oleh']
+  T45: 10x3 hdr=['Temuan', 'Masalah', 'Ditutup oleh']
+  T46: 28x2 hdr=['Istilah', 'Arti dalam dokumen ini']
+--- STALE / AGILE SWEEP ---
+  Pattern [waterfall_seq]: 0 hits
+  Pattern [old_roles]: 13 hits
+    - P65: Gambar 3.5 Use Case Diagram Staf Gudang (Warehouse)	23
+    - P127: Sumber-PVC adalah aplikasi web internal yang menggantikan pencatatan manual stok barang jadi, presensi, dan pe
+    - P138: Kebutuhan pada SRS ini dikumpulkan pada Sprint 0 (Inisiasi, 19 sampai 30 Oktober 2026) dengan empat metode: pe
+    - P148: konteks sistem · 3 peran, 1 aplikasi, 1 basis data
+    - P185: Sistem memiliki 13 use case untuk tiga aktor (Gambar 3.1 dan Tabel 3.9). UC-01 sampai UC-09 berasal dari skena
+    - P187: use case · 13 use case, 3 aktor
+    - P197: Gambar 3.5. Use Case Diagram Staf Gudang (Warehouse)
+    - P232: Kebutuhan non-fungsional mengikuti tujuh butir KNF-01 sampai KNF-07 dari dokumentasi purwarupa, ditambah targe
+    - T4R7: Pengguna akhir: Admin, HR, dan petugas gudang | Memahami apa yang boleh dan tidak boleh dilakukan sistem | Bab
+    - T5R1: M1 Autentikasi dan Master Data | Login/logout, kontrol akses 3 peran, kelola akun dan reset kata sandi, master
+    - T11R1: BR-01 | Hanya ada tiga peran: Admin, HR, dan Warehouse (Staf Gudang pada dokumentasi purwarupa). Buruh, pelang
+    - T33R5: PF-05 | Pemakaian bersamaan | Tiga pengguna (satu per peran) aktif bersamaan tanpa kehilangan data; dua transa
+    - T46R1: Admin, HR, Warehouse | Tiga peran pengguna aplikasi: pengelola akun dan master data, pengelola karyawan, prese
+  Pattern [old_db_ent]: 3 hits
+    - P245: Sistem menyimpan data pada sembilan entitas basis data MySQL yang diwarisi dari ERD purwarupa (Tabel 4.1). ERD
+    - P247: Gambar 4.1 adalah ERD purwarupa dengan sembilan entitas.
+    - T43R15: 15 | Perencanaan Sprint 0 (arsitektur SDD) mencatat ERD 9 entitas, sedangkan skema migrasi basis data memuat 1
+  Pattern [old_kp_refs]: 55 hits
+    - P109: Tabel B.2 Temuan cacat purwarupa ke SRS	52
+    - P120: Memvalidasi ulang kebutuhan purwarupa hasil Kerja Praktik (Agustus–September 2026) yang kini dilanjutkan menja
+    - P121: Dokumen acuan yang dipakai: Project Charter Sumber-PVC, Dokumen Ruang Lingkup Proyek Sumber-PVC, Agile Product
+    - P127: Sumber-PVC adalah aplikasi web internal yang menggantikan pencatatan manual stok barang jadi, presensi, dan pe
+    - P129: Selain itu, saran pada dokumentasi purwarupa berupa pemindai barcode, notifikasi WhatsApp, dan PPh 21 tidak di
+    - P131: Sprint 0 (19 Okt – 30 Okt 2026): Inisiasi, observasi lapangan, audit purwarupa KP, penyusunan SRS/Product Back
+    - P138: Kebutuhan pada SRS ini dikumpulkan pada Sprint 0 (Inisiasi, 19 sampai 30 Oktober 2026) dengan empat metode: pe
+    - P146: Titik awal produk. Dua anggota tim telah membangun purwarupa pada Kerja Praktik Agustus–September 2026: berjal
+    - P163: Sistem harus memenuhi 32 kebutuhan fungsional (KF-01 sampai KF-32) yang dikelompokkan per modul. Kode KF diper
+    - P181: Seluruh 32 kebutuhan fungsional (KF-01 sampai KF-32) dikonversi menjadi 32 butir Product Backlog (PB-01 sampai
+    - P185: Sistem memiliki 13 use case untuk tiga aktor (Gambar 3.1 dan Tabel 3.9). UC-01 sampai UC-09 berasal dari skena
+    - P189: Empat diagram berikut diambil dari dokumentasi purwarupa dan menggambarkan fungsi tiap aktor. Fungsi UC-10 sam
+    - P200: Skenario di bawah menjabarkan tiap use case dalam prasyarat, alur normal, alur alternatif, dan pascakondisi. U
+    - P201: Skenario berikut disusun dari skenario purwarupa yang sudah berjalan. Karena purwarupa itu berbeda dari SRS in
+    - P232: Kebutuhan non-fungsional mengikuti tujuh butir KNF-01 sampai KNF-07 dari dokumentasi purwarupa, ditambah targe
+    - P235: Keamanan di sini berarti perlindungan data upah, data karyawan, dan saldo stok dari akses dan perubahan yang t
+    - P245: Sistem menyimpan data pada sembilan entitas basis data MySQL yang diwarisi dari ERD purwarupa (Tabel 4.1). ERD
+    - P247: Gambar 4.1 adalah ERD purwarupa dengan sembilan entitas.
+    - P263: Sumber-PVC berhubungan dengan perangkat pengguna, perangkat lunak pendukung, dan jaringan; tidak ada integrasi
+    - P269: Tabel 5.2 mendaftar perangkat lunak yang berinteraksi dengan Sumber-PVC. Versi dikutip dari dokumentasi purwar
+    - P271: Beda dengan purwarupa: XAMPP, Apache, dan phpMyAdmin tidak dipakai di lingkungan production (KNF-07 diperbarui
+    - P278: Tabel B.1 menghubungkan butir kebutuhan awal TASK-005 ke SRS dan Product Backlog, sedangkan Tabel B.2 menghubu
+    - P280: Tabel B.2. Temuan cacat purwarupa ke SRS
+    - P306: Tim OUTSOLERS. Dokumentasi purwarupa Sumber-PVC: Sistem Informasi Operasional pada Sumber PVC. 2026.
+    - T3R1: 0.1 | 24 Oktober 2026 | Draf awal dari Product Backlog awal (584 jam, 19 Oktober–24 Desember 2026), Project Ch
+    - T3R2: 0.2 | 24 Oktober 2026 | Disesuaikan dengan dokumentasi purwarupa: diagram use case dan ERD diganti dengan vers
+    - T3R3: 0.3 | 5 November 2026 | Ditambah subbab I.4 Metode Pengumpulan Kebutuhan (Tabel 1.3), subbab II.2 Batasan, Asu
+    - T6R5: – | Purwarupa Kerja Praktik yang sudah berjalan (penelaahan purwarupa) | Dua anggota tim, Agustus sampai Septe
+    - T10R3: Warehouse (petugas gudang; Staf Gudang pada dokumentasi purwarupa) | Bekerja di gudang barang jadi, sering sib
+    - T11R1: BR-01 | Hanya ada tiga peran: Admin, HR, dan Warehouse (Staf Gudang pada dokumentasi purwarupa). Buruh, pelang
+    ... (+25 more)
+  Pattern [sprint_count]: 3 hits
+    - P304: Tim OUTSOLERS. Agile Product Backlog & Sprint Board Sumber-PVC: Product Backlog, Sprint 0–5 Timeline, Task Boa
+    - T4R3: Project Manager dan Lead Programmer (Rifqi Fauzi Anwar) | Mengatur prioritas Product Backlog, perencanaan Spri
+    - T35R7: Kemudahan perawatan | Kode di repositori GitHub dengan review oleh lead programmer; unit test backend; SDD, ka
+  IDs KF (32): ['KF-01', 'KF-02', 'KF-03', 'KF-04', 'KF-05', 'KF-06', 'KF-07', 'KF-08', 'KF-09', 'KF-10', 'KF-11', 'KF-12', 'KF-13', 'KF-14', 'KF-15']... (max=KF-32)
+  IDs KNF (7): ['KNF-01', 'KNF-02', 'KNF-03', 'KNF-04', 'KNF-05', 'KNF-06', 'KNF-07'] (max=KNF-07)
+  IDs UC (13): ['UC-01', 'UC-02', 'UC-03', 'UC-04', 'UC-05', 'UC-06', 'UC-07', 'UC-08', 'UC-09', 'UC-10', 'UC-11', 'UC-12', 'UC-13'] (max=UC-13)
+  IDs BR (17): ['BR-01', 'BR-02', 'BR-03', 'BR-04', 'BR-05', 'BR-06', 'BR-07', 'BR-08', 'BR-09', 'BR-10', 'BR-11', 'BR-12', 'BR-13', 'BR-14', 'BR-15']... (max=BR-17)
+  IDs SP (0): [] (max=-)
+  IDs WP (50): ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '2.0', '2.1', '2.12', '2.15', '2.2', '2.3']... (max=6.16)
+================ SDD: SDD_SumberPVC.docx ================
+Paragraphs: 843 | Tables: 83 | Sections: 4
+Top styles: [('Normal', 605), ('Caption', 155), ('Heading 2', 61), ('Heading 1', 8), ('Heading 3', 8), ('Front Title', 6)]
+  Sec0: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec1: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr='i'
+  Sec2: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr='ii'
+  Sec3: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr='1'
+--- HEADINGS ---
+  P  18 [Heading 1]: BAB I  INTRODUCTION
+  P  20 [Heading 2]: 1.1 Purpose
+  P  26 [Heading 2]: 1.2 Scope
+  P  32 [Heading 2]: 1.3 Overview
+  P  36 [Heading 3]: Konvensi penandaan sumber dan status
+  P  41 [Heading 2]: 1.4 References
+  P  46 [Heading 2]: 1.5 Definitions and Acronyms
+  P  50 [Heading 1]: BAB II SYSTEM ARCHITECTURE DESIGN
+  P  52 [Heading 2]: 2.1 System Overview
+  P  60 [Heading 2]: 2.2 System Context and Boundary
+  P  71 [Heading 2]: 2.3 System Architecture
+  P  82 [Heading 2]: 2.4 Architectural Pattern
+  P  89 [Heading 2]: 2.5 Layered Architecture
+  P  99 [Heading 2]: 2.6 Client-Server Architecture
+  P 109 [Heading 2]: 2.7 Role-Based Access Control (RBAC)
+  P 117 [Heading 2]: 2.8 Technology Stack
+  P 123 [Heading 1]: BAB III – PROCESS AND BEHAVIORAL DESIGN
+  P 125 [Heading 2]: 3.1 System Functional Overview
+  P 130 [Heading 2]: 3.2 Use Case Diagram
+  P 153 [Heading 2]: 3.3 Use Case Scenario
+  P 195 [Heading 2]: 3.4 Flowmap Diagram
+  P 198 [Heading 3]: Alur sistem berjalan (manual)
+  P 204 [Heading 3]: Alur sistem usulan: presensi dan penggajian
+  P 210 [Heading 3]: Alur sistem usulan: gudang barang jadi
+  P 216 [Heading 2]: 3.5 Flowchart Diagram
+  P 234 [Heading 2]: 3.6 Activity Diagram
+  P 237 [Heading 3]: Diagram aktivitas dari Laporan KP
+  P 303 [Heading 3]: Diagram aktivitas tambahan SDD
+  P 334 [Heading 2]: 3.7 Sequence Diagram
+  P 337 [Heading 3]: Diagram sequence dari Laporan KP
+  P 379 [Heading 3]: Diagram sequence tambahan SDD
+  P 410 [Heading 2]: 3.8 State Machine Diagram
+  P 433 [Heading 2]: 3.9 Pseudocode
+  P 445 [Heading 1]: BAB IV  DATA AND STRUCTURAL DESIGN
+  P 447 [Heading 2]: 4.1 Entity Relationship Diagram (ERD)
+  P 457 [Heading 2]: 4.2 Class Diagram
+  P 471 [Heading 2]: 4.3 Logical Database Design
+  P 478 [Heading 2]: 4.4 Physical Database Design
+  P 484 [Heading 2]: 4.5 Database Schema
+  P 488 [Heading 2]: 4.6 Data Dictionary
+  P 519 [Heading 2]: 4.7 Database Relationship and Constraints
+  P 526 [Heading 1]: BAB V  USER INTERFACE DESIGN
+  P 528 [Heading 2]: 5.1 UI Design Overview
+  P 538 [Heading 2]: 5.2 Login Interface
+  P 548 [Heading 2]: 5.3 Admin Dashboard
+  P 558 [Heading 2]: 5.4 HR Dashboard
+  P 568 [Heading 2]: 5.5 Staff Gudang Dashboard
+  P 578 [Heading 2]: 5.6 User Management Interface
+  P 588 [Heading 2]: 5.7 Employee Management Interface
+  P 598 [Heading 2]: 5.8 Attendance Management Interface
+  P 608 [Heading 2]: 5.9 Payroll Interface
+  P 618 [Heading 2]: 5.10 Salary Setting Interface
+  P 628 [Heading 2]: 5.11 Salary Slip Interface
+  P 638 [Heading 2]: 5.12 Stock Availability Interface
+  P 648 [Heading 2]: 5.13 Goods In Interface
+  P 658 [Heading 2]: 5.14 Goods Out Interface
+  P 668 [Heading 2]: 5.15 Warehouse Report Interface
+  P 678 [Heading 2]: 5.16 Master Product Interface
+  P 688 [Heading 2]: 5.17 Overall Report Interface
+  P 698 [Heading 2]: 5.18 User Profile Interface
+  P 708 [Heading 1]: BAB VI COMPONENT AND DEPLOYMENT DESIGN
+  P 710 [Heading 2]: 6.1 Component Diagram
+  P 717 [Heading 2]: 6.2 Component Description
+  P 721 [Heading 2]: 6.3 Backend Component
+  P 725 [Heading 2]: 6.4 Frontend Component
+  P 729 [Heading 2]: 6.5 Database Component
+  P 733 [Heading 2]: 6.6 External Library and Dependencies
+  P 738 [Heading 2]: 6.7 Deployment Diagram
+  P 753 [Heading 2]: 6.8 Hardware Requirements
+  P 758 [Heading 2]: 6.9 Software Requirements
+  P 762 [Heading 2]: 6.10 Communication Interface
+  P 766 [Heading 1]: REFERENCES
+  P 783 [Heading 1]: APPENDICES
+  P 784 [Normal]: Lampiran memuat matriks ketertelusuran, daftar hal yang Perlu Konfirmasi (PK), daftar ketidaksesuaian antardokumen, dan 
+  P 785 [Heading 2]: Lampiran 1  Matriks Ketertelusuran
+  P 810 [Heading 2]: Lampiran 2  Daftar Perlu Konfirmasi
+  P 828 [Heading 2]: Lampiran 3  Ketidaksesuaian Antardokumen
+  P 829 [Normal]: Lampiran ini mencatat perbedaan isi antara dokumen sumber beserta cara SDD menanganinya, agar perbedaan tidak tersembuny
+  P 837 [Heading 2]: Lampiran 4  Hasil Validasi Dokumen
+  P 838 [Normal]: Lampiran ini merangkum pemeriksaan mutu yang dilakukan terhadap dokumen. Pemeriksaan ini bersifat pemeriksaan dokumen, b
+Embedded blip paragraphs: 75 | Field instructions: ['SEQ']
+Captions/Gambar/Tabel markers (321):
+  P  10 [Normal]: Tabel 1 mencatat versi dokumen ini. Setiap perubahan setelah pengesahan dicatat pada tabel yang sama.
+  P  11 [Caption]: Tabel 1. Riwayat perubahan dokumen
+  P  24 [Caption]: Tabel 2. Pembaca SDD dan bagian yang dianjurkan
+  P  25 [Normal]: Tabel 2 membantu setiap pembaca menemukan bagian yang relevan bagi perannya sehingga dokumen yang panjang ini tidak perl
+  P  28 [Caption]: Tabel 3. Modul fungsional Sumber-PVC dan kebutuhan yang dicakup
+  P  29 [Normal]: Tabel 3 mengelompokkan seluruh fungsi sistem dalam lima modul (M1 sampai M5). Pengelompokan ini dipakai sepanjang dokume
+  P  34 [Caption]: Tabel 4. Struktur dokumen SDD
+  P  35 [Normal]: Tabel 4 memperlihatkan urutan dokumen dari yang paling umum (arsitektur) menuju yang paling rinci (data dan antarmuka). 
+  P  38 [Caption]: Tabel 5. Penanda sumber dan status
+  P  43 [Caption]: Tabel 6. Rujukan utama dokumen
+  P  44 [Normal]: Tabel 6 membedakan dokumen yang berwenang atas kebutuhan (SRS) dari dokumen yang menjadi sumber fakta implementasi (Lapo
+  P  47 [Normal]: Tabel 7 memuat istilah dan akronim yang digunakan pada dokumen ini.
+  P  48 [Caption]: Tabel 7. Definisi istilah dan akronim
+  P  56 [Caption]: Tabel 8. Pemetaan permasalahan sistem berjalan ke rancangan Sumber-PVC
+  P  57 [Normal]: Tabel 8 menunjukkan bahwa setiap permasalahan sistem berjalan dijawab oleh mekanisme rancangan yang konkret. Permasalaha
+  P  62 [Normal]: Gambar 1 menggambarkan sistem sebagai satu kesatuan (proses tunggal) beserta entitas luar yang bertukar data dengannya. 
+  P  64 [Caption]: Gambar 1. Diagram konteks Sistem Informasi Operasional Sumber PVC
+  P  68 [Caption]: Tabel 9. Aliran data pada batas sistem
+  P  69 [Normal]: Tabel 9 merinci aliran masuk dan keluar pada batas sistem untuk setiap entitas. Perhatikan bahwa aliran masuk dari setia
+  P  73 [Normal]: Gambar 2 menunjukkan arsitektur logis sistem. Peramban pengguna menjalankan halaman React dan TypeScript yang dikirim ol
+  P  75 [Caption]: Gambar 2. Arsitektur sistem Sumber-PVC
+  P  79 [Caption]: Tabel 10. Elemen arsitektur dan tanggung jawabnya
+  P  80 [Normal]: Tabel 10 menegaskan bahwa setiap elemen pada Gambar 2 memiliki satu tanggung jawab utama. Halaman React tidak mengakses 
+  P  86 [Caption]: Tabel 11. Keputusan arsitektur
+  P  87 [Normal]: Tabel 11 merekam tujuh keputusan arsitektur (AD-01 sampai AD-07) beserta alasan dan statusnya. Lima di antaranya (AD-01,
+  P  91 [Normal]: Gambar 3 menampilkan pembagian lima lapisan. Setiap lapisan hanya berinteraksi dengan lapisan yang berdampingan: lapisan
+  P  93 [Caption]: Gambar 3. Arsitektur berlapis Sumber-PVC
+  P  94 [Normal]: Gambar 3 menampilkan lima lapisan secara vertikal: presentasi, kontrol, layanan bisnis, data, dan persistensi. Panah dua
+  P  96 [Caption]: Tabel 12. Tanggung jawab setiap lapisan
+  P  97 [Normal]: Tabel 12 menunjukkan bahwa tiap lapisan dapat dikaitkan dengan komponen nyata. Contoh pada kolom terakhir, seperti Absen
+  P 103 [Caption]: Gambar 4. Arsitektur client-server Sumber-PVC
+  P 107 [Caption]: Tabel 13. Jenis interaksi klien dan server
+  P 108 [Normal]: Tabel 13 menyederhanakan seluruh interaksi menjadi tiga jenis: navigasi halaman, pengiriman formulir, dan unduhan berkas
+  P 113 [Caption]: Tabel 14. Matriks hak akses berbasis peran
+  P 114 [Normal]: Tabel 14 memperlihatkan pembagian wewenang yang tegas. Tanda K menandakan hak kelola penuh, B hak baca, U hak unduh, dan
+  P 119 [Normal]: Tabel 15 merangkum teknologi yang dipakai. Versi purwarupa dikutip dari Laporan KP Final, sedangkan versi target Capston
+  P 120 [Caption]: Tabel 15. Technology stack
+  P 121 [Normal]: Tabel 15 menunjukkan dua kolom versi karena sumbernya berbeda: kolom purwarupa dikutip dari Laporan KP, sedangkan kolom 
+  P 128 [Caption]: Tabel 16. Daftar use case, aktor, dan kebutuhan terkait
+  P 129 [Normal]: Tabel 16 melengkapi diagram dengan keterangan modul dan status pemodelan. Kolom status memperlihatkan pekerjaan yang mas
+  P 134 [Caption]: Gambar 5. Use case diagram autentikasi dan profil pengguna
+  P 139 [Caption]: Gambar 6. Use case diagram fungsionalitas Admin
+  P 140 [Normal]: Gambar 6 menempatkan Admin di luar batas sistem dengan enam use case: Lihat Dashboard, Kelola Akun Pengguna, Lihat Data 
+  P 144 [Caption]: Gambar 7. Use case diagram fungsionalitas HR/Keuangan
+  P 149 [Caption]: Gambar 8. Use case diagram fungsionalitas Staf Gudang
+  P 150 [Normal]: Gambar 8 memperlihatkan Staf Gudang dengan lima use case: Lihat Dashboard, Lihat Stok Barang Jadi, Catat Barang Masuk, C
+  P 157 [Caption]: Tabel 17. Skenario UC-01 Login dan logout
+  P 158 [Normal]: Tabel 17 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 160 [Caption]: Tabel 18. Skenario UC-02 Manajemen pengguna
+  P 161 [Normal]: Tabel 18 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 163 [Caption]: Tabel 19. Skenario UC-03 Manajemen karyawan
+  P 164 [Normal]: Tabel 19 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 166 [Caption]: Tabel 20. Skenario UC-04 Check-in kehadiran
+  P 167 [Normal]: Tabel 20 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 169 [Caption]: Tabel 21. Skenario UC-05 Check-out kehadiran
+  P 170 [Normal]: Tabel 21 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 172 [Caption]: Tabel 22. Skenario UC-06 Kalkulasi gaji periode
+  P 173 [Normal]: Tabel 22 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 175 [Caption]: Tabel 23. Skenario UC-07 Pencatatan barang masuk
+  P 176 [Normal]: Tabel 23 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 178 [Caption]: Tabel 24. Skenario UC-08 Pencatatan barang keluar
+  P 179 [Normal]: Tabel 24 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 181 [Caption]: Tabel 25. Skenario UC-09 Ekspor laporan
+  P 182 [Normal]: Tabel 25 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 184 [Caption]: Tabel 26. Skenario UC-10 Finalisasi dan unduh slip gaji
+  P 185 [Normal]: Tabel 26 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 187 [Caption]: Tabel 27. Skenario UC-11 Master produk dan tarif upah
+  P 188 [Normal]: Tabel 27 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 190 [Caption]: Tabel 28. Skenario UC-12 Dashboard dan notifikasi stok
+  P 191 [Normal]: Tabel 28 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 193 [Caption]: Tabel 29. Skenario UC-13 Profil dan kata sandi sendiri
+  P 194 [Normal]: Tabel 29 memuat alur normal sebagai jalur keberhasilan dan alur alternatif sebagai jalur penolakan atau pengecualian. Ba
+  P 199 [Normal]: Gambar 9 menunjukkan dua rantai proses manual: pencatatan stok pada buku stok dan penggajian dari lembar presensi sampai
+  P 201 [Caption]: Gambar 9. Flowmap sistem berjalan
+  P 202 [Normal]: Gambar 9 memperlihatkan dua rantai proses yang berjalan terpisah. Pada rantai stok, pekerja gudang mencatat barang masuk
+  P 205 [Normal]: Gambar 10 menggambarkan alur usulan dari pengaturan tarif oleh Admin hingga unduhan slip. Silinder menunjukkan tabel yan
+  P 207 [Caption]: Gambar 10. Flowmap sistem usulan: presensi dan penggajian
+  P 211 [Normal]: Gambar 11 menggambarkan alur dari pengelolaan master produk, barang masuk, barang keluar beserta notifikasi stok, sampai
+  P 213 [Caption]: Gambar 11. Flowmap sistem usulan: gudang barang jadi
+  P 214 [Normal]: Gambar 11 dimulai dari Admin yang menetapkan master produk. Staf Gudang kemudian mencatat barang masuk dan barang keluar
+  P 221 [Caption]: Gambar 12. Flowchart check-out kehadiran
+  P 226 [Caption]: Gambar 13. Flowchart kalkulasi gaji periode
+  P 227 [Normal]: Gambar 13 menunjukkan perulangan atas seluruh karyawan pada periode terpilih. Untuk setiap karyawan, sistem memeriksa ap
+  P 231 [Caption]: Gambar 14. Flowchart pencatatan barang keluar
+  P 238 [Normal]: Gambar 15 memuat alur login. Pengguna mengisi kredensial; sistem memvalidasi, memeriksa keaktifan akun, lalu membuat ses
+  P 240 [Caption]: Gambar 15. Activity diagram login
+  P 241 [Normal]: Gambar 15 menggambarkan alur login pengguna (UC-01). Alur dimulai ketika pengguna membuka halaman login, kemudian melalu
+  P 243 [Normal]: Gambar 16 dan Gambar 17 memuat check-in dan check-out kehadiran. Check-in ditolak bila karyawan sudah tercatat pada tang
+  P 245 [Caption]: Gambar 16. Activity diagram check-in kehadiran
+  P 246 [Normal]: Gambar 16 menggambarkan alur check-in kehadiran (UC-04). Alur dimulai ketika HR memilih tanggal dan karyawan, kemudian m
+  P 250 [Caption]: Gambar 17. Activity diagram check-out kehadiran
+  P 251 [Normal]: Gambar 17 menggambarkan alur check-out kehadiran (UC-05). Alur dimulai ketika HR memilih rekaman berstatus Masuk, kemudi
+  P 253 [Normal]: Gambar 18 memuat kalkulasi gaji periode. Narasi Laporan KP untuk gambar ini menyebut komponen insentif dan potongan, sed
+  P 255 [Caption]: Gambar 18. Activity diagram kalkulasi gaji periode
+  P 256 [Normal]: Gambar 18 menggambarkan alur kalkulasi gaji periode (UC-06). Alur dimulai ketika HR memilih periode dan menjalankan kalk
+  P 258 [Normal]: Gambar 19 dan Gambar 20 memuat barang masuk dan barang keluar. Keduanya berjalan di dalam transaksi basis data sehingga 
+  P 260 [Caption]: Gambar 19. Activity diagram pencatatan barang masuk
+  P 261 [Normal]: Gambar 19 menggambarkan alur pencatatan barang masuk (UC-07). Alur dimulai ketika Staf Gudang membuka formulir barang ma
+  P 265 [Caption]: Gambar 20. Activity diagram pencatatan barang keluar
+  P 266 [Normal]: Gambar 20 menggambarkan alur pencatatan barang keluar (UC-08). Alur dimulai ketika Staf Gudang membuka formulir barang k
+  P 268 [Normal]: Gambar 21 sampai Gambar 24 memuat pengelolaan pengguna: tambah, ubah dan status, reset kata sandi, serta hapus. Aturan B
+  P 270 [Caption]: Gambar 21. Activity diagram manajemen pengguna
+  P 271 [Normal]: Gambar 21 menggambarkan alur pengelolaan akun pengguna (tambah) (UC-02). Alur dimulai ketika Admin membuka halaman Manaj
+  P 275 [Caption]: Gambar 22. Activity diagram ubah pengguna dan status
+  P 276 [Normal]: Gambar 22 menggambarkan alur ubah data dan status akun (UC-02). Alur dimulai ketika Admin memilih akun, kemudian melalui
+  P 280 [Caption]: Gambar 23. Activity diagram reset kata sandi pengguna
+  P 281 [Normal]: Gambar 23 menggambarkan alur reset kata sandi pengguna (UC-02). Alur dimulai ketika Admin memilih akun yang akan di-rese
+  P 285 [Caption]: Gambar 24. Activity diagram hapus pengguna
+  P 286 [Normal]: Gambar 24 menggambarkan alur hapus akun pengguna (UC-02). Alur dimulai ketika Admin memilih akun yang akan dihapus, kemu
+  P 288 [Normal]: Gambar 25 sampai Gambar 27 memuat pengelolaan karyawan: tambah, ubah dan status, serta hapus. Penghapusan ditolak bila k
+  P 290 [Caption]: Gambar 25. Activity diagram tambah karyawan
+  P 291 [Normal]: Gambar 25 menggambarkan alur tambah karyawan (UC-03). Alur dimulai ketika HR membuka halaman Data Karyawan, kemudian mel
+  P 295 [Caption]: Gambar 26. Activity diagram ubah karyawan dan status
+  P 296 [Normal]: Gambar 26 menggambarkan alur ubah data dan status karyawan (UC-03). Alur dimulai ketika HR memilih karyawan, kemudian me
+  P 300 [Caption]: Gambar 27. Activity diagram hapus karyawan
+  P 301 [Normal]: Gambar 27 menggambarkan alur hapus karyawan (UC-03). Alur dimulai ketika HR memilih karyawan yang akan dihapus, kemudian
+  P 304 [Normal]: Gambar 28 menjelaskan UC-10. Finalisasi hanya berhasil bila tidak ada presensi berstatus Masuk pada periode; slip final 
+  P 306 [Caption]: Gambar 28. Activity diagram finalisasi dan unduh slip gaji
+  P 307 [Normal]: Gambar 28 menggambarkan alur finalisasi slip gaji dan unduh PDF (UC-10). Alur dimulai ketika HR memilih periode yang tel
+  P 309 [Normal]: Gambar 29 dan Gambar 30 menjelaskan UC-11. Produk divalidasi menurut kode unik dan atribut kategori (BR-14); penghapusan
+  P 311 [Caption]: Gambar 29. Activity diagram pengelolaan master produk
+  P 312 [Normal]: Gambar 29 menggambarkan alur pengelolaan master produk (UC-11). Alur dimulai ketika Admin membuka halaman Master Produk,
+  P 316 [Caption]: Gambar 30. Activity diagram pengaturan tarif upah
+  P 317 [Normal]: Gambar 30 menggambarkan alur pengaturan tarif upah (UC-11). Alur dimulai ketika Admin membuka halaman Pengaturan Gaji, k
+  P 319 [Normal]: Gambar 31 menjelaskan UC-12: sistem menentukan status stok dan menampilkan notifikasi untuk produk kritis.
+  P 321 [Caption]: Gambar 31. Activity diagram dashboard dan pemantauan stok
+  P 322 [Normal]: Gambar 31 menggambarkan alur dashboard dan pemantauan stok (UC-12). Alur dimulai ketika pengguna membuka dashboard, kemu
+  P 324 [Normal]: Gambar 32 menjelaskan UC-09 pada tingkat aktivitas, termasuk pemeriksaan hak akses dan pengaliran berkas, sedangkan Gamb
+  P 326 [Caption]: Gambar 32. Activity diagram ekspor laporan
+  P 327 [Normal]: Gambar 32 menggambarkan alur ekspor laporan (UC-09). Alur dimulai ketika pengguna memilih jenis laporan dan periode, kem
+  P 331 [Caption]: Gambar 33. Activity diagram profil dan kata sandi sendiri
+  P 332 [Normal]: Gambar 33 menggambarkan alur pembaruan profil dan kata sandi sendiri (UC-13). Alur dimulai ketika pengguna membuka halam
+  P 340 [Caption]: Gambar 34. Sequence diagram login
+  P 341 [Normal]: Gambar 34 memperlihatkan urutan pesan pada proses login (UC-01). Garis hidup di bagian atas mewakili peserta dari kiri k
+  P 345 [Caption]: Gambar 35. Sequence diagram check-in kehadiran
+  P 346 [Normal]: Gambar 35 memperlihatkan urutan pesan pada proses check-in kehadiran (UC-04). Garis hidup di bagian atas mewakili pesert
+  P 350 [Caption]: Gambar 36. Sequence diagram check-out kehadiran
+  P 351 [Normal]: Gambar 36 memperlihatkan urutan pesan pada proses check-out kehadiran (UC-05). Garis hidup di bagian atas mewakili peser
+  P 355 [Caption]: Gambar 37. Sequence diagram kalkulasi gaji periode
+  P 356 [Normal]: Gambar 37 memperlihatkan urutan pesan pada proses kalkulasi gaji periode (UC-06). Garis hidup di bagian atas mewakili pe
+  P 360 [Caption]: Gambar 38. Sequence diagram unduh slip gaji PDF
+  P 361 [Normal]: Gambar 38 memperlihatkan urutan pesan pada proses unduh slip gaji PDF (UC-10). Garis hidup di bagian atas mewakili peser
+  P 365 [Caption]: Gambar 39. Sequence diagram pencatatan barang masuk
+  P 366 [Normal]: Gambar 39 memperlihatkan urutan pesan pada proses pencatatan barang masuk (UC-07). Garis hidup di bagian atas mewakili p
+  P 370 [Caption]: Gambar 40. Sequence diagram pencatatan barang keluar
+  P 371 [Normal]: Gambar 40 memperlihatkan urutan pesan pada proses pencatatan barang keluar (UC-08). Garis hidup di bagian atas mewakili 
+  P 375 [Caption]: Gambar 41. Sequence diagram ekspor laporan
+  P 376 [Normal]: Gambar 41 memperlihatkan urutan pesan pada proses ekspor laporan (UC-09). Garis hidup di bagian atas mewakili peserta da
+  P 380 [Normal]: Gambar 42 menjelaskan UC-02 termasuk penolakan terhadap akun Admin sendiri (BR-13) dan pengosongan id_pengguna pada kary
+  P 382 [Caption]: Gambar 42. Sequence diagram manajemen pengguna
+  P 383 [Normal]: Gambar 42 memperlihatkan urutan pesan pada proses manajemen pengguna (UC-02). Garis hidup di bagian atas mewakili pesert
+  P 385 [Normal]: Gambar 43 dan Gambar 44 menjelaskan UC-11. Validasi kode dan atribut produk terjadi di controller sebelum penyimpanan; p
+  P 387 [Caption]: Gambar 43. Sequence diagram pengelolaan master produk
+  P 388 [Normal]: Gambar 43 memperlihatkan urutan pesan pada proses pengelolaan master produk (UC-11). Garis hidup di bagian atas mewakili
+  P 392 [Caption]: Gambar 44. Sequence diagram pengaturan tarif upah
+  P 393 [Normal]: Gambar 44 memperlihatkan urutan pesan pada proses pengaturan tarif upah (UC-11). Garis hidup di bagian atas mewakili pes
+  P 395 [Normal]: Gambar 45 menjelaskan UC-10: sebelum mengubah status menjadi final, controller memeriksa presensi berstatus Masuk pada p
+  P 397 [Caption]: Gambar 45. Sequence diagram finalisasi slip gaji
+  P 398 [Normal]: Gambar 45 memperlihatkan urutan pesan pada proses finalisasi slip gaji (UC-10). Garis hidup di bagian atas mewakili pese
+  P 400 [Normal]: Gambar 46 menjelaskan UC-12 dan Gambar 47 menjelaskan UC-13.
+  P 402 [Caption]: Gambar 46. Sequence diagram dashboard dan katalog stok
+  P 403 [Normal]: Gambar 46 memperlihatkan urutan pesan pada proses dashboard dan katalog stok (UC-12). Garis hidup di bagian atas mewakil
+  P 407 [Caption]: Gambar 47. Sequence diagram profil dan kata sandi sendiri
+  P 408 [Normal]: Gambar 47 memperlihatkan urutan pesan pada proses profil dan kata sandi sendiri (UC-13). Garis hidup di bagian atas mewa
+  P 415 [Caption]: Gambar 48. State machine presensi
+  P 416 [Normal]: Gambar 48 memiliki simpul awal yang menuju status Masuk melalui peristiwa check-in, dan perpindahan dari Masuk ke Selesa
+  P 420 [Caption]: Gambar 49. State machine slip gaji
+  P 421 [Normal]: Gambar 49 menunjukkan slip lahir sebagai draft saat kalkulasi pertama. Selama draft, kalkulasi ulang dapat menggantikan 
+  P 425 [Caption]: Gambar 50. State machine status stok produk
+  P 430 [Caption]: Gambar 51. State machine akun pengguna
+  P 431 [Normal]: Gambar 51 menunjukkan dua status akun: aktif dan nonaktif. Admin dapat memindahkan akun lain di antara keduanya, tetapi 
+  P 437 [Caption]: Pseudocode 1. Pseudocode check-out kehadiran
+  P 440 [Caption]: Pseudocode 2. Pseudocode kalkulasi gaji periode
+  P 443 [Caption]: Pseudocode 3. Pseudocode pencatatan barang keluar
+  P 450 [Normal]: Gambar 52 menampilkan ERD sistem yang dikutip dari Laporan KP Gambar 3.29: sembilan entitas dalam dua kelompok, yaitu ke
+  P 452 [Caption]: Gambar 52. ERD sistem Sumber-PVC
+  P 461 [Caption]: Gambar 53. Class diagram sistem Sumber-PVC
+  P 462 [Normal]: Gambar 53 memuat sembilan kelas yang masing-masing memiliki atribut dan metode. Pada bagian atas terdapat BarangPvc yang
+  P 466 [Caption]: Gambar 54. Class diagram MVC
+  P 467 [Normal]: Gambar 54 memperlihatkan tiga kelompok kelas. CheckRole sebagai middleware berada pada kelompok tersendiri; controller (
+  P 469 [Caption]: Tabel 30. Kelas utama dan tanggung jawabnya
+  P 470 [Normal]: Tabel 30 menunjukkan bahwa setiap kelas memiliki tanggung jawab yang dapat dirumuskan dalam satu kalimat. Kelas yang tan
+  P 473 [Normal]: Gambar 55 menampilkan rancangan basis data logis: seluruh tabel dengan kolomnya serta primary key (PK), foreign key (FK)
+  P 475 [Caption]: Gambar 55. Rancangan basis data logis Sumber-PVC
+  P 476 [Normal]: Gambar 55 memuat setiap tabel sebagai kotak yang berisi daftar kolomnya. Kolom bertanda PK adalah kunci utama, FK adalah
+  P 481 [Caption]: Tabel 31. Keputusan rancangan basis data fisik
+  P 482 [Normal]: Tabel 31 menetapkan dua belas aspek fisik. Dua keputusan terpenting adalah pemakaian InnoDB, karena transaksi dan kunci 
+  P 486 [Caption]: Tabel 32. Skema basis data Sumber-PVC
+  P 487 [Normal]: Tabel 32 merangkum sembilan tabel dengan total 98 kolom pada baris jumlah. Tabel dengan kolom terbanyak adalah komponen_
+  P 492 [Caption]: Tabel 33. Kamus data tabel users
+  P 496 [Caption]: Tabel 34. Kamus data tabel karyawan
+  P 499 [Caption]: Tabel 35. Kamus data tabel absensi
+  P 500 [Normal]: Tabel 35 memuat kolom jam_normal dan jam_lembur yang diisi saat check-out, serta status_kehadiran yang membedakan Masuk 
+  P 502 [Caption]: Tabel 36. Kamus data tabel komponen_gaji
+  P 505 [Caption]: Tabel 37. Kamus data tabel setting_gaji
+  P 506 [Normal]: Tabel 37 menunjukkan bahwa kolom yang dipakai aturan saat ini hanya tarif_per_jam_kategori_a dan tarif_per_jam_kategori_
+  P 508 [Caption]: Tabel 38. Kamus data tabel barang_pvc
+  P 511 [Caption]: Tabel 39. Kamus data tabel barang_masuk
+  P 512 [Normal]: Tabel 39 memperlihatkan bahwa setiap baris adalah satu item pada satu transaksi, dengan jumlah bertanda positif dan pema
+  P 514 [Caption]: Tabel 40. Kamus data tabel barang_keluar
+  P 515 [Normal]: Tabel 40 serupa dengan tabel barang masuk, dengan tujuan_penggunaan menggantikan pemasok. Setiap baris pada tabel ini be
+  P 517 [Caption]: Tabel 41. Kamus data tabel notifikasi_stok
+  P 521 [Normal]: Tabel 42 memuat relasi antartabel dan Tabel 43 memuat batasan data. Batasan yang ditegakkan oleh aplikasi (bukan oleh ba
+  P 522 [Caption]: Tabel 42. Relasi antartabel
+  P 523 [Normal]: Tabel 42 memuat tujuh relasi: enam relasi kunci tamu dan satu ketergantungan proses antara setting_gaji dan komponen_gaj
+  P 524 [Caption]: Tabel 43. Batasan data
+  P 525 [Normal]: Tabel 43 memisahkan batasan yang ditegakkan basis data dari yang ditegakkan aplikasi. Batasan pada kolom penegak aplikas
+  P 533 [Caption]: Tabel 44. Prinsip rancangan antarmuka
+  P 534 [Normal]: Tabel 44 menjadi pedoman yang berlaku bagi seluruh halaman. Prinsip yang terkait keamanan, yaitu pembatasan menu menurut
+  P 536 [Caption]: Tabel 45. Daftar halaman antarmuka
+  P 537 [Normal]: Tabel 45 memetakan 17 halaman ke peran, modul, dan use case-nya. Tabel ini dipakai untuk memeriksa kelengkapan: setiap u
+  P 542 [Caption]: Gambar 56. Rancangan antarmuka Login
+  P 543 [Normal]: Gambar 56 memperlihatkan susunan halaman Login. Komponen yang tampil adalah kolom username; kolom kata sandi; tombol mas
+  P 546 [Caption]: Tabel 46. Deskripsi antarmuka Login
+  P 547 [Normal]: Tabel 46 merinci halaman Login. Baris Input dan output menjadi dasar kasus uji: input: username, kata sandi. Output: das
+  P 552 [Caption]: Gambar 57. Rancangan antarmuka Dashboard Admin
+  P 553 [Normal]: Gambar 57 memperlihatkan susunan halaman Dashboard Admin. Komponen yang tampil adalah kartu metrik (karyawan aktif, keha
+  P 556 [Caption]: Tabel 47. Deskripsi antarmuka Dashboard Admin
+  P 557 [Normal]: Tabel 47 merinci halaman Dashboard Admin. Baris Input dan output menjadi dasar kasus uji: output: angka ringkasan, grafi
+  P 562 [Caption]: Gambar 58. Rancangan antarmuka Dashboard HR
+  P 563 [Normal]: Gambar 58 memperlihatkan susunan halaman Dashboard HR. Komponen yang tampil adalah kartu metrik (karyawan aktif, nonakti
+  P 566 [Caption]: Tabel 48. Deskripsi antarmuka Dashboard HR
+  P 567 [Normal]: Tabel 48 merinci halaman Dashboard HR. Baris Input dan output menjadi dasar kasus uji: output: angka ringkasan dan tabel
+  P 572 [Caption]: Gambar 59. Rancangan antarmuka Dashboard Staf Gudang
+  P 573 [Normal]: Gambar 59 memperlihatkan susunan halaman Dashboard Staf Gudang. Komponen yang tampil adalah kartu ringkasan (jumlah vari
+  P 576 [Caption]: Tabel 49. Deskripsi antarmuka Dashboard Staf Gudang
+  P 577 [Normal]: Tabel 49 merinci halaman Dashboard Staf Gudang. Baris Input dan output menjadi dasar kasus uji: output: ringkasan stok, 
+  P 582 [Caption]: Gambar 60. Rancangan antarmuka Manajemen Pengguna
+  P 583 [Normal]: Gambar 60 memperlihatkan susunan halaman Manajemen Pengguna. Komponen yang tampil adalah tabel pengguna (nama, username,
+  P 586 [Caption]: Tabel 50. Deskripsi antarmuka Manajemen Pengguna
+  P 587 [Normal]: Tabel 50 merinci halaman Manajemen Pengguna. Baris Input dan output menjadi dasar kasus uji: input: nama, username, kata
+  P 592 [Caption]: Gambar 61. Rancangan antarmuka Data Karyawan
+  P 593 [Normal]: Gambar 61 memperlihatkan susunan halaman Data Karyawan. Komponen yang tampil adalah tabel karyawan (nama, jabatan, tangg
+  P 596 [Caption]: Tabel 51. Deskripsi antarmuka Data Karyawan
+  P 597 [Normal]: Tabel 51 merinci halaman Data Karyawan. Baris Input dan output menjadi dasar kasus uji: input: nama, jabatan, tanggal ma
+  P 602 [Caption]: Gambar 62. Rancangan antarmuka Pencatatan Kehadiran
+  P 603 [Normal]: Gambar 62 memperlihatkan susunan halaman Pencatatan Kehadiran. Komponen yang tampil adalah pemilih tanggal; tabel presen
+  P 606 [Caption]: Tabel 52. Deskripsi antarmuka Pencatatan Kehadiran
+  P 607 [Normal]: Tabel 52 merinci halaman Pencatatan Kehadiran. Baris Input dan output menjadi dasar kasus uji: input: tanggal, karyawan,
+  P 612 [Caption]: Gambar 63. Rancangan antarmuka Daftar Slip Gaji (Penggajian)
+  P 613 [Normal]: Gambar 63 memperlihatkan susunan halaman Daftar Slip Gaji (Penggajian). Komponen yang tampil adalah pemilih periode (YYY
+  P 616 [Caption]: Tabel 53. Deskripsi antarmuka Daftar Slip Gaji (Penggajian)
+  P 617 [Normal]: Tabel 53 merinci halaman Daftar Slip Gaji (Penggajian). Baris Input dan output menjadi dasar kasus uji: input: periode. 
+  P 622 [Caption]: Gambar 64. Rancangan antarmuka Pengaturan Gaji
+  P 623 [Normal]: Gambar 64 memperlihatkan susunan halaman Pengaturan Gaji. Komponen yang tampil adalah formulir dua kolom tarif (A dan B)
+  P 626 [Caption]: Tabel 54. Deskripsi antarmuka Pengaturan Gaji
+  P 627 [Normal]: Tabel 54 merinci halaman Pengaturan Gaji. Baris Input dan output menjadi dasar kasus uji: input: tarif A dan B (angka ti
+  P 632 [Caption]: Gambar 65. Rancangan antarmuka Detail Slip Gaji
+  P 633 [Normal]: Gambar 65 memperlihatkan susunan halaman Detail Slip Gaji. Komponen yang tampil adalah biodata dan periode; kategori dan
+  P 636 [Caption]: Tabel 55. Deskripsi antarmuka Detail Slip Gaji
+  P 637 [Normal]: Tabel 55 merinci halaman Detail Slip Gaji. Baris Input dan output menjadi dasar kasus uji: output: slip rinci; PDF memua
+  P 642 [Caption]: Gambar 66. Rancangan antarmuka Stok Tersedia
+  P 643 [Normal]: Gambar 66 memperlihatkan susunan halaman Stok Tersedia. Komponen yang tampil adalah tabel produk (kategori, jenis, warna
+  P 646 [Caption]: Tabel 56. Deskripsi antarmuka Stok Tersedia
+  P 647 [Normal]: Tabel 56 merinci halaman Stok Tersedia. Baris Input dan output menjadi dasar kasus uji: output: daftar produk berstatus 
+  P 652 [Caption]: Gambar 67. Rancangan antarmuka Barang Masuk
+  P 653 [Normal]: Gambar 67 memperlihatkan susunan halaman Barang Masuk. Komponen yang tampil adalah formulir batch (tanggal, pemasok/bagi
+  P 656 [Caption]: Tabel 57. Deskripsi antarmuka Barang Masuk
+  P 657 [Normal]: Tabel 57 merinci halaman Barang Masuk. Baris Input dan output menjadi dasar kasus uji: input: tanggal, pemasok, produk, 
+  P 662 [Caption]: Gambar 68. Rancangan antarmuka Barang Keluar
+  P 663 [Normal]: Gambar 68 memperlihatkan susunan halaman Barang Keluar. Komponen yang tampil adalah formulir (tanggal, pelanggan, tujuan
+  P 666 [Caption]: Tabel 58. Deskripsi antarmuka Barang Keluar
+  P 667 [Normal]: Tabel 58 merinci halaman Barang Keluar. Baris Input dan output menjadi dasar kasus uji: input: tanggal, pelanggan, tujua
+  P 672 [Caption]: Gambar 69. Rancangan antarmuka Laporan Gudang
+  P 673 [Normal]: Gambar 69 memperlihatkan susunan halaman Laporan Gudang. Komponen yang tampil adalah filter periode (mingguan/bulanan); 
+  P 676 [Caption]: Tabel 59. Deskripsi antarmuka Laporan Gudang
+  P 677 [Normal]: Tabel 59 merinci halaman Laporan Gudang. Baris Input dan output menjadi dasar kasus uji: output: tabel mutasi dan berkas
+  P 682 [Caption]: Gambar 70. Rancangan antarmuka Master Produk
+  P 683 [Normal]: Gambar 70 memperlihatkan susunan halaman Master Produk. Komponen yang tampil adalah formulir adaptif (jenis dan warna me
+  P 686 [Caption]: Tabel 60. Deskripsi antarmuka Master Produk
+  P 687 [Normal]: Tabel 60 merinci halaman Master Produk. Baris Input dan output menjadi dasar kasus uji: input: kode unik, nama, kategori
+  P 692 [Caption]: Gambar 71. Rancangan antarmuka Laporan Keseluruhan
+  P 693 [Normal]: Gambar 71 memperlihatkan susunan halaman Laporan Keseluruhan. Komponen yang tampil adalah pemilih jenis laporan; pemilih
+  P 696 [Caption]: Tabel 61. Deskripsi antarmuka Laporan Keseluruhan
+  P 697 [Normal]: Tabel 61 merinci halaman Laporan Keseluruhan. Baris Input dan output menjadi dasar kasus uji: input: jenis, periode, for
+  P 702 [Caption]: Gambar 72. Rancangan antarmuka Profil Pengguna
+  P 703 [Normal]: Gambar 72 memperlihatkan susunan halaman Profil Pengguna. Komponen yang tampil adalah formulir profil (nama; kolom lain 
+  P 706 [Caption]: Tabel 62. Deskripsi antarmuka Profil Pengguna
+  P 707 [Normal]: Tabel 62 merinci halaman Profil Pengguna. Baris Input dan output menjadi dasar kasus uji: input: nama, kata sandi lama d
+  P 712 [Normal]: Gambar 73 menunjukkan tiga kelompok komponen: frontend (halaman React yang dirender oleh Inertia), backend (Laravel), da
+  P 714 [Caption]: Gambar 73. Component diagram Sumber-PVC
+  P 715 [Normal]: Gambar 73 memuat tiga kelompok komponen. Kelompok frontend berisi halaman React yang dirender melalui Inertia. Kelompok 
+  P 719 [Caption]: Tabel 63. Deskripsi komponen
+  P 720 [Normal]: Tabel 63 menghubungkan setiap komponen dengan use case yang dilayaninya. Dari tabel ini terlihat bahwa modul penggajian 
+  P 723 [Caption]: Tabel 64. Komponen backend
+  P 724 [Normal]: Tabel 64 menunjukkan bahwa wewenang tiap controller sejalan dengan matriks hak akses pada Tabel 14. PayrollController me
+  P 727 [Caption]: Tabel 65. Komponen frontend
+  P 728 [Normal]: Tabel 65 menunjukkan bahwa tiap kelompok halaman berpadanan dengan bagian pada BAB V. Dengan korespondensi ini, QA dapat
+  P 731 [Caption]: Tabel 66. Komponen basis data
+  P 732 [Normal]: Tabel 66 mencatat bahwa dua komponen, yaitu data awal produk dan pencadangan, masih bergantung pada keputusan eksternal:
+  P 735 [Normal]: Tabel 67 memuat pustaka dan layanan eksternal. Kolom versi purwarupa dikutip dari Laporan KP Final dan kolom target dari
+  P 736 [Caption]: Tabel 67. Pustaka eksternal dan dependensi
+  P 737 [Normal]: Tabel 67 mencatat bahwa pustaka berlisensi permisif (MIT, Apache-2.0, dan BSD-3) menurut keterangan umum proyek masing-m
+  P 742 [Caption]: Gambar 74. Deployment diagram purwarupa (XAMPP lokal)
+  P 743 [Normal]: Gambar 74 menempatkan peramban pengguna pada jaringan lokal, sedangkan Apache dan PHP, aplikasi Laravel, serta MySQL dan
+  P 747 [Caption]: Gambar 75. Deployment diagram target Capstone (Vercel dan MySQL production)
+  P 748 [Normal]: Gambar 75 menempatkan peramban yang mengakses aplikasi melalui HTTPS pada Vercel, tempat aplikasi berjalan sebagai fungs
+  P 751 [Caption]: Tabel 68. Dampak perbedaan lingkungan purwarupa dan target
+  P 752 [Normal]: Tabel 68 menegaskan bahwa lima aspek lingkungan berbeda antara purwarupa dan target, dan tiap perbedaan memiliki konseku
+  P 756 [Caption]: Tabel 69. Kebutuhan perangkat keras
+  P 760 [Caption]: Tabel 70. Kebutuhan perangkat lunak
+  P 761 [Normal]: Tabel 70 memisahkan perangkat lunak pengguna akhir (peramban) dari perangkat lunak pengembang (Composer, Node.js, Git, F
+  P 764 [Caption]: Tabel 71. Antarmuka komunikasi
+  P 765 [Normal]: Tabel 71 merinci empat jalur komunikasi. Jalur pertama dan kedua harus dilindungi: HTTPS dan CSRF di sisi pengguna, sert
+  P 787 [Normal]: Tabel 72 menelusuri tiap use case ke kebutuhan, aturan bisnis, halaman antarmuka, diagram, dan data. Pemetaan kebutuhan 
+  P 788 [Caption]: Tabel 72. Ketertelusuran use case ke rancangan
+  P 790 [Normal]: Tabel 73 menelusuri kebutuhan non-fungsional dan keamanan yang dirujuk pada dokumen ini ke bagian rancangan.
+  P 791 [Caption]: Tabel 73. Ketertelusuran kebutuhan non-fungsional dan keamanan
+  P 792 [Normal]: Tabel 73 menelusuri kebutuhan non-fungsional dan keamanan ke keputusan rancangan. Butir yang pembuktiannya bergantung pa
+  P 793 [Normal]: Tabel 74 memetakan temuan cacat purwarupa (BUG-001–BUG-009) yang oleh SRS dinyatakan ditutup oleh kebutuhan tertentu ke 
+  P 794 [Caption]: Tabel 74. Pemetaan temuan cacat purwarupa ke rancangan
+  P 795 [Normal]: Tabel 74 menunjukkan bahwa catatan bug yang telah ada pada workbook sudah dipertimbangkan dalam rancangan. Status penyel
+  P 812 [Normal]: Tabel 75 mencantumkan seluruh hal yang tidak dapat diputuskan dari dokumen sumber dan karenanya tidak diisi dengan asums
+  P 813 [Caption]: Tabel 75. Daftar Perlu Konfirmasi (PK)
+  P 814 [Normal]: Tabel 75 adalah daftar kerja bagi tim: butir PK-01, PK-02, PK-03, dan PK-26 telah diputuskan mengikuti Charter, SRS, dan
+  P 830 [Normal]: Tabel 76 merangkum ketidaksesuaian yang ditemukan antarsumber beserta cara dokumen ini menanganinya. Tidak ada ketidakse
+  P 831 [Caption]: Tabel 76. Ketidaksesuaian antardokumen
+  P 832 [Normal]: Tabel 76 menunjukkan bahwa ketidaksesuaian terbanyak muncul antara Laporan KP (purwarupa) dan SRS atau Charter (target).
+  P 839 [Normal]: Tabel 77 memuat sepuluh pemeriksaan sesuai ketentuan validasi. Hasil dinyatakan apa adanya: Terpenuhi berarti konsisten 
+  P 840 [Caption]: Tabel 77. Hasil validasi dokumen
+  P 841 [Normal]: Tabel 77 mencatat hasil pemeriksaan dokumen. Hasil ini hanya menyatakan bahwa dokumen telah diperiksa konsistensinya, da
+--- TABLES (83) ---
+  T00: 8x2 hdr=['Butir', 'Keterangan']
+  T01: 5x4 hdr=['Peran', 'Nama', 'NIM / NIP', 'Tanda Tangan / Tanggal']
+  T02: 2x5 hdr=['Versi', 'Tanggal', 'Penulis', 'Deskripsi perubahan', 'Disetujui oleh']
+  T03: 25x3 hdr=['Singkatan', 'Kepanjangan', 'Keterangan']
+  T04: 7x3 hdr=['Pembaca', 'Kepentingan terhadap SDD', 'Bagian yang dibaca']
+  T05: 6x4 hdr=['Modul', 'Cakupan rancangan', 'Kebutuhan fungsional', 'Use case']
+  T06: 8x3 hdr=['Bab', 'Isi', 'Fokus rancangan']
+  T07: 6x3 hdr=['Penanda', 'Arti', 'Contoh penggunaan']
+  T08: 7x3 hdr=['Kode', 'Dokumen', 'Peran dalam SDD']
+  T09: 22x2 hdr=['Istilah / Akronim', 'Definisi / Kepanjangan']
+  T10: 6x4 hdr=['No.', 'Permasalahan sistem berjalan', 'Jawaban rancangan', 'Modul / UC']
+  T11: 5x3 hdr=['Entitas luar', 'Masuk ke sistem', 'Keluar dari sistem']
+  T12: 8x3 hdr=['Elemen', 'Tanggung jawab', 'Sumber']
+  T13: 8x4 hdr=['Kode', 'Keputusan', 'Alasan', 'Status']
+  T14: 6x4 hdr=['Lapisan', 'Komponen', 'Tanggung jawab', 'Contoh dari rancangan']
+  T15: 4x3 hdr=['Jenis interaksi', 'Mekanisme', 'Contoh']
+  T16: 13x5 hdr=['Fitur', 'Admin', 'HR', 'Staf Gudang', 'Rujukan']
+  T17: 17x4 hdr=['Komponen', 'Purwarupa [KP]', 'Target Capstone [SRS/CH]', 'Fungsi']
+  T18: 14x5 hdr=['UC', 'Nama', 'Aktor', 'Modul', 'Status pemodelan']
+  T19: 9x2 hdr=['Komponen', 'Rincian UC-01']
+  T20: 9x2 hdr=['Komponen', 'Rincian UC-02']
+  T21: 9x2 hdr=['Komponen', 'Rincian UC-03']
+  T22: 9x2 hdr=['Komponen', 'Rincian UC-04']
+  T23: 9x2 hdr=['Komponen', 'Rincian UC-05']
+  T24: 9x2 hdr=['Komponen', 'Rincian UC-06']
+  T25: 9x2 hdr=['Komponen', 'Rincian UC-07']
+  T26: 9x2 hdr=['Komponen', 'Rincian UC-08']
+  T27: 9x2 hdr=['Komponen', 'Rincian UC-09']
+  T28: 9x2 hdr=['Komponen', 'Rincian UC-10']
+  T29: 9x2 hdr=['Komponen', 'Rincian UC-11']
+  T30: 9x2 hdr=['Komponen', 'Rincian UC-12']
+  T31: 9x2 hdr=['Komponen', 'Rincian UC-13']
+  T32: 1x1 hdr=['PROSEDUR CheckOut(id_absensi, duras']
+  T33: 1x1 hdr=['PROSEDUR HitungGajiPeriode(periode)']
+  T34: 1x1 hdr=['PROSEDUR CatatBarangKeluar(tanggal,']
+  T35: 13x3 hdr=['Kelas', 'Lapisan', 'Tanggung jawab']
+  T36: 13x3 hdr=['Aspek', 'Keputusan', 'Sumber / status']
+  T37: 11x4 hdr=['No.', 'Nama tabel', 'Deskripsi', 'Jumlah kolom']
+  T38: 10x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T39: 9x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T40: 14x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T41: 18x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T42: 9x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T43: 12x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T44: 8x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T45: 8x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T46: 7x6 hdr=['No.', 'Kolom', 'Tipe logis', 'Kunci', 'Boleh null', 'Keterangan']
+  T47: 8x6 hdr=['No.', 'Tabel induk', 'Tabel anak', 'Foreign key', 'Kardinalitas', 'Perilaku hapus']
+  T48: 13x5 hdr=['No.', 'Batasan', 'Tabel / kolom', 'Penegak', 'Sumber']
+  T49: 8x3 hdr=['Prinsip', 'Penerapan', 'Sumber']
+  T50: 18x5 hdr=['Subbab', 'Halaman', 'Rancangan (KP)', 'Realisasi (KP)', 'Use case']
+  T51: 9x2 hdr=['Atribut', 'Deskripsi']
+  T52: 9x2 hdr=['Atribut', 'Deskripsi']
+  T53: 9x2 hdr=['Atribut', 'Deskripsi']
+  T54: 9x2 hdr=['Atribut', 'Deskripsi']
+  T55: 9x2 hdr=['Atribut', 'Deskripsi']
+  T56: 9x2 hdr=['Atribut', 'Deskripsi']
+  T57: 9x2 hdr=['Atribut', 'Deskripsi']
+  T58: 9x2 hdr=['Atribut', 'Deskripsi']
+  T59: 9x2 hdr=['Atribut', 'Deskripsi']
+  T60: 9x2 hdr=['Atribut', 'Deskripsi']
+  T61: 9x2 hdr=['Atribut', 'Deskripsi']
+  T62: 9x2 hdr=['Atribut', 'Deskripsi']
+  T63: 9x2 hdr=['Atribut', 'Deskripsi']
+  T64: 9x2 hdr=['Atribut', 'Deskripsi']
+  T65: 9x2 hdr=['Atribut', 'Deskripsi']
+  T66: 9x2 hdr=['Atribut', 'Deskripsi']
+  T67: 9x2 hdr=['Atribut', 'Deskripsi']
+  T68: 11x5 hdr=['No.', 'Komponen', 'Deskripsi', 'Tanggung jawab', 'Dependensi']
+  T69: 12x4 hdr=['No.', 'Komponen', 'Deskripsi', 'Keterangan']
+  T70: 9x4 hdr=['No.', 'Komponen', 'Deskripsi', 'Keterangan']
+  T71: 6x4 hdr=['No.', 'Komponen', 'Deskripsi', 'Keterangan']
+  T72: 12x5 hdr=['No.', 'Nama pustaka', 'Versi (KP / target)', 'Fungsi', 'Sumber / lisensi']
+  T73: 6x4 hdr=['Aspek', 'Purwarupa', 'Target Capstone', 'Dampak rancangan']
+  T74: 6x4 hdr=['No.', 'Perangkat', 'Spesifikasi minimum (usulan)', 'Spesifikasi rekomendasi (usulan)']
+  T75: 9x4 hdr=['No.', 'Perangkat lunak', 'Versi', 'Fungsi']
+  T76: 5x5 hdr=['No.', 'Antarmuka', 'Protokol', 'Format data', 'Keterangan']
+  T77: 14x5 hdr=['UC', 'Kebutuhan dan aturan', 'Antarmuka', 'Diagram', 'Data']
+  T78: 11x2 hdr=['Kebutuhan', 'Bagian rancangan']
+  T79: 10x4 hdr=['Temuan', 'Masalah', 'Ditutup oleh (SRS)', 'Rancangan SDD']
+  T80: 34x4 hdr=['Kode', 'Butir', 'Perlakuan di SDD', 'Pemutus / langkah']
+  T81: 16x5 hdr=['No.', 'Topik', 'Sisi A', 'Sisi B', 'Penanganan di SDD']
+  T82: 11x4 hdr=['No.', 'Pemeriksaan', 'Hasil', 'Dasar dan catatan']
+--- STALE / AGILE SWEEP ---
+  Pattern [waterfall_seq]: 4 hits
+    - P21: Dokumen ini menjelaskan rancangan perangkat lunak Sumber-PVC, yaitu aplikasi web internal yang menggantikan pe
+    - P33: Dokumen terdiri atas enam bab yang berurutan dari gambaran besar ke rincian teknis. Tabel 4 meringkas isi seti
+    - P770: [4] Tim OUTSOLERS (2026). Sprint_Waterfall_SumberPVC: WBS, Fase dan Timeline, Task Board, Deliverables, Risk R
+    - T81R1: 1 | Metodologi | Charter: Agile/Scrum | Workbook/WBS dan instruksi proyek: Waterfall | Mengikuti Waterfall; Ch
+  Pattern [old_roles]: 4 hits
+    - P27: Sumber-PVC adalah aplikasi web responsif (desktop dan tablet) yang dioperasikan oleh tiga peran pengguna, yait
+    - P84: Sumber-PVC memakai pola modern monolith dengan struktur MVC yang diperkaya service layer. Laravel menyediakan 
+    - P111: Pada Sumber-PVC terdapat tiga peran, yaitu Admin, HR, dan Staf Gudang (BR-01). Pemisahan ini menjaga kerahasia
+    - P116: Mekanisme RBAC pada rancangan target mengikuti Charter dan WBS (paket 3.2 dan 4.2), yaitu Spatie Laravel Permi
+  Pattern [old_db_ent]: 9 hits
+    - P446: Bab ini menguraikan rancangan data: model entitas dan relasi, struktur kelas, rancangan basis data logis dan f
+    - P450: Gambar 52 menampilkan ERD sistem yang dikutip dari Laporan KP Gambar 3.29: sembilan entitas dalam dua kelompok
+    - P456: SRS Lampiran A No. 15 dan WBS paket 4.1 menyebut "10 tabel", sedangkan ERD KP memuat sembilan entitas aplikasi
+    - P487: Tabel 32 merangkum sembilan tabel dengan total 98 kolom pada baris jumlah. Tabel dengan kolom terbanyak adalah
+    - T12R5: Model Eloquent | Representasi sembilan tabel dan relasinya; seluruh akses data melalui ORM | [KP]
+    - T71R1: 1 | Server MySQL (InnoDB) | Menyimpan sembilan tabel aplikasi | Versi production [PK-22]
+    - T80R4: PK-04 | Jumlah tabel: sembilan (ERD KP) atau sepuluh (SRS A No. 15, WBS 4.1) | Sembilan tabel aplikasi; selisi
+    - T81R5: 5 | Jumlah tabel | KP: 9 entitas | WBS 4.1: 10 tabel | Sembilan tabel [PK-04]
+    - T82R6: 6 | ERD sesuai sembilan tabel final | Terpenuhi dengan catatan | Sembilan entitas pada Gambar 52 dan Gambar 55
+  Pattern [old_kp_refs]: 149 hits
+    - P22: SDD ini menjawab pertanyaan bagaimana sistem dibangun, sedangkan pertanyaan apa yang harus dilakukan sistem di
+    - P31: Dasar keputusan rancangan. Laporan KP Final menggambarkan purwarupa yang telah dibangun pada Kerja Praktik (Ag
+    - P40: Selain itu, status pekerjaan dibedakan menjadi direncanakan, sedang dikerjakan, terimplementasi pada purwarupa
+    - P44: Tabel 6 membedakan dokumen yang berwenang atas kebutuhan (SRS) dari dokumen yang menjadi sumber fakta implemen
+    - P55: Sumber PVC mengelola tiga proses utama secara manual: pencatatan stok barang jadi pada buku stok, presensi bur
+    - P72: Arsitektur sistem menjelaskan bagaimana elemen-elemen utama perangkat lunak disusun dan saling berkomunikasi. 
+    - P81: Elemen pembuat berkas dicatat secara terpisah karena perilakunya dipengaruhi lingkungan eksekusi. Pada purwaru
+    - P84: Sumber-PVC memakai pola modern monolith dengan struktur MVC yang diperkaya service layer. Laravel menyediakan 
+    - P87: Tabel 11 merekam tujuh keputusan arsitektur (AD-01 sampai AD-07) beserta alasan dan statusnya. Lima di antaran
+    - P98: Catatan: ReportController dan DashboardController pada purwarupa membaca data langsung dari model tanpa servic
+    - P104: Empat langkah bernomor pada Gambar 4 menjelaskan siklus satu permintaan. Klien mengirim permintaan HTTP(S) bes
+    - P106: Lingkungan server berbeda antara purwarupa dan target Capstone. Purwarupa berjalan pada Apache di XAMPP pada j
+    - P116: Mekanisme RBAC pada rancangan target mengikuti Charter dan WBS (paket 3.2 dan 4.2), yaitu Spatie Laravel Permi
+    - P118: Technology stack adalah susunan teknologi yang membentuk aplikasi, mulai dari bahasa dan kerangka kerja hingga
+    - P119: Tabel 15 merangkum teknologi yang dipakai. Versi purwarupa dikutip dari Laporan KP Final, sedangkan versi targ
+    - P121: Tabel 15 menunjukkan dua kolom versi karena sumbernya berbeda: kolom purwarupa dikutip dari Laporan KP, sedang
+    - P127: Sumber-PVC menyediakan 13 use case (UC-01 sampai UC-13) yang dikelompokkan dalam lima modul pada Tabel 3. Semb
+    - P129: Tabel 16 melengkapi diagram dengan keterangan modul dan status pemodelan. Kolom status memperlihatkan pekerjaa
+    - P132: Use case diagram pada Laporan KP dibagi menurut aktor menjadi empat diagram: Gambar 5 untuk fungsi bersama sel
+    - P155: Skenario berikut memuat kondisi awal, alur normal, alur alternatif, dan kondisi akhir. UC-01 sampai UC-09 diku
+    - P236: Diagram aktivitas UC-01 sampai UC-08 memakai gambar dari Laporan KP (Gambar 15–Gambar 27). Diagram aktivitas U
+    - P237: Diagram aktivitas dari Laporan KP
+    - P253: Gambar 18 memuat kalkulasi gaji periode. Narasi Laporan KP untuk gambar ini menyebut komponen insentif dan pot
+    - P336: Diagram sequence menunjukkan urutan pesan antara aktor, halaman, controller, middleware, service, model, dan b
+    - P337: Diagram sequence dari Laporan KP
+    - P338: Diagram sequence dari Laporan KP dimulai dari proses login. Diagram berikut memperlihatkan urutan pesan pada p
+    - P435: Tiga algoritma berikut menuliskan logika yang telah divisualisasikan pada flowchart subbab 3.5. Pseudocode ini
+    - P446: Bab ini menguraikan rancangan data: model entitas dan relasi, struktur kelas, rancangan basis data logis dan f
+    - P450: Gambar 52 menampilkan ERD sistem yang dikutip dari Laporan KP Gambar 3.29: sembilan entitas dalam dua kelompok
+    - P459: Laporan KP Gambar 3.27 memuat class diagram sistem, tetapi atribut kelasnya tidak sepenuhnya selaras dengan ER
+    ... (+119 more)
+  Pattern [sprint_count]: 0 hits
+  IDs KF (31): ['KF-01', 'KF-02', 'KF-03', 'KF-04', 'KF-05', 'KF-06', 'KF-07', 'KF-08', 'KF-09', 'KF-10', 'KF-11', 'KF-12', 'KF-13', 'KF-14', 'KF-15']... (max=KF-32)
+  IDs KNF (7): ['KNF-01', 'KNF-02', 'KNF-03', 'KNF-04', 'KNF-05', 'KNF-06', 'KNF-07'] (max=KNF-07)
+  IDs UC (13): ['UC-01', 'UC-02', 'UC-03', 'UC-04', 'UC-05', 'UC-06', 'UC-07', 'UC-08', 'UC-09', 'UC-10', 'UC-11', 'UC-12', 'UC-13'] (max=UC-13)
+  IDs BR (17): ['BR-01', 'BR-02', 'BR-03', 'BR-04', 'BR-05', 'BR-06', 'BR-07', 'BR-08', 'BR-09', 'BR-10', 'BR-11', 'BR-12', 'BR-13', 'BR-14', 'BR-15']... (max=BR-17)
+  IDs SP (0): [] (max=-)
+  IDs WP (98): ['1.1', '1.2', '1.3', '1.4', '1.5', '2.0', '2.1', '2.12', '2.15', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7']... (max=6.9)
+================ RefSRS: Referensi SRS.docx ================
+Paragraphs: 717 | Tables: 5 | Sections: 7
+Top styles: [('List Paragraph', 556), ('Normal', 130), ('Heading 2', 22), ('Heading 1', 7), ('table of figures', 1), ('Caption', 1)]
+  Sec0: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec1: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec2: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec3: orient=LANDSCAPE (1) w=10692130 h=7560310 hdr='' ftr=''
+  Sec4: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec5: orient=LANDSCAPE (1) w=10692130 h=7560310 hdr='' ftr=''
+  Sec6: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+--- HEADINGS ---
+  P   5 [Heading 1]: DAFTAR GAMBAR
+  P   9 [Heading 1]: . INTRODUCE
+  P  11 [Heading 2]: Purpose
+  P  14 [Heading 2]: Intended Audience and Reading Suggestions
+  P  29 [Heading 2]: Project Scope
+  P  32 [Heading 2]: References
+  P  36 [Heading 1]: . OVERALL DESCRIPTION
+  P  38 [Heading 2]: Organitations
+  P  41 [Heading 2]: Product Perspective
+  P  43 [Heading 2]: User Classes and Characteristics
+  P  64 [Heading 2]: Operating Environment
+  P  86 [Heading 2]: Design and Implementation Constrains
+  P  97 [Heading 2]: Assumptions and Dependencies
+  P 107 [Heading 1]: . FUNCTIONAL REQUIREMENTS
+  P 110 [Heading 2]: Detailed Functional Requirements
+  P 174 [Heading 2]: Use Case Diagram
+  P 178 [Heading 2]: Use Case Scenario
+  P 543 [Heading 1]: . NON FUNCTIONAL REQUIREMENTS
+  P 558 [Heading 2]: Performance Requirements
+  P 565 [Heading 2]: Safety Requirements
+  P 572 [Heading 2]: Software Quality Attributes
+  P 619 [Heading 1]: . DATA REQUIREMENTS
+  P 622 [Heading 2]: Input
+  P 651 [Heading 2]: Output
+  P 674 [Heading 1]: . INTERFACE REQUIREMENTS
+  P 677 [Heading 2]: User Interface
+  P 693 [Heading 2]: Hardware Interface
+  P 696 [Heading 2]: Software Interface
+  P 706 [Heading 2]: Communication Interface
+Embedded blip paragraphs: 1 | Field instructions: ['PAGEREF', 'SEQ', 'TOC']
+Captions/Gambar/Tabel markers (2):
+  P   7 [table of figures]: Gambar 1. Use Case Diagram	15
+  P 176 [Caption]: Gambar 1. Use Case Diagram
+--- TABLES (5) ---
+  T00: 46x8 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Ketua KBK', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T01: 18x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T02: 3x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T03: 4x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T04: 54x9 hdr=['Entitas', 'Atribut', 'Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Koordinator TA', 'Ketua Jurusan', 'Ketua KBK', 'Admin Keuangan']
+================ RefSDD: Referensi SDD.docx ================
+Paragraphs: 1092 | Tables: 4 | Sections: 5
+Top styles: [('List Paragraph', 419), ('Normal', 402), ('table of figures', 100), ('Caption', 100), ('Heading 3', 46), ('Heading 2', 18), ('Heading 1', 7)]
+  Sec0: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec1: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec2: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+  Sec3: orient=LANDSCAPE (1) w=10692130 h=7560310 hdr='' ftr=''
+  Sec4: orient=PORTRAIT (0) w=7560310 h=10692130 hdr='' ftr=''
+--- HEADINGS ---
+  P   5 [Heading 1]: DAFTAR GAMBAR
+  P 108 [Heading 1]: . INTRODUCTION
+  P 110 [Heading 2]: Purpose
+  P 113 [Heading 2]: Scope
+  P 116 [Heading 2]: Overview
+  P 119 [Heading 2]: References
+  P 130 [Heading 2]: Definitions and Acronyms
+  P 157 [Heading 1]: . SYSTEM OVERVIEW
+  P 162 [Heading 1]: . APPLICATION DESIGN
+  P 164 [Heading 2]: Use Case Diagram
+  P 170 [Heading 2]: Use Case Scenario
+  P 534 [Heading 2]: Class Diagram
+  P 537 [Heading 2]: Sequence Diagran
+  P 538 [Heading 3]: Registrasi & Login
+  P 544 [Heading 3]: Upload Judul & Proposal TA1
+  P 548 [Heading 3]: Penjadwalan Seminar TA1
+  P 556 [Heading 3]: Upload Dokumen TA2
+  P 560 [Heading 3]: Penilaian Dosen Penguji
+  P 567 [Heading 3]: Verifikasi Proposal oleh Koordinator
+  P 571 [Heading 3]: Revisi Judul Proposal
+  P 576 [Heading 3]: Unduh Template TA
+  P 580 [Heading 3]: Ganti Password
+  P 586 [Heading 3]: Lihat Status Pengajuan TA
+  P 590 [Heading 3]: Cetak Kartu Bimbingan
+  P 596 [Heading 3]: Unduh Sertifikat TA
+  P 600 [Heading 3]: Pengajuan Permohonan Pembimbing
+  P 606 [Heading 3]: Persetujuan Dosen Pembimbing
+  P 610 [Heading 3]: Upload Bukti Bimbingan
+  P 616 [Heading 3]: Verifikasi Bukti Bimbingan
+  P 620 [Heading 3]: Permohonan Seminar TA
+  P 626 [Heading 3]: Validasi Permohonan Seminar oleh Koordinator
+  P 630 [Heading 3]: Pengumuman Jadwal Seminar
+  P 636 [Heading 3]: Unduh Berita Acara Seminar
+  P 640 [Heading 3]: Unggah Laporan Akhir
+  P 644 [Heading 3]: Revisi Laporan oleh Mahasiswa
+  P 648 [Heading 3]: Validasi Laporan Akhir oleh Dosen
+  P 654 [Heading 3]: Pendaftaran Sidang
+  P 658 [Heading 3]: Penjadwalan Sidang
+  P 664 [Heading 3]: Penilaian Sidang
+  P 668 [Heading 3]: Pengajuan Surat Keterangan Lulus
+  P 673 [Heading 3]: Cetak Surat Keterangan Lulus
+  P 677 [Heading 3]: Registrasi Dosen
+  P 683 [Heading 3]: Reset Password Pengguna
+  P 687 [Heading 3]: Notifikasi Pengingat Jadwal
+  P 693 [Heading 3]: Upload CV Mahasiswa
+  P 697 [Heading 3]: Permintaan Revisi Judul
+  P 702 [Heading 3]: Validasi Revisi Judul oleh Dosen
+  P 706 [Heading 3]: Penugasan Dosen Pembimbing oleh Koordinator
+  P 710 [Heading 3]: Export Data Mahasiswa TA
+  P 714 [Heading 3]: Lihat Progress TA Mahasiswa
+  P 719 [Heading 3]: Kirim Feedback oleh Dosen
+  P 723 [Heading 3]: Upload Foto Mahasiswa
+  P 729 [Heading 3]: Generate Sertifikat Seminar
+  P 733 [Heading 3]: Login Koordinator TA
+  P 740 [Heading 3]: Monitoring Jumlah TA Aktif
+  P 745 [Heading 3]: Pengelolaan Ruang Seminar
+  P 750 [Heading 3]: Penunjukan Penguji Sidang
+  P 754 [Heading 3]: Pembuatan Rekap Nilai
+  P 760 [Heading 3]: Download Template TA
+  P 765 [Heading 2]: Activity Diagram
+  P 841 [Heading 2]: State Diagram
+  P 845 [Heading 2]: Deployment Diagram
+  P 850 [Heading 1]: . DATA DESIGN
+  P 852 [Heading 2]: Logical Design
+  P 871 [Heading 2]: Physical Design
+  P 941 [Heading 1]: . USER INTERFACE DESIGN
+  P1052 [Heading 1]: . INTERFACE REQUIREMENTS
+  P1055 [Heading 2]: User Interface
+  P1058 [Heading 2]: Hardware Interface
+  P1061 [Heading 2]: Software Interface
+  P1079 [Heading 2]: Communication Interface
+Embedded blip paragraphs: 100 | Field instructions: ['PAGEREF', 'SEQ', 'TOC']
+Captions/Gambar/Tabel markers (200):
+  P   7 [table of figures]: Gambar 1. Use Case Diagram	6
+  P   8 [table of figures]: Gambar 2. Class Diagramz	36
+  P   9 [table of figures]: Gambar 3. Sequence Diagram Registrasi & Login	36
+  P  10 [table of figures]: Gambar 4. Sequence Diagram Upload Judul & Proposal TA1	37
+  P  11 [table of figures]: Gambar 5. Sequence Diagram Penjadwalan Seminar TA1	37
+  P  12 [table of figures]: Gambar 6. Sequence Diagram Upload Dokumen TA2	38
+  P  13 [table of figures]: Gambar 7. Sequence Diagram Penilaian Dosen Penguji	38
+  P  14 [table of figures]: Gambar 8. Sequence Diagram Verifikasi proposal Oleh Koordinator	39
+  P  15 [table of figures]: Gambar 9. Sequence Diagram Revisi Judul Proposal	39
+  P  16 [table of figures]: Gambar 10. Sequence Diagram Unduh Template TA	40
+  P  17 [table of figures]: Gambar 11. Sequence Diagram Ganti Password	40
+  P  18 [table of figures]: Gambar 12. Sequence Diagram Lihat Status Pengajuan TA	41
+  P  19 [table of figures]: Gambar 13. Sequence Diagram Cetak Kartu Bimbingan	41
+  P  20 [table of figures]: Gambar 14. Sequence Diagram Unduh Sertifikat TA	42
+  P  21 [table of figures]: Gambar 15. Sequence Diagram Pengajuan Permohonan Bimbingan	42
+  P  22 [table of figures]: Gambar 16. Sequence Diagram Persetujuan Dosen Pembimbing	43
+  P  23 [table of figures]: Gambar 17. Sequence Diagram Upload Bukti Bimbingan	43
+  P  24 [table of figures]: Gambar 18. Sequence Diagram Verifikasi Bukti Bimbingan	44
+  P  25 [table of figures]: Gambar 19. Sequence Diagram Permohonan Seminar TA	44
+  P  26 [table of figures]: Gambar 20. Sequence Diagram Validasi Permohonan Seminar oleh koordinator	45
+  P  27 [table of figures]: Gambar 21. Sequence Diagram Pengumuman Jadwal Seminar	45
+  P  28 [table of figures]: Gambar 22. Sequence Diagram Unduh Berita Acara Seminar	46
+  P  29 [table of figures]: Gambar 23. Sequence Diagram Unggah Laporan Akhir	46
+  P  30 [table of figures]: Gambar 24. Sequence Diagram Revisi Laporan oleh Mahasiswa	47
+  P  31 [table of figures]: Gambar 25. Sequence Diagram Validasi Laporan Akhir Oleh Dosen	47
+  P  32 [table of figures]: Gambar 26. Sequence Diagram Pendaftaran Sidang	48
+  P  33 [table of figures]: Gambar 27. Sequence Diagram Penjadwalan Sidang	48
+  P  34 [table of figures]: Gambar 28. Sequence Diagram Penilaian Sidang	49
+  P  35 [table of figures]: Gambar 29. Sequence Diagram Pengajuan Surat Keterangan Lulus	49
+  P  36 [table of figures]: Gambar 30. Sequence Diagram Cetak Surat Keterangan Lulus	50
+  P  37 [table of figures]: Gambar 31. Sequence Diagram Registrasi Dosen	50
+  P  38 [table of figures]: Gambar 32. Sequence Diagram Reset password Pengguna	51
+  P  39 [table of figures]: Gambar 33. Sequence Diagram Notifikasi pengingat Jadwal	51
+  P  40 [table of figures]: Gambar 34. Sequence Diagram Upload CV Mahasiswa	52
+  P  41 [table of figures]: Gambar 35. Sequence Diagram Permintaan Revisi Judul	52
+  P  42 [table of figures]: Gambar 36. Sequence Diagram Validasi Rvisi Judul oleh Dosen	53
+  P  43 [table of figures]: Gambar 37. Sequence Diagram Penugasan Dosen Pembimbing oleh Koordinator	53
+  P  44 [table of figures]: Gambar 38. Sequence Diagram Export data Mahasiswa TA	54
+  P  45 [table of figures]: Gambar 39. Sequence Diagram Lihat Progress TA Mahasiswa	54
+  P  46 [table of figures]: Gambar 40. Sequence Diagram Kirim Feedback oleh Dosen	55
+  P  47 [table of figures]: Gambar 41. Sequence Diagram Upload Foto Mahasiswa	55
+  P  48 [table of figures]: Gambar 42. Sequence Diagram Generate Sertifikat Seminar	56
+  P  49 [table of figures]: Gambar 43. Sequence Diagram Login Koordinator TA	56
+  P  50 [table of figures]: Gambar 44. Sequence Diagram Monitoring Jumlah TA Aktif	57
+  P  51 [table of figures]: Gambar 45. Sequence Diagram Pengelolaan Ruang Seminar	57
+  P  52 [table of figures]: Gambar 46. Sequence Diagram Penunjukan Penguji Sidang	58
+  P  53 [table of figures]: Gambar 47. Sequence Diagram Pembuatan Rekap Nilai	58
+  P  54 [table of figures]: Gambar 48. Sequence Diagram Download Template TA	59
+  P  55 [table of figures]: Gambar 49. Activity Diagram 1	60
+  P  56 [table of figures]: Gambar 50. Activity Diagram 2	62
+  P  57 [table of figures]: Gambar 51. Activity Diagram 3	64
+  P  58 [table of figures]: Gambar 52 State Diagram	66
+  P  59 [table of figures]: Gambar 53. Deployment Diagram	67
+  P  60 [table of figures]: Gambar 54. ERD Manajemen Mahasiswa XYZ	70
+  P  61 [table of figures]: Gambar 55. Tampilan Login	74
+  P  62 [table of figures]: Gambar 56. Tampilan Lupa Password	74
+  P  63 [table of figures]: Gambar 57. Tampilan Reset Password	75
+  P  64 [table of figures]: Gambar 58. Tampilan login Mahasiswa	75
+  P  65 [table of figures]: Gambar 59. Tampilan login Mahasiswa 2	75
+  P  66 [table of figures]: Gambar 60. Tampilan Dashboard Mahasiswa Menu Ringkasan	76
+  P  67 [table of figures]: Gambar 61. Tampilan Dashboard Mahasiswa Menu Ringkasan 2	76
+  P  68 [table of figures]: Gambar 62. Tampilan Dashboard Mahasiswa Menu Profil	76
+  P  69 [table of figures]: Gambar 63. Tampilan Dashboard Mahasiswa Menu Pendaftaran TA	77
+  P  70 [table of figures]: Gambar 64. Tampilan Dashboard Mahasiswa Menu Bimbingan	77
+  P  71 [table of figures]: Gambar 65. Tampilan Dashboard Mahasiswa Menu Seminar TA	77
+  P  72 [table of figures]: Gambar 66. Tampilan Dashboard Mahasiswa Menu Nilai	78
+  P  73 [table of figures]: Gambar 67. Tampilan Dashboard Mahasiswa Menu Pembayaran	78
+  P  74 [table of figures]: Gambar 68. Tampilan Dashboard Mahasiswa Menu Pembayaran 2	78
+  P  75 [table of figures]: Gambar 69. Tampilan Dashboard Mahasiswa Menu Dokumen	79
+  P  76 [table of figures]: Gambar 70. Tampilan Login Dosen Pembimbing	79
+  P  77 [table of figures]: Gambar 71. Tampilan Dashboard Dosen Pembimbing Menu Mahasiswa Bimbingan	79
+  P  78 [table of figures]: Gambar 72. Tampilan Dashboard Dosen Pembimbing Menu Jadwal Bimbingan	80
+  P  79 [table of figures]: Gambar 73. Tampilan Dashboard Dosen Pembimbing Menu Review Dokumen	80
+  P  80 [table of figures]: Gambar 74. Tampilan Dashboard Dosen Pembimbing Menu Laporan	80
+  P  81 [table of figures]: Gambar 75. Tampilan Login Dosen Penguji	81
+  P  82 [table of figures]: Gambar 76. Tampilan Dashboard Dosen Penguji Menu Jadwal Seminar	81
+  P  83 [table of figures]: Gambar 77. Tampilan Dashboard Dosen Penguji Menu Penilaian	81
+  P  84 [table of figures]: Gambar 78. Tampilan Dashboard Dosen Penguji Menu Riwayat	82
+  P  85 [table of figures]: Gambar 79. Tampilan Dashboard Dosen Penguji Menu Laporan	82
+  P  86 [table of figures]: Gambar 80. Tampilan Login Koordinator-ta	82
+  P  87 [table of figures]: Gambar 81. Tampilan Dashboard Koordinator TA Menu Verifikasi	83
+  P  88 [table of figures]: Gambar 82. Tampilan Dashboard Koordinator TA Menu Penjadwalan Seminar	83
+  P  89 [table of figures]: Gambar 83. Tampilan Dashboard Koordinator TA Menu Data Mahasiswa	83
+  P  90 [table of figures]: Gambar 84. Tampilan Dashboard Koordinator TA Menu Laporan	84
+  P  91 [table of figures]: Gambar 85. Tampilan Login Ketua Jurusan	84
+  P  92 [table of figures]: Gambar 86. Tampilan Dashboard Ketua Jurusan Menu Overview	84
+  P  93 [table of figures]: Gambar 87. Tampilan Dashboard Ketua Jurusan Menu Persetujuan	85
+  P  94 [table of figures]: Gambar 88. Tampilan Dashboard Ketua Jurusan Menu Laporan Dosen	85
+  P  95 [table of figures]: Gambar 89. Tampilan Dashboard Ketua Jurusan Menu Statistik	85
+  P  96 [table of figures]: Gambar 90. Tampilan Login Ketua KBK	86
+  P  97 [table of figures]: Gambar 91. Tampilan Dashboard Ketua KBK Menu Topik Penelitian	86
+  P  98 [table of figures]: Gambar 92. Tampilan Dashboard Ketua KBK Menu Pengajuan Judul	86
+  P  99 [table of figures]: Gambar 93. Tampilan Dashboard Ketua KBK Menu Dosen KBK	87
+  P 100 [table of figures]: Gambar 94. Tampilan Dashboard Ketua KBK Menu Laporan	87
+  P 101 [table of figures]: Gambar 95. Tampilan Login Admin Keuangan	87
+  P 102 [table of figures]: Gambar 96. Tampilan Dashboard Admin Keuangan Menu Pembayaran Pending	88
+  P 103 [table of figures]: Gambar 97. Tampilan Dashboard Admin Keuangan Menu Riwayat Pembayaran	88
+  P 104 [table of figures]: Gambar 98. Tampilan Dashboard Admin Keuangan Menu Laporan Keuangan	88
+  P 105 [table of figures]: Gambar 99. Tampilan Dashboard Admin Keuangan Menu Pengaturan Tarif	89
+  P 106 [table of figures]: Gambar 100. Tampilan Dashboard Admin Keuangan Menu Pengaturan Tarif 2	89
+  P 167 [Caption]: Gambar 1. Use Case Diagram
+  P 536 [Caption]: Gambar 2. Class Diagramz
+  P 540 [Caption]: Gambar 3. Sequence Diagram Registrasi & Login
+  P 546 [Caption]: Gambar 4. Sequence Diagram Upload Judul & Proposal TA1
+  P 550 [Caption]: Gambar 5. Sequence Diagram Penjadwalan Seminar TA1
+  P 558 [Caption]: Gambar 6. Sequence Diagram Upload Dokumen TA2
+  P 562 [Caption]: Gambar 7. Sequence Diagram Penilaian Dosen Penguji
+  P 569 [Caption]: Gambar 8. Sequence Diagram Verifikasi proposal Oleh Koordinator
+  P 573 [Caption]: Gambar 9. Sequence Diagram Revisi Judul Proposal
+  P 578 [Caption]: Gambar 10. Sequence Diagram Unduh Template TA
+  P 582 [Caption]: Gambar 11. Sequence Diagram Ganti Password
+  P 588 [Caption]: Gambar 12. Sequence Diagram Lihat Status Pengajuan TA
+  P 592 [Caption]: Gambar 13. Sequence Diagram Cetak Kartu Bimbingan
+  P 598 [Caption]: Gambar 14. Sequence Diagram Unduh Sertifikat TA
+  P 602 [Caption]: Gambar 15. Sequence Diagram Pengajuan Permohonan Bimbingan
+  P 608 [Caption]: Gambar 16. Sequence Diagram Persetujuan Dosen Pembimbing
+  P 612 [Caption]: Gambar 17. Sequence Diagram Upload Bukti Bimbingan
+  P 618 [Caption]: Gambar 18. Sequence Diagram Verifikasi Bukti Bimbingan
+  P 622 [Caption]: Gambar 19. Sequence Diagram Permohonan Seminar TA
+  P 628 [Caption]: Gambar 20. Sequence Diagram Validasi Permohonan Seminar oleh koordinator
+  P 632 [Caption]: Gambar 21. Sequence Diagram Pengumuman Jadwal Seminar
+  P 638 [Caption]: Gambar 22. Sequence Diagram Unduh Berita Acara Seminar
+  P 642 [Caption]: Gambar 23. Sequence Diagram Unggah Laporan Akhir
+  P 646 [Caption]: Gambar 24. Sequence Diagram Revisi Laporan oleh Mahasiswa
+  P 650 [Caption]: Gambar 25. Sequence Diagram Validasi Laporan Akhir Oleh Dosen
+  P 656 [Caption]: Gambar 26. Sequence Diagram Pendaftaran Sidang
+  P 660 [Caption]: Gambar 27. Sequence Diagram Penjadwalan Sidang
+  P 666 [Caption]: Gambar 28. Sequence Diagram Penilaian Sidang
+  P 670 [Caption]: Gambar 29. Sequence Diagram Pengajuan Surat Keterangan Lulus
+  P 675 [Caption]: Gambar 30. Sequence Diagram Cetak Surat Keterangan Lulus
+  P 679 [Caption]: Gambar 31. Sequence Diagram Registrasi Dosen
+  P 685 [Caption]: Gambar 32. Sequence Diagram Reset password Pengguna
+  P 689 [Caption]: Gambar 33. Sequence Diagram Notifikasi pengingat Jadwal
+  P 695 [Caption]: Gambar 34. Sequence Diagram Upload CV Mahasiswa
+  P 699 [Caption]: Gambar 35. Sequence Diagram Permintaan Revisi Judul
+  P 704 [Caption]: Gambar 36. Sequence Diagram Validasi Rvisi Judul oleh Dosen
+  P 708 [Caption]: Gambar 37. Sequence Diagram Penugasan Dosen Pembimbing oleh Koordinator
+  P 712 [Caption]: Gambar 38. Sequence Diagram Export data Mahasiswa TA
+  P 716 [Caption]: Gambar 39. Sequence Diagram Lihat Progress TA Mahasiswa
+  P 721 [Caption]: Gambar 40. Sequence Diagram Kirim Feedback oleh Dosen
+  P 725 [Caption]: Gambar 41. Sequence Diagram Upload Foto Mahasiswa
+  P 731 [Caption]: Gambar 42. Sequence Diagram Generate Sertifikat Seminar
+  P 735 [Caption]: Gambar 43. Sequence Diagram Login Koordinator TA
+  P 742 [Caption]: Gambar 44. Sequence Diagram Monitoring Jumlah TA Aktif
+  P 747 [Caption]: Gambar 45. Sequence Diagram Pengelolaan Ruang Seminar
+  P 752 [Caption]: Gambar 46. Sequence Diagram Penunjukan Penguji Sidang
+  P 756 [Caption]: Gambar 47. Sequence Diagram Pembuatan Rekap Nilai
+  P 762 [Caption]: Gambar 48. Sequence Diagram Download Template TA
+  P 774 [Caption]: Gambar 49. Activity Diagram 1
+  P 805 [Caption]: Gambar 50. Activity Diagram 2
+  P 832 [Caption]: Gambar 51. Activity Diagram 3
+  P 843 [Caption]: Gambar 52 State Diagram
+  P 847 [Caption]: Gambar 53. Deployment Diagram
+  P 870 [Caption]: Gambar 54. ERD Manajemen Mahasiswa XYZ
+  P 946 [Caption]: Gambar 55. Tampilan Login
+  P 949 [Caption]: Gambar 56. Tampilan Lupa Password
+  P 952 [Caption]: Gambar 57. Tampilan Reset Password
+  P 955 [Caption]: Gambar 58. Tampilan login Mahasiswa
+  P 957 [Caption]: Gambar 59. Tampilan login Mahasiswa 2
+  P 960 [Caption]: Gambar 60. Tampilan Dashboard Mahasiswa Menu Ringkasan
+  P 962 [Caption]: Gambar 61. Tampilan Dashboard Mahasiswa Menu Ringkasan 2
+  P 964 [Caption]: Gambar 62. Tampilan Dashboard Mahasiswa Menu Profil
+  P 966 [Caption]: Gambar 63. Tampilan Dashboard Mahasiswa Menu Pendaftaran TA
+  P 968 [Caption]: Gambar 64. Tampilan Dashboard Mahasiswa Menu Bimbingan
+  P 970 [Caption]: Gambar 65. Tampilan Dashboard Mahasiswa Menu Seminar TA
+  P 972 [Caption]: Gambar 66. Tampilan Dashboard Mahasiswa Menu Nilai
+  P 974 [Caption]: Gambar 67. Tampilan Dashboard Mahasiswa Menu Pembayaran
+  P 976 [Caption]: Gambar 68. Tampilan Dashboard Mahasiswa Menu Pembayaran 2
+  P 978 [Caption]: Gambar 69. Tampilan Dashboard Mahasiswa Menu Dokumen
+  P 981 [Caption]: Gambar 70. Tampilan Login Dosen Pembimbing
+  P 983 [Caption]: Gambar 71. Tampilan Dashboard Dosen Pembimbing Menu Mahasiswa Bimbingan
+  P 985 [Caption]: Gambar 72. Tampilan Dashboard Dosen Pembimbing Menu Jadwal Bimbingan
+  P 987 [Caption]: Gambar 73. Tampilan Dashboard Dosen Pembimbing Menu Review Dokumen
+  P 989 [Caption]: Gambar 74. Tampilan Dashboard Dosen Pembimbing Menu Laporan
+  P 993 [Caption]: Gambar 75. Tampilan Login Dosen Penguji
+  P 995 [Caption]: Gambar 76. Tampilan Dashboard Dosen Penguji Menu Jadwal Seminar
+  P 997 [Caption]: Gambar 77. Tampilan Dashboard Dosen Penguji Menu Penilaian
+  P 999 [Caption]: Gambar 78. Tampilan Dashboard Dosen Penguji Menu Riwayat
+  P1001 [Caption]: Gambar 79. Tampilan Dashboard Dosen Penguji Menu Laporan
+  P1004 [Caption]: Gambar 80. Tampilan Login Koordinator-ta
+  P1006 [Caption]: Gambar 81. Tampilan Dashboard Koordinator TA Menu Verifikasi
+  P1008 [Caption]: Gambar 82. Tampilan Dashboard Koordinator TA Menu Penjadwalan Seminar
+  P1010 [Caption]: Gambar 83. Tampilan Dashboard Koordinator TA Menu Data Mahasiswa
+  P1012 [Caption]: Gambar 84. Tampilan Dashboard Koordinator TA Menu Laporan
+  P1015 [Caption]: Gambar 85. Tampilan Login Ketua Jurusan
+  P1017 [Caption]: Gambar 86. Tampilan Dashboard Ketua Jurusan Menu Overview
+  P1019 [Caption]: Gambar 87. Tampilan Dashboard Ketua Jurusan Menu Persetujuan
+  P1021 [Caption]: Gambar 88. Tampilan Dashboard Ketua Jurusan Menu Laporan Dosen
+  P1023 [Caption]: Gambar 89. Tampilan Dashboard Ketua Jurusan Menu Statistik
+  P1026 [Caption]: Gambar 90. Tampilan Login Ketua KBK
+  P1028 [Caption]: Gambar 91. Tampilan Dashboard Ketua KBK Menu Topik Penelitian
+  P1030 [Caption]: Gambar 92. Tampilan Dashboard Ketua KBK Menu Pengajuan Judul
+  P1032 [Caption]: Gambar 93. Tampilan Dashboard Ketua KBK Menu Dosen KBK
+  P1034 [Caption]: Gambar 94. Tampilan Dashboard Ketua KBK Menu Laporan
+  P1037 [Caption]: Gambar 95. Tampilan Login Admin Keuangan
+  P1039 [Caption]: Gambar 96. Tampilan Dashboard Admin Keuangan Menu Pembayaran Pending
+  P1041 [Caption]: Gambar 97. Tampilan Dashboard Admin Keuangan Menu Riwayat Pembayaran
+  P1043 [Caption]: Gambar 98. Tampilan Dashboard Admin Keuangan Menu Laporan Keuangan
+  P1045 [Caption]: Gambar 99. Tampilan Dashboard Admin Keuangan Menu Pengaturan Tarif
+  P1047 [Caption]: Gambar 100. Tampilan Dashboard Admin Keuangan Menu Pengaturan Tarif 2
+--- TABLES (4) ---
+  T00: 46x8 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Ketua KBK', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T01: 18x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T02: 3x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']
+  T03: 4x7 hdr=['Mahasiswa', 'Dosen Pembimbing', 'Dosen Penguji', 'Ketua Jurusan', 'Koordinator Tugas Akhir', 'Admin Keuangan', 'Sistem Otomatis / Sistem Manajemen ']

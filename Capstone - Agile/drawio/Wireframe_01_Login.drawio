@@ -1,0 +1,50 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:28:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="Wireframe_01_Login_rev" name="Wireframe_01_Login_rev">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="15" y="15" width="1170" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="w_1" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#f8fafc;fontColor=#1e293b;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="48" width="520" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="w_2" value="Masuk Sistem" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1e293b;fontFamily=Arial;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="70" width="440" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="w_3" value="Username" style="text;html=0;align=left;verticalAlign=bottom;strokeColor=none;fillColor=none;fontColor=#475569;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="125" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w_4" value="Masukkan username..." style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#64748b;fontFamily=Arial;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="148" width="400" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="w_5" value="Kata sandi" style="text;html=0;align=left;verticalAlign=bottom;strokeColor=none;fillColor=none;fontColor=#475569;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="200" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w_6" value="Masukkan kata sandi..." style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#64748b;fontFamily=Arial;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="223" width="400" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="w_7" value="CAPTCHA 6 Karakter + Timer Cooldown 30 Detik
+(Muncul otomatis setelah 3× gagal masuk)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=center;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="275" width="400" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="w_8" value="[ ] Ingat Sesi Masuk" style="text;html=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#475569;fontFamily=Arial;fontSize=12;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="355" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w_9" value="Lupa kata sandi?" style="text;html=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#334155;fontFamily=Arial;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="355" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w_10" value="Masuk ke Sistem" style="rounded=1;arcSize=14;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#e2e8f0;fontColor=#1e293b;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="400" y="392" width="400" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="w_11" value="Kotak Akun Demo (khusus APP_ENV=local &amp; APP_SHOW_DEMO_ACCOUNTS=true)
+- admin (Administrator) | hr (HR / Keuangan)
+- warehouse (Staf Gudang) | leader (Pimpinan)
+Kata sandi awal akun demo: password" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;strokeColor=#94a3b8;fillColor=#ffffff;fontColor=#1e293b;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="456" width="400" height="145" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

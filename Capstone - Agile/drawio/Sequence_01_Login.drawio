@@ -1,0 +1,213 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T22:10:00.000Z" agent="Antigravity" version="26.2.2">
+  <diagram id="Sequence_01_Login_rev" name="Sequence_01_Login_rev">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1075" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sequence Diagram Login" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1035" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="box_u" value="&lt;&lt;actor&gt;&gt; Pengguna" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="55" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_u" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="105" as="sourcePoint" />
+            <mxPoint x="95" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_v" value="Halaman Login
+(Login.tsx)" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="215.0" y="55" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_v" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="105" as="sourcePoint" />
+            <mxPoint x="295" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_c" value="AuthenticatedSessionController
+&amp; LoginRequest" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="425.0" y="55" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_c" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="525" y="105" as="sourcePoint" />
+            <mxPoint x="525" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_p" value="LoginProtection &amp;
+LoginCaptcha" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="675.0" y="55" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_p" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="755" y="105" as="sourcePoint" />
+            <mxPoint x="755" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box_m" value="Model User &amp;
+MySQL Database" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="885.0" y="55" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="line_m" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="965" y="105" as="sourcePoint" />
+            <mxPoint x="965" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_1" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="290" y="135" width="10" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="m_2" value="Isi username, sandi (+ CAPTCHA)" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="145" as="sourcePoint" />
+            <mxPoint x="290" y="145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_3" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="520" y="165" width="10" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="m_4" value="POST /login" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="170" as="sourcePoint" />
+            <mxPoint x="520" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_5" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="750" y="190" width="10" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="m_6" value="state(scope) &amp; verifyCaptcha()" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="198" as="sourcePoint" />
+            <mxPoint x="750" y="198" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_7" value="Status cooldown &amp; hasil CAPTCHA" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="235" as="sourcePoint" />
+            <mxPoint x="530" y="235" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_8" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="25" y="260" width="1020" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="frl_9" value="alt [cooldown == 0 dan CAPTCHA valid]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="27" y="262" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="frs_10" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=5 4;" edge="1" parent="1">
+                  <mxGeometry relative="1" as="geometry">
+                    <mxPoint x="25" y="650" as="sourcePoint" />
+                    <mxPoint x="1045" y="650" as="targetPoint" />
+                  </mxGeometry>
+                </mxCell>
+        <mxCell id="frsc_11" value="[terkunci cooldown 30s atau CAPTCHA salah]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+                      <mxGeometry x="27" y="652" width="420" height="22" as="geometry" />
+                    </mxCell>
+        <mxCell id="act_12" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="295" width="10" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="m_13" value="Cari user aktif &amp; Hash::check()" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="305" as="sourcePoint" />
+            <mxPoint x="960" y="305" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" value="Data User / hasil verifikasi" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="355" as="sourcePoint" />
+            <mxPoint x="530" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_15" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="385" width="980" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="frl_16" value="alt [kredensial valid dan is_active == true]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="47" y="387" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="frs_17" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;dashPattern=5 4;" edge="1" parent="1">
+                  <mxGeometry relative="1" as="geometry">
+                    <mxPoint x="45" y="515" as="sourcePoint" />
+                    <mxPoint x="1025" y="515" as="targetPoint" />
+                  </mxGeometry>
+                </mxCell>
+        <mxCell id="frsc_18" value="[kredensial salah atau akun nonaktif]" style="text;html=0;autosize=1;align=left;verticalAlign=top;strokeColor=none;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=11;fontStyle=1;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+                      <mxGeometry x="47" y="517" width="420" height="22" as="geometry" />
+                    </mxCell>
+        <mxCell id="act_19" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="415" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="m_20" value="Update last_login_at" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="425" as="sourcePoint" />
+            <mxPoint x="960" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_21" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="750" y="445" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="m_22" value="clear(scope)" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="455" as="sourcePoint" />
+            <mxPoint x="750" y="455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm_23" value="session()-&gt;regenerate()" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;spacingLeft=6;endArrow=open;endFill=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="530" y="470" as="sourcePoint" />
+            <mxPoint x="530" y="492" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="585" y="470" />
+              <mxPoint x="585" y="492" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" value="Redirect dashboard sesuai role" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="495" as="sourcePoint" />
+            <mxPoint x="300" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_25" value="Tampilkan dashboard" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="508" as="sourcePoint" />
+            <mxPoint x="100" y="508" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_26" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="750" y="545" width="10" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="m_27" value="fail(scope) (≥3× set 30s + CAPTCHA)" style="endArrow=open;endFill=0;html=0;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="555" as="sourcePoint" />
+            <mxPoint x="750" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_28" value="Kembalikan error login / guard" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="595" as="sourcePoint" />
+            <mxPoint x="300" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_29" value="Tampilkan pesan kesalahan" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="615" as="sourcePoint" />
+            <mxPoint x="100" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_30" value="Peringatan tunggu 30 detik / CAPTCHA salah" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="705" as="sourcePoint" />
+            <mxPoint x="300" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_31" value="Tampilkan hitung mundur / CAPTCHA baru" style="endArrow=open;endFill=0;html=0;rounded=0;dashed=1;dashPattern=5 4;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=11;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="745" as="sourcePoint" />
+            <mxPoint x="100" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
