@@ -47,3 +47,18 @@ Pelaksana: Tim OUTSOLERS (Kelompok 17) — penyelarasan terhadap kode program ak
 ## 3. Zona Terlarang yang Terjaga Utuh (Tidak Diubah)
 - `docx/`, `drawio/`, `Diagram Activity/`, `docs-revisi/`, serta keempat berkas `.docx` asli pada akar `Capstone - Agile/`.
 - Kode program & basis data lokal (`sumber-pvc`) tetap aman (hanya mempertahankan perbaikan label `Staf Gudang` pada 3 berkas React TSX yang diminta pengguna sebelumnya + `npm run build`).
+
+---
+
+## 4. Pembaruan Fase 1–3 Perapian SDD & Standardisasi Judul (`v2.1` — 2 Desember 2026)
+
+1. **Fase 1A (Activity Diagram SDD):** Mengaudit seluruh 23 Activity Diagram (`Gambar 16–38`) terhadap acuan **Gambar 28** ([`ACTIVITY_DIAGRAM_AUDIT.md`](file:///c:/xampp/htdocs/sumber-pvc/capstone-docs/ACTIVITY_DIAGRAM_AUDIT.md)) dan menggambar ulang 9 diagram non-standar menjadi UML swimlane hitam-putih di `Capstone - Agile/drawio/activity/` (`AD-17, AD-29..AD-34, AD-37, AD-38`).
+2. **Fase 1B–1D (Tabel, Font, Daftar Otomatis & Sapuan SDD):**
+   - Menetapkan `tblLayout="fixed"`, `tblInd="0"`, pengulangan baris judul (`tblHeader`), anti-pecah baris (`cantSplit`), dan titik pisah aman (`\u200b`) pada 106 tabel SDD agar tidak melebihi batas halaman ([`TABLE_OVERFLOW_AUDIT.md`](file:///c:/xampp/htdocs/sumber-pvc/capstone-docs/TABLE_OVERFLOW_AUDIT.md)); memperluas lebar gambar Section 2/3 ke `<= 13.80 cm`; menyeragamkan font `Times New Roman` pada 16 tabel Kamus Data (`Tabel 39–54`).
+   - Memperbaiki urutan pembaruan field pada `word_update_pdf.ps1` (`Fields.Update()` sebelum `TablesOfContents`/`TablesOfFigures`) sehingga seluruh nomor `Gambar 1..90` & `Tabel 1..96` tersinkron tanpa galat.
+   - Membersihkan sisa sebutan `"Laporan KP"`, `"[KP]"`, `"Alpha"` (-> `"Tanpa Keterangan"`), dan `"tiga peran"`/`"sembilan"`.
+3. **Fase 2 (Standardisasi Judul Resmi & Aset Terkait):**
+   - Menyeragamkan judul pada keempat dokumen `Capstone - Agile/rev/*_v2.docx` (termasuk kotak judul sampul SDD yang diperluas tingginya, tabel Informasi Dokumen, Riwayat Perubahan `v2.1`, Lampiran 3 SDD, dan `docProps/core.xml` + `app.xml`) ke **"Sistem Informasi Administrasi Kepegawaian dan Persediaan Barang Jadi pada Sumber PVC Outsole Tali Jepit"** tanpa kata `"Operasional"` sebagai nama sistem ([`JUDUL_AUDIT.md`](file:///c:/xampp/htdocs/sumber-pvc/capstone-docs/JUDUL_AUDIT.md)).
+   - Memperbarui `SDD_Context_Diagram.drawio`, `SRS_Context_Diagram.drawio`, dan `ERD_Lengkap.drawio` beserta PNG ekspor, serta memperbarui sel `DASHBOARD!B2` Google Sheet `Sprint_SumberPVC` (setelah membuat cadangan `Sprint_SumberPVC_Backup_PreTitle_20261202`, ID `1UmPp1PQ6h1o7WXlqse8UH5Ob-VbTzf9BRWCezPpgCKo`).
+   - Mengaudit ketidaksesuaian NIM tim dan menandai `[PERLU DIISI: konfirmasi NIM]` pada Lampiran 3 SDD baris 15.
+4. **Fase 3 (QA Mandiri & Ekspor PDF):** Memvalidasi kevalidan OOXML, nol pelanggaran margin (`check_word_margins.ps1`), inspeksi visual PNG hasil render, dan menerbitkan ulang keempat berkas `.pdf` di `Capstone - Agile/rev/` ([`QA_PERAPIAN.md`](file:///c:/xampp/htdocs/sumber-pvc/capstone-docs/QA_PERAPIAN.md)).

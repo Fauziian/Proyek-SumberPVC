@@ -51,7 +51,7 @@ Seluruh kemunculan di bawah ini diverifikasi merujuk pada kata sifat aktivitas/l
 
 | Anggota Tim | `Laporan_KP_Sumber-PVC_Final.docx` (Resmi Bertanda Tangan) | Google Sheet `TEAM & ROLES`, Sampul `SRS`, Sampul & Pengesahan `SDD` | Catatan Historis Lampiran 3 `SDD` (`PK-33` — Merujuk Charter Awal) | Status & Penanganan |
 |---|---|---|---|---|
-| **Rifqi Fauzi Anwar** | **`2350081079`** | `250081079` | `2350081079` | **Bukti kuat KP**: `2350081079` (angkatan 2023). Selisih dicatat di `PK-33` / Lampiran 3 SDD. |
+| **Rifqi Fauzi Anwar** | **`2350081079`** *(juga tercantum pada gambar tanda tangan `Charter` hal. 7)* | `250081079` | `2350081079` | **Bukti kuat KP & Charter**: `2350081079` (angkatan 2023). Selisih dicatat di `PK-33` / Lampiran 3 SDD. |
 | **Rizky Ramadhan** | *(tidak tercantum di KP)* | `250081080` | `2350081080` | Belum ada bukti terpisah di repositori untuk konfirmasi 9 vs 10 digit -> `[PERLU DIISI: konfirmasi NIM]` |
 | **Haerul Rahman Nuryadin** | *(tidak tercantum di KP)* | `250081089` | `2350081089` | Belum ada bukti terpisah di repositori untuk konfirmasi 9 vs 10 digit -> `[PERLU DIISI: konfirmasi NIM]` |
 | **Ahmad Faiz Zaenuddin** | **`2350081085`** | `235008185` | `2350081085` | **Bukti kuat KP**: `2350081085` (angka `0` sebelum `85` terpotong pada Sheet/SRS/SDD). |
