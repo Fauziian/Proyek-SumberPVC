@@ -18,6 +18,8 @@ class BarangKeluar extends Model
 
     protected $fillable = [
         'id_barang',
+        'referensi',
+        'merek',
         'tanggal',
         'jumlah',
         'tujuan_penggunaan',

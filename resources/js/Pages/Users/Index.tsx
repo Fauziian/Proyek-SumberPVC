@@ -1,13 +1,15 @@
 import React, { useState } from "react";
+import axios from "axios";
 import SumberPvcLayout from "@/Layouts/SumberPvcLayout";
+import Pagination from "@/Components/Pagination";
 import { Head, useForm, router, usePage } from "@inertiajs/react";
-import { Plus, Edit2, Trash2, Search, X, Check, XCircle, ShieldAlert, Key } from "lucide-react";
+import { Plus, Edit2, Trash2, Search, X, Check, XCircle, ShieldAlert, Key, Ticket } from "lucide-react";
 
 interface User {
   id: number;
   nama: string;
   username: string;
-  role: "admin" | "hr" | "warehouse";
+  role: "admin" | "hr" | "warehouse" | "warehouse_head" | "leadership";
   is_active: boolean;
   last_login_at?: string;
 }
@@ -36,6 +38,34 @@ export default function Index({ users, filters }: IndexProps) {
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [targetUser, setTargetUser] = useState<User | null>(null);
+  const [recoveryUser, setRecoveryUser] = useState<User | null>(null);
+  const [recoveryCode, setRecoveryCode] = useState<{ code: string; expiresAt: string } | null>(null);
+  const [issuingCode, setIssuingCode] = useState(false);
+  const [codeMessage, setCodeMessage] = useState("");
+
+  const openRecovery = (user: User) => {
+    setRecoveryUser(user);
+    setRecoveryCode(null);
+    setCodeMessage("");
+  };
+
+  const issueRecovery = async () => {
+    if (!recoveryUser || issuingCode) return;
+    setIssuingCode(true);
+    setCodeMessage("");
+    try {
+      const result = await axios.post<{ code: string; expiresAt: string }>(route("users.recovery-code", recoveryUser.id), {}, {
+        headers: { Accept: "application/json" },
+      });
+      setRecoveryCode(result.data);
+    } catch (error) {
+      setCodeMessage(axios.isAxiosError(error) && error.response?.status === 429
+        ? "Terlalu banyak permintaan. Coba lagi sebentar."
+        : "Kode gagal dibuat. Pastikan akun aktif dan sesi Admin masih berlaku.");
+    } finally {
+      setIssuingCode(false);
+    }
+  };
 
   // Form tambah/edit user
   const { data, setData, post, put, delete: destroy, errors, reset, processing } = useForm({
@@ -135,6 +165,8 @@ export default function Index({ users, filters }: IndexProps) {
     admin: "Administrator",
     hr: "HR / Keuangan",
     warehouse: "Staf Gudang",
+    warehouse_head: "Kepala Gudang",
+    leadership: "Pimpinan",
   };
 
   return (
@@ -178,7 +210,7 @@ export default function Index({ users, filters }: IndexProps) {
             <option value="">Semua Hak Akses (Role)</option>
             <option value="admin">Administrator</option>
             <option value="hr">HR / Keuangan</option>
-            <option value="warehouse">Warehouse Staff</option>
+            <option value="warehouse">Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
           </select>
 
           <select
@@ -255,6 +287,11 @@ export default function Index({ users, filters }: IndexProps) {
                         : <span className="text-slate-300 italic font-normal">Belum pernah login</span>}
                     </td>
                     <td className="px-6 py-4 text-right space-x-1.5 whitespace-nowrap">
+                      <button type="button" disabled={!user.is_active} onClick={() => openRecovery(user)}
+                        className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 disabled:opacity-30"
+                        title="Kode Pemulihan" aria-label={"Kode Pemulihan " + user.username}>
+                        <Ticket size={14} />
+                      </button>
                       <button
                         onClick={() => openResetModal(user)}
                         className="p-1.5 hover:bg-amber-50 rounded-lg text-slate-400 hover:text-amber-600 transition-colors"
@@ -291,21 +328,7 @@ export default function Index({ users, filters }: IndexProps) {
             <span className="text-xs text-slate-400">
               Menampilkan {users.data.length} dari {users.total} akun pengguna
             </span>
-            <div className="flex gap-2">
-              {users.links.map((link: any, idx: number) => (
-                <button
-                  key={idx}
-                  onClick={() => link.url && router.get(link.url)}
-                  disabled={!link.url || link.active}
-                  className={`px-3 py-1.5 text-xs font-bold rounded ${
-                    link.active 
-                      ? "bg-blue-600 text-white" 
-                      : "border border-slate-200 text-slate-500 bg-white hover:bg-slate-50 disabled:opacity-40"
-                  }`}
-                  dangerouslySetInnerHTML={{ __html: link.label }}
-                />
-              ))}
-            </div>
+            <Pagination links={users.links} />
           </div>
         )}
       </div>
@@ -384,7 +407,7 @@ export default function Index({ users, filters }: IndexProps) {
                 >
                   <option value="admin">Administrator</option>
                   <option value="hr">HR / Keuangan</option>
-                  <option value="warehouse">Staf Gudang (Warehouse)</option>
+                  <option value="warehouse">Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
                 </select>
                 {editingUser?.id === currentUser.id && (
                   <span className="text-[9px] text-slate-400 italic">Anda tidak dapat mengubah role Anda sendiri.</span>
@@ -431,6 +454,33 @@ export default function Index({ users, filters }: IndexProps) {
           </div>
         </div>
       )}
+
+      {recoveryUser && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/40 p-4">
+        <section role="dialog" aria-modal="true" aria-labelledby="recovery-title" className="w-full max-w-md space-y-4 rounded-2xl bg-white p-5 shadow-xl">
+          <h2 id="recovery-title" className="text-sm font-bold text-slate-800">Kode Pemulihan · {recoveryUser.username}</h2>
+          {!recoveryCode ? <p className="text-sm text-slate-600">Buat kode setelah identitas pemilik akun diperiksa. Kode baru menggantikan kode sebelumnya.</p>
+            : <div className="space-y-2 text-xs">
+              <p className="text-slate-600">Berikan kode langsung kepada pemilik akun. Kode hanya ditampilkan di sini saat dibuat.</p>
+              <input aria-label="Kode pemulihan yang dibuat" readOnly value={recoveryCode.code}
+                onFocus={event => event.target.select()} className="w-full rounded-lg border-slate-200 bg-slate-50 px-2 py-2 font-mono text-xs font-semibold text-slate-800" />
+              <p>Berlaku sampai {new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })
+                .format(new Date(recoveryCode.expiresAt))} WIB.</p>
+            </div>}
+          {codeMessage && <p role="status" className="text-xs text-slate-700">{codeMessage}</p>}
+          <div className="flex justify-end gap-2">
+            <button type="button" disabled={issuingCode} onClick={() => { setRecoveryUser(null); setRecoveryCode(null); }}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold">Tutup</button>
+            {recoveryCode ? <button type="button" onClick={async () => {
+              try { await navigator.clipboard.writeText(recoveryCode.code); setCodeMessage("Kode disalin."); }
+              catch { setCodeMessage("Pilih kode lalu salin secara manual."); }
+            }} className="rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white">Salin kode</button>
+              : <button type="button" onClick={issueRecovery} disabled={issuingCode}
+                className="rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">
+                {issuingCode ? "Membuat…" : "Buat kode"}
+              </button>}
+          </div>
+        </section>
+      </div>}
 
       {/* RESET PASSWORD MODAL */}
       {resetModalOpen && targetUser && (

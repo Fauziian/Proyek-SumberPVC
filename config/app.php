@@ -18,6 +18,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'show_demo_accounts' => env('APP_SHOW_DEMO_ACCOUNTS', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
@@ -130,6 +132,9 @@ return [
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers and Aliases
     |--------------------------------------------------------------------------
+    |
+    | Keep these explicit so serverless runtimes do not depend on merging the
+    | framework's packaged configuration before provider registration.
     |
     */
 

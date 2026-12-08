@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,17 +16,11 @@ class BarangMasuk extends Model
 
     protected $table = 'barang_masuk';
 
-    /** Barang masuk hasil cetak / produksi (dihitung di laporan mutasi). */
-    public const JENIS_PRODUKSI = 'produksi';
-
-    /** Stok awal saat master produk didaftarkan (tidak dihitung sebagai produksi). */
-    public const JENIS_STOK_AWAL = 'stok_awal';
-
     protected $fillable = [
         'id_barang',
+        'referensi',
         'tanggal',
         'jumlah',
-        'jenis_transaksi',
         'pemasok',
         'keterangan',
     ];
@@ -38,13 +31,6 @@ class BarangMasuk extends Model
             'tanggal' => 'date:Y-m-d',
             'jumlah'  => 'integer',
         ];
-    }
-
-    // ─── Scopes ───────────────────────────────────────────────────────────────────
-
-    public function scopeProduksi(Builder $query): Builder
-    {
-        return $query->where('jenis_transaksi', self::JENIS_PRODUKSI);
     }
 
     // ─── Relationships ────────────────────────────────────────────────────────────

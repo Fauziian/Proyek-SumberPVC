@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Karyawan;
+use Illuminate\Support\Facades\DB;
 use App\Models\KomponenGaji;
 use App\Models\SettingGaji;
 use App\Services\PayrollCalculationService;
@@ -135,13 +136,18 @@ class PayrollController extends Controller
      */
     public function finalize(KomponenGaji $payroll): RedirectResponse
     {
-        if ($payroll->status === 'final') {
-            return redirect()->back()->with('error', 'Status slip gaji sudah FINAL.');
-        }
+        return DB::transaction(function () use ($payroll) {
+            Karyawan::lockForUpdate()->findOrFail($payroll->id_karyawan);
+            $current = KomponenGaji::lockForUpdate()->findOrFail($payroll->id);
 
-        $payroll->update(['status' => 'final']);
+            if ($current->status === 'final') {
+                return back()->with('error', 'Status slip gaji sudah FINAL.');
+            }
 
-        return redirect()->back()->with('success', 'Status slip gaji berhasil diselesaikan (Final).');
+            $current->update(['status' => 'final']);
+
+            return back()->with('success', 'Status slip gaji berhasil diselesaikan (Final).');
+        });
     }
 
     /**

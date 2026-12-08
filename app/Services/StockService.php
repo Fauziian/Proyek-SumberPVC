@@ -7,23 +7,29 @@ use App\Models\BarangMasuk;
 use App\Models\BarangKeluar;
 use App\Models\NotifikasiStok;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
 class StockService
 {
-    public function recordIncomingBatch(array $items): void
+    public function recordIncomingBatch(array $items, ?string $referensi = null): void
     {
-        DB::transaction(function () use ($items) {
-            foreach ($items as $data) {
+        DB::transaction(function () use ($items, $referensi) {
+            $referensi ??= (string) Str::uuid();
+            foreach (collect($items)->sortBy('id_barang') as $data) {
+                $data['referensi'] = $referensi;
                 $this->recordIncoming($data);
             }
         });
     }
 
-    public function recordOutgoingBatch(array $items): void
+    public function recordOutgoingBatch(array $items, ?string $referensi = null): void
     {
-        DB::transaction(function () use ($items) {
-            foreach ($items as $data) {
+        DB::transaction(function () use ($items, $referensi) {
+            $referensi ??= (string) Str::uuid();
+            foreach (collect($items)->sortBy('id_barang') as $data) {
+                $data['referensi'] = $referensi;
                 $this->recordOutgoing($data);
             }
         });
@@ -35,24 +41,20 @@ class StockService
     public function recordIncoming(array $data): BarangMasuk
     {
         return DB::transaction(function () use ($data) {
-            $barang = BarangPvc::lockForUpdate()->findOrFail($data['id_barang']);
+            $barang = BarangPvc::aktif()->lockForUpdate()->findOrFail($data['id_barang']);
 
             // Buat record transaksi barang masuk
             $masuk = BarangMasuk::create([
                 'id_barang' => $barang->id,
+                'referensi' => $data['referensi'] ?? null,
                 'tanggal' => $data['tanggal'],
                 'jumlah' => $data['jumlah'],
                 'pemasok' => $data['pemasok'] ?? null,
                 'keterangan' => $data['keterangan'] ?? null,
-                'jenis_transaksi' => $data['jenis_transaksi'] ?? BarangMasuk::JENIS_PRODUKSI,
             ]);
 
             // Update stok fisik (increment)
             $barang->increment('stok_saat_ini', $data['jumlah']);
-            $barang->refresh();
-
-            // Stok sudah kembali di atas minimum: notifikasi kritis lama tidak relevan lagi
-            $this->resolveNotificationsIfRecovered($barang);
 
             return $masuk;
         });
@@ -65,19 +67,29 @@ class StockService
     public function recordOutgoing(array $data): BarangKeluar
     {
         return DB::transaction(function () use ($data) {
-            $barang = BarangPvc::lockForUpdate()->findOrFail($data['id_barang']);
+            $barang = BarangPvc::aktif()->lockForUpdate()->findOrFail($data['id_barang']);
 
             // Validasi apakah stok mencukupi
             if ($barang->stok_saat_ini < $data['jumlah']) {
-                throw new InvalidArgumentException("Stok {$barang->nama_barang} ({$barang->kode_barang}) tidak mencukupi. Stok saat ini: {$barang->stok_saat_ini} {$barang->satuan}, diminta: {$data['jumlah']} {$barang->satuan}.");
+                throw new InvalidArgumentException(
+                    "Stok {$barang->kode_barang} tinggal {$barang->stok_saat_ini} kodi. Jumlah diminta {$data['jumlah']} kodi."
+                );
+            }
+
+            if ($barang->merek_logo && strcasecmp($barang->merek_logo, $data['merek'] ?? '') !== 0) {
+                throw ValidationException::withMessages([
+                    'merek' => "Varian {$barang->kode_barang} khusus untuk merek {$barang->merek_logo}.",
+                ]);
             }
 
             // Buat record transaksi barang keluar
             $keluar = BarangKeluar::create([
                 'id_barang' => $barang->id,
+                'referensi' => $data['referensi'] ?? null,
                 'tanggal' => $data['tanggal'],
                 'jumlah' => $data['jumlah'],
                 'tujuan_penggunaan' => $data['tujuan_penggunaan'],
+                'merek' => $data['merek'] ?? null,
                 'keterangan' => $data['keterangan'] ?? null,
             ]);
 
@@ -91,6 +103,34 @@ class StockService
             $this->checkAndNotifyStock($barang);
 
             return $keluar;
+        });
+    }
+
+    public function adjustStock(int $productId, int $physicalStock, int $expectedStock, string $reason, ?int $userId, ?string $reference = null): void
+    {
+        DB::transaction(function () use ($productId, $physicalStock, $expectedStock, $reason, $userId, $reference) {
+            $barang = BarangPvc::aktif()->lockForUpdate()->findOrFail($productId);
+            $previous = $barang->stok_saat_ini;
+
+            if ($previous !== $expectedStock || $physicalStock === $previous) {
+                throw ValidationException::withMessages([
+                    'saldo_fisik' => $previous !== $expectedStock
+                        ? 'Stok sudah berubah. Buka ulang formulir dan periksa stok fisik.'
+                        : 'Saldo fisik sudah sama dengan stok tercatat.',
+                ]);
+            }
+
+            $barang->penyesuaianStok()->create([
+                'user_id' => $userId,
+                'referensi' => $reference,
+                'tanggal' => now()->toDateString(),
+                'saldo_sebelum' => $previous,
+                'saldo_fisik' => $physicalStock,
+                'jumlah' => $physicalStock - $previous,
+                'alasan' => $reason,
+            ]);
+            $barang->update(['stok_saat_ini' => $physicalStock]);
+            $this->checkAndNotifyStock($barang);
         });
     }
 
@@ -118,17 +158,5 @@ class StockService
         }
 
         return null;
-    }
-
-    /**
-     * Tandai notifikasi kritis produk sebagai terbaca bila stok sudah di atas minimum.
-     */
-    public function resolveNotificationsIfRecovered(BarangPvc $barang): void
-    {
-        if ($barang->stok_saat_ini > $barang->stok_minimum) {
-            NotifikasiStok::where('id_barang', $barang->id)
-                ->where('is_read', false)
-                ->update(['is_read' => true]);
-        }
     }
 }

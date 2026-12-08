@@ -4,36 +4,39 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Services\LoginProtection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response;
 
 class AuthenticatedSessionController extends Controller
 {
     /**
      * Display the login view.
      */
-    public function create(): Response
+    public function create(Request $request, LoginProtection $protection): Response
     {
         return Inertia::render('Auth/Login', [
             'canResetPassword' => Route::has('password.request'),
             'status' => session('status'),
-        ]);
+            'guard' => $protection->view($request),
+            'showDemoAccounts' => app()->environment('local') && config('app.show_demo_accounts'),
+        ])->toResponse($request)->header('Cache-Control', 'private, no-store');
     }
 
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request, LoginProtection $protection): RedirectResponse
     {
-        $request->authenticate();
+        $request->authenticate($protection);
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route($request->user()->dashboardRouteName(), absolute: false));
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**

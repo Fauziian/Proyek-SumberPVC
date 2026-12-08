@@ -84,7 +84,7 @@
 
     <div class="header">
         <div class="company-title">Sumber PVC Outsole Tali Jepit</div>
-        <div class="company-subtitle">Jl. Raya Industri Dampyak No. 12, Tegal, Jawa Tengah. Telp: (0283) 351421</div>
+        <div class="company-subtitle">Jl. Kolonel H.J. Sunarto RT 04/RW 02, Desa Parakan, Kecamatan Ciomas, Kabupaten Bogor. Telp: (+62) 823-1115-3669</div>
     </div>
 
     <div class="report-title">Laporan Rekapitulasi Kehadiran Karyawan</div>
@@ -94,12 +94,13 @@
         <thead>
             <tr>
                 <th style="width: 5%;">No</th>
-                <th style="width: 30%;">Nama Karyawan</th>
-                <th style="width: 25%;">Jabatan</th>
-                <th style="width: 10%; text-align: center;">Hadir Normal</th>
-                <th style="width: 10%; text-align: center;">Lembur</th>
-                <th style="width: 10%; text-align: center;">Setengah Hari</th>
-                <th style="width: 10%; text-align: center;">Belum Pulang</th>
+                <th style="width: 20%;">Nama Karyawan</th>
+                <th style="width: 15%;">Jabatan</th>
+                <th style="width: 8%; text-align: center;">Hadir Normal</th>
+                <th style="width: 8%; text-align: center;">Lembur</th>
+                <th style="width: 8%; text-align: center;">Setengah Hari</th>
+                <th class="center-cell">Total Hadir</th><th class="center-cell">Izin</th>
+                <th class="center-cell">Sakit</th><th class="center-cell">Tanpa Keterangan</th>
             </tr>
         </thead>
         <tbody>
@@ -111,7 +112,10 @@
                     <td class="center-cell">{{ $r['penuh'] }}</td>
                     <td class="center-cell">{{ $r['lembur'] }}</td>
                     <td class="center-cell">{{ $r['setengah_hari'] }}</td>
-                    <td class="center-cell">{{ $r['belum_pulang'] }}</td>
+                    <td class="center-cell">{{ $r['total_hadir'] }}</td>
+                    <td class="center-cell">{{ $r['izin'] }}</td>
+                    <td class="center-cell">{{ $r['sakit'] }}</td>
+                    <td class="center-cell">{{ $r['tanpa_keterangan'] }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -126,7 +130,7 @@
                 <br>Drs. Haryanto, M.M.
             </td>
             <td>
-                Tegal, {{ $tanggal_cetak }}<br>
+                Bogor, {{ $tanggal_cetak }}<br>
                 Dibuat Oleh (HRD Staff),
                 <div class="signature-line"></div>
                 <br>{{ $dibuat_oleh ?? 'Staff HRD' }}

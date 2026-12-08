@@ -81,6 +81,16 @@ class AttendanceAndPayrollTest extends TestCase
         $this->assertNotNull($absensi);
         $this->assertFalse((bool)$absensi->sudah_pulang);
 
+        foreach ([7, 16] as $invalidDuration) {
+            $this->actingAs($hr)->put(route('attendance.check-out', $absensi->id), [
+                'durasi_jam' => $invalidDuration,
+            ])->assertSessionHasErrors('durasi_jam');
+
+            $this->assertFalse((bool) $absensi->refresh()->sudah_pulang);
+            $this->assertEquals(0, $absensi->durasi_jam);
+            $this->flushSession();
+        }
+
         // 2. Check out
         $responseOut = $this->actingAs($hr)->put(route('attendance.check-out', $absensi->id), [
             'durasi_jam' => 8,
