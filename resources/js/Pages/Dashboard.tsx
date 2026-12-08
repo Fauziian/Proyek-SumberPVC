@@ -1,16 +1,12 @@
 import React, { useState } from "react";
 import SumberPvcLayout from "@/Layouts/SumberPvcLayout";
 import { Head, Link } from "@inertiajs/react";
-import { productLabel } from "@/lib/format";
-import {
-  StockMovementChart, AttendanceChart, PayrollTrendChart, StockStatusChart, StockCategoryChart,
-} from "@/Components/DashboardCharts";
 import { 
   Users, Package, Clock, CreditCard, AlertTriangle, Shield,
   UserCheck, TrendingUp, RefreshCw, ArrowRight 
 } from "lucide-react";
 
-type Role = "admin" | "hr" | "warehouse";
+type Role = "admin" | "hr" | "warehouse" | "warehouse_head" | "leadership";
 
 interface DashboardProps {
   role: Role;
@@ -21,7 +17,6 @@ interface DashboardProps {
   recent_keluar?: any[];
   stok_tersedia?: any[];
   aktifitas_terbaru: any[];
-  charts?: Record<string, any[]>;
 }
 
 export default function Dashboard({
@@ -32,8 +27,7 @@ export default function Dashboard({
   recent_masuk = [],
   recent_keluar = [],
   stok_tersedia = [],
-  aktifitas_terbaru = [],
-  charts = {}
+  aktifitas_terbaru = []
 }: DashboardProps) {
   
   // Format mata uang Rupiah
@@ -58,12 +52,12 @@ export default function Dashboard({
       <Head title="Dashboard Utama" />
 
       {/* Welcome banner */}
-      <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 rounded-2xl p-5 sm:p-6 text-white shadow-xl shadow-blue-500/10 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 rounded-2xl p-6 text-white shadow-xl shadow-blue-500/10 relative overflow-hidden">
         <div className="relative z-10 space-y-2">
           <span className="bg-white/10 px-3 py-1 rounded-full text-xs font-semibold tracking-wider backdrop-blur-md">
             Sistem Informasi Operasional Sumber PVC Outsole Tali Jepit
           </span>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Selamat Datang di Portal Operasional
           </h1>
           <p className="text-blue-100/90 text-xs sm:text-sm max-w-2xl leading-relaxed">
@@ -76,13 +70,13 @@ export default function Dashboard({
       </div>
 
       {/* STATS CARDS GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {role === "admin" && (
           <>
             <CardStat label="Karyawan Aktif" value={stats.total_karyawan} icon={Users} color="bg-blue-500" />
             <CardStat label="Absensi Hari Ini" value={stats.hadir_hari_ini} icon={UserCheck} color="bg-emerald-500" />
-            <CardStat label="Total Stok Tersedia" value={`${Number(stats.total_stok).toLocaleString("id-ID")} kodi`} icon={Package} color="bg-indigo-500" />
-            <CardStat label={`Total Gaji ${stats.periode_gaji ?? ""}`} value={idr(stats.total_gaji_bulan_ini)} icon={CreditCard} color="bg-purple-500" />
+            <CardStat label="Total Stok Tersedia" value={`${stats.total_stok} kodi`} icon={Package} color="bg-indigo-500" />
+            <CardStat label="Total Gaji Bulan Ini" value={idr(stats.total_gaji_bulan_ini)} icon={CreditCard} color="bg-purple-500" />
           </>
         )}
 
@@ -100,44 +94,14 @@ export default function Dashboard({
             <CardStat label="Varian Produk" value={stats.total_jenis_barang} icon={Package} color="bg-blue-500" />
             <CardStat label="Stok Level Aman" value={stats.stok_aman} icon={UserCheck} color="bg-emerald-500" />
             <CardStat label="Stok Level Menipis" value={stats.stok_menipis} icon={AlertTriangle} color="bg-amber-500" />
-            <CardStat label="Stok Kritis / Kosong (≤ Min)" value={stats.stok_kritis} icon={AlertTriangle} color="bg-rose-500" />
+            <CardStat label="Stok Kritis (≤ Min)" value={stats.stok_kritis} icon={AlertTriangle} color="bg-rose-500" />
           </>
         )}
 
       </div>
 
-      {/* TASK-024 — GRAFIK RECHARTS PER ROLE */}
-      {role === "admin" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-          <StockMovementChart data={charts.tren_mutasi ?? []} title="Mutasi Stok 6 Bulan Terakhir" subtitle="Hasil cetak masuk vs pengiriman keluar (kodi)." />
-          <PayrollTrendChart data={charts.tren_gaji ?? []} />
-          <div className="lg:col-span-2">
-            <AttendanceChart data={charts.kehadiran_harian ?? []} />
-          </div>
-        </div>
-      )}
-
-      {role === "hr" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-          <AttendanceChart data={charts.kehadiran_harian ?? []} />
-          <PayrollTrendChart data={charts.tren_gaji ?? []} />
-        </div>
-      )}
-
-      {role === "warehouse" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-          <div className="lg:col-span-2 min-w-0">
-            <StockMovementChart data={charts.mutasi_harian ?? []} title="Mutasi Barang 7 Hari Terakhir" subtitle="Hasil cetak masuk vs pengiriman ke pelanggan (kodi)." />
-          </div>
-          <StockStatusChart data={charts.komposisi_stok ?? []} />
-          <div className="lg:col-span-3">
-            <StockCategoryChart data={charts.stok_per_kategori ?? []} />
-          </div>
-        </div>
-      )}
-
       {/* DETAILED CONTENT BASED ON ROLE */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* LEFT & CENTER PANELS (Charts / Tables) */}
         <div className="lg:col-span-2 space-y-6">
@@ -262,10 +226,10 @@ export default function Dashboard({
                     <tbody className="divide-y divide-slate-50 text-xs">
                       {recent_masuk.map((t) => (
                         <tr key={t.id}>
-                          <td className="py-2.5 font-semibold text-slate-800">{productLabel({ ...t.barang_pvc, warna: null })}</td>
+                          <td className="py-2.5 font-semibold text-slate-800">{t.barang_pvc.kategori} — {t.barang_pvc.jenis}</td>
                           <td className="py-2.5 text-slate-500">{t.tanggal}</td>
                           <td className="py-2.5 text-green-600 font-bold">+{t.jumlah} {t.barang_pvc.satuan}</td>
-                          <td className="py-2.5 text-slate-600 font-semibold">{t.barang_pvc.warna || "—"}</td>
+                          <td className="py-2.5 text-slate-600 font-semibold">{t.barang_pvc.warna}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -293,7 +257,7 @@ export default function Dashboard({
                     <tbody className="divide-y divide-slate-50 text-xs">
                       {recent_keluar.map((t) => (
                         <tr key={t.id}>
-                          <td className="py-2.5 font-semibold text-slate-800">{productLabel(t.barang_pvc)}</td>
+                          <td className="py-2.5 font-semibold text-slate-800">{t.barang_pvc.kategori} — {t.barang_pvc.jenis} — {t.barang_pvc.warna}</td>
                           <td className="py-2.5 text-slate-500">{t.tanggal}</td>
                           <td className="py-2.5 text-red-500 font-bold">-{t.jumlah} {t.barang_pvc.satuan}</td>
                           <td className="py-2.5 text-slate-600 font-semibold">{t.tujuan_penggunaan}</td>

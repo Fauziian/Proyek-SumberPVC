@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Absensi;
 use App\Models\Karyawan;
 use App\Models\KomponenGaji;
+use App\Services\AttendanceExceptionService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -17,7 +19,7 @@ class AbsensiController extends Controller
     /**
      * Tampilkan daftar kehadiran karyawan.
      */
-    public function index(Request $request): Response
+    public function index(Request $request, AttendanceExceptionService $absence): Response
     {
         $tanggalStr = $request->input('tanggal', now('Asia/Jakarta')->toDateString());
         try {
@@ -34,6 +36,8 @@ class AbsensiController extends Controller
             ->get()
             ->keyBy('id_karyawan');
 
+        $exceptions = $absence->forDate($tanggal->toDateString());
+
         // Satukan data untuk dikirim ke frontend
         $rows = [];
         foreach ($karyawanList as $k) {
@@ -42,6 +46,7 @@ class AbsensiController extends Controller
                 'id_karyawan' => $k->id,
                 'nama' => $k->nama,
                 'jabatan' => $k->jabatan,
+                'ketidakhadiran' => $exceptions->get($k->id),
                 'absensi' => $abs ? [
                     'id' => $abs->id,
                     'jam_masuk' => substr($abs->jam_masuk, 0, 5),
@@ -64,7 +69,7 @@ class AbsensiController extends Controller
         $lemburCount = count(array_filter($rows, fn ($r) => $r['absensi'] && $r['absensi']['status_kehadiran'] === 'Lembur'));
         $totalJamLembur = array_sum(array_map(fn ($r) => $r['absensi']['jam_lembur'] ?? 0, $rows));
         $setengahHariCount = count(array_filter($rows, fn ($r) => $r['absensi'] && $r['absensi']['status_kehadiran'] === 'Setengah Hari' && $r['absensi']['sudah_pulang']));
-        $belumMasuk = max(0, $totalActive - $sudahMasuk);
+        $belumMasuk = max(0, $totalActive - $sudahMasuk - $exceptions->whereIn('id_karyawan', $karyawanList->modelKeys())->count());
 
         $stats = [
             'total' => $totalActive,
@@ -74,6 +79,10 @@ class AbsensiController extends Controller
             'lembur' => $totalJamLembur,
             'setengah_hari' => $setengahHariCount,
             'absen' => $belumMasuk,
+            'izin' => collect($rows)->where('ketidakhadiran.jenis', 'izin')->where('ketidakhadiran.status', 'terverifikasi')->count(),
+            'sakit' => collect($rows)->where('ketidakhadiran.jenis', 'sakit')->where('ketidakhadiran.status', 'terverifikasi')->count(),
+            'tanpa_keterangan' => collect($rows)->where('ketidakhadiran.jenis', 'tanpa_keterangan')->where('ketidakhadiran.status', 'terverifikasi')->count(),
+            'menunggu' => collect($rows)->where('ketidakhadiran.status', 'menunggu')->count(),
         ];
 
         return Inertia::render('Attendance/Index', [
@@ -85,7 +94,7 @@ class AbsensiController extends Controller
     }
 
     /** Catat waktu masuk sekarang; waktu pulang dipilih kemudian oleh HR. */
-    public function checkIn(Request $request): RedirectResponse
+    public function checkIn(Request $request, AttendanceExceptionService $absence): RedirectResponse
     {
         $validated = $request->validate([
             'id_karyawan' => ['required', 'exists:karyawan,id'],
@@ -93,7 +102,12 @@ class AbsensiController extends Controller
             'jam_masuk' => ['required', 'date_format:H:i'],
         ]);
 
-        $karyawan = Karyawan::find($validated['id_karyawan']);
+        return DB::transaction(fn () => $this->recordCheckIn($validated, $absence));
+    }
+
+    private function recordCheckIn(array $validated, AttendanceExceptionService $absence): RedirectResponse
+    {
+        $karyawan = Karyawan::lockForUpdate()->find($validated['id_karyawan']);
         if (!$karyawan || !$karyawan->is_active) {
             return redirect()->back()->with('error', 'Karyawan tidak aktif atau tidak ditemukan.');
         }
@@ -107,6 +121,10 @@ class AbsensiController extends Controller
 
         if ($slipFinal) {
             return redirect()->back()->with('error', "Periode {$periode} sudah difinalisasi. Data absensi tidak dapat diubah.");
+        }
+
+        if ($absence->forDate(Carbon::parse($validated['tanggal'])->toDateString())->has($karyawan->id)) {
+            return back()->with('error', 'Tanggal ini sudah memiliki catatan izin, sakit, atau tanpa keterangan. Periksa catatan tersebut sebelum mencatat masuk.');
         }
 
         $jamMasuk = $validated['jam_masuk'];
@@ -147,12 +165,14 @@ class AbsensiController extends Controller
         return redirect()->back()->with('success', $pesan);
     }
 
-    /** Selesaikan absensi dengan memilih total durasi kerja 1--15 jam. */
+    /** Selesaikan absensi dengan memilih total durasi kerja 8--15 jam. */
     public function checkOut(Request $request, Absensi $attendance): RedirectResponse
     {
         $validated = $request->validate([
-            'durasi_jam' => ['required', 'integer', 'between:1,15'],
+            'durasi_jam' => ['required', 'integer', 'between:8,15'],
             'keterangan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'durasi_jam.between' => 'Durasi kerja harus antara 8 dan 15 jam.',
         ]);
 
         $periode = $attendance->tanggal->format('Y-m');
@@ -172,7 +192,7 @@ class AbsensiController extends Controller
         $durasiJam = (int) $validated['durasi_jam'];
         $jamMasuk = Carbon::createFromFormat('Y-m-d H:i', $attendance->tanggal->format('Y-m-d') . ' ' . substr($attendance->jam_masuk, 0, 5));
         $jamPulang = $jamMasuk->copy()->addHours($durasiJam);
-        $status = $durasiJam >= 14 ? 'Lembur' : ($durasiJam < 8 ? 'Setengah Hari' : 'Penuh');
+        $status = $durasiJam >= 14 ? 'Lembur' : 'Penuh';
 
         $attendance->update([
             'jam_keluar' => $jamPulang->format('H:i'),

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\AccountRecovery;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -62,7 +64,7 @@ class UserController extends Controller
             'nama' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'unique:users,username', 'max:50', 'alpha_dash'],
             'password' => ['required', 'string', Password::defaults()],
-            'role' => ['required', 'in:admin,hr,warehouse'],
+            'role' => ['required', 'in:admin,hr,warehouse,warehouse_head,leadership'],
             'is_active' => ['required', 'boolean'],
         ]);
 
@@ -88,7 +90,7 @@ class UserController extends Controller
                 'alpha_dash', 
                 Rule::unique('users', 'username')->ignore($user->id)
             ],
-            'role' => ['required', 'in:admin,hr,warehouse'],
+            'role' => ['required', 'in:admin,hr,warehouse,warehouse_head,leadership'],
             'is_active' => ['required', 'boolean'],
         ]);
 
@@ -116,6 +118,12 @@ class UserController extends Controller
     /**
      * Reset password user.
      */
+    public function issueRecoveryCode(Request $request, User $user, AccountRecovery $recovery): JsonResponse
+    {
+        return response()->json($recovery->issue($user, $request->user()))
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function resetPassword(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([

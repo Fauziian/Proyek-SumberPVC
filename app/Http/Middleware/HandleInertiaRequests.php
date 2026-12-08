@@ -39,25 +39,35 @@ class HandleInertiaRequests extends Middleware
             // Data autentikasi user yang sedang login
             'auth' => [
                 'user' => $user ? [
-                    'id' => $user->id,
-                    'nama' => $user->nama,
+                    'id'       => $user->id,
+                    'nama'     => $user->nama,
                     'username' => $user->username,
-                    'role' => $user->getRoleNames()->first() ?? $user->role,
-                    'roles' => $user->getRoleNames()->values()->all(),
-                    'is_active' => $user->is_active,
+                    'role'     => $user->role,
+                    'is_active'=> $user->is_active,
                 ] : null,
             ],
 
-            // TASK-022 — Jumlah notifikasi stok kritis yang belum dibaca (badge menu Gudang)
-            'unread_notifications_count' => fn () => $user && $user->hasRole('warehouse')
-                ? NotifikasiStok::where('is_read', false)->count()
-                : 0,
+            // Jumlah notifikasi stok yang belum dibaca (untuk badge di topbar dan sidebar)
+            'unread_notifications_count' => function () use ($user) {
+                static $count = null;
+                if ($count === null) {
+                    $count = $user ? NotifikasiStok::where('is_read', false)->count() : 0;
+                }
+                return $count;
+            },
+            'notifikasi_stok_count' => function () use ($user) {
+                static $count = null;
+                if ($count === null) {
+                    $count = $user ? NotifikasiStok::where('is_read', false)->count() : 0;
+                }
+                return $count;
+            },
 
             // Flash messages untuk toast notification
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
-                'error' => fn () => $request->session()->get('error'),
-                'info' => fn () => $request->session()->get('info'),
+                'error'   => fn () => $request->session()->get('error'),
+                'info'    => fn () => $request->session()->get('info'),
             ],
         ];
     }

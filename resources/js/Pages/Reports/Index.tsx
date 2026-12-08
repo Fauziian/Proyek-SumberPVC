@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import SumberPvcLayout from "@/Layouts/SumberPvcLayout";
 import { Head } from "@inertiajs/react";
 import { FileText, Printer, Download, Calendar } from "lucide-react";
-import { monthWib } from "@/lib/format";
 
 interface ReportsProps {
   periodes: string[];
@@ -10,9 +9,14 @@ interface ReportsProps {
 }
 
 export default function Index({ periodes, role }: ReportsProps) {
-  const [selectedBulan, setSelectedBulan] = useState(monthWib);
+  const getLocalMonth = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 7);
+  };
+
+  const [selectedBulan, setSelectedBulan] = useState(getLocalMonth);
   const [selectedPeriodePayroll, setSelectedPeriodePayroll] = useState(() => {
-    return periodes[0] || monthWib();
+    return periodes[0] || getLocalMonth();
   });
 
   return (
@@ -107,8 +111,8 @@ export default function Index({ periodes, role }: ReportsProps) {
           </div>
         )}
 
-        {/* MUTASI STOK (EXCEL): khusus Admin. Staf gudang memakai menu Laporan Mingguan/Bulanan. */}
-        {role === "admin" && (
+        {/* MODUL GUDANG: MUTASI STOK PRODUK JADI PVC (EXCEL) */}
+        {(role === "warehouse" || role === "admin") && (
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-sm">
@@ -137,7 +141,7 @@ export default function Index({ periodes, role }: ReportsProps) {
               </div>
 
               <a
-                href={route("admin.reports.stock.excel", { bulan: selectedBulan })}
+                href={route(role === "admin" ? "admin.reports.stock.excel" : "reports.stock.excel", { bulan: selectedBulan })}
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-lg shadow-indigo-500/10 transition-all text-center"
               >
                 <Download size={13} />

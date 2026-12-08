@@ -2,107 +2,68 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Services\LoginProtection;
 use Illuminate\Auth\Events\Lockout;
-use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 
-/**
- * LoginRequest
- *
- * Dimodifikasi dari default Breeze:
- * - Menggunakan 'username' sebagai identifier login (bukan 'email')
- * - Sesuai tabel PENGGUNA yang tidak memiliki kolom email
- * - Memeriksa status is_active agar akun nonaktif tidak bisa login
- */
 class LoginRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string'],
-            'password' => ['required', 'string'],
+            'username' => ['required', 'string', 'max:255'],
+            'password' => ['required', 'string', 'max:1024'],
+            'captcha_id' => ['nullable', 'uuid'],
+            'captcha' => ['nullable', 'string', 'max:12'],
         ];
     }
 
-    /**
-     * Attempt to authenticate the request's credentials.
-     * Menggunakan 'username' sebagai credential identifier.
-     *
-     * @throws ValidationException
-     */
-    public function authenticate(): void
+    public function authenticate(LoginProtection $protection): void
     {
-        $this->ensureIsNotRateLimited();
+        $username = trim($this->input('username'));
+        $this->session()->put('login_guard_username', $username);
+        $scope = $protection->scope($username, $this);
 
-        if (! Auth::attempt($this->only('username', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+        try {
+            Cache::lock($scope.':lock', 10)->block(3, function () use ($protection, $scope, $username) {
+                $state = $protection->state($scope);
+                if ($state['waitSeconds'] > 0) {
+                    event(new Lockout($this));
+                    throw ValidationException::withMessages([
+                        'username' => 'Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.',
+                    ]);
+                }
 
-            throw ValidationException::withMessages([
-                'username' => 'Username atau kata sandi tidak valid.',
-            ]);
+                if ($state['requiresCaptcha'] && !$protection->verifyCaptcha($this, $scope)) {
+                    throw ValidationException::withMessages([
+                        'captcha' => 'Kode CAPTCHA salah atau kedaluwarsa. Masukkan kode yang baru.',
+                    ]);
+                }
+
+                if (!Auth::attempt([
+                    'username' => $username, 'password' => $this->input('password'), 'is_active' => true,
+                ], $this->boolean('remember'))) {
+                    $protection->fail($scope);
+                    throw ValidationException::withMessages([
+                        'username' => 'Username atau kata sandi salah.',
+                    ]);
+                }
+
+                Auth::user()->update(['last_login_at' => now()]);
+                $protection->clear($scope);
+                $this->session()->forget('login_guard_username');
+            });
+        } catch (LockTimeoutException) {
+            throw ValidationException::withMessages(['username' => 'Percobaan lain sedang diproses. Coba lagi sebentar.']);
         }
-
-        // Cek apakah akun masih aktif setelah berhasil autentikasi
-        if (! Auth::user()->is_active) {
-            Auth::logout();
-            RateLimiter::hit($this->throttleKey());
-
-            throw ValidationException::withMessages([
-                'username' => 'Akun Anda telah dinonaktifkan. Hubungi Administrator.',
-            ]);
-        }
-
-        // Update waktu login terakhir
-        Auth::user()->update(['last_login_at' => now()]);
-
-        RateLimiter::clear($this->throttleKey());
-    }
-
-    /**
-     * Ensure the login request is not rate limited.
-     *
-     * @throws ValidationException
-     */
-    public function ensureIsNotRateLimited(): void
-    {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
-            return;
-        }
-
-        event(new Lockout($this));
-
-        $seconds = RateLimiter::availableIn($this->throttleKey());
-
-        throw ValidationException::withMessages([
-            'username' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
-        ]);
-    }
-
-    /**
-     * Get the rate limiting throttle key for the request.
-     */
-    public function throttleKey(): string
-    {
-        return Str::transliterate(Str::lower($this->string('username')).'|'.$this->ip());
     }
 }
