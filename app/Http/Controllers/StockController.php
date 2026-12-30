@@ -76,14 +76,10 @@ class StockController extends Controller
             });
         }
 
-        // Filter status stok (kosong, menipis, aman)
+        // Filter status stok (kosong, kritis, menipis, aman)
         if ($status = $request->input('status')) {
-            if ($status === 'kosong') {
-                $query->where('stok_saat_ini', 0);
-            } elseif ($status === 'menipis') {
-                $query->where('stok_saat_ini', '>', 0)->whereColumn('stok_saat_ini', '<=', 'stok_minimum');
-            } elseif ($status === 'aman') {
-                $query->whereColumn('stok_saat_ini', '>', 'stok_minimum');
+            if (in_array($status, ['kosong', 'kritis', 'menipis', 'aman'], true)) {
+                $query->statusStok($status);
             }
         }
 

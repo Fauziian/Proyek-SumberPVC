@@ -15,6 +15,9 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    // Disk khusus penyimpanan foto bukti gudang, tanda tangan pengesahan, dan bukti absensi (RISK-06).
+    'evidence_disk' => env('EVIDENCE_FILESYSTEM_DISK', env('FILESYSTEM_DISK', 'local')),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

@@ -61,7 +61,7 @@ class StockApprovalService
                 'foto_bukti' => $path,
             ]);
         } catch (Throwable $exception) {
-            Storage::disk('local')->delete($path);
+            Storage::disk(config('filesystems.evidence_disk', 'local'))->delete($path);
             throw $exception;
         }
     }
@@ -113,7 +113,7 @@ class StockApprovalService
             });
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('local')->delete($path);
+                Storage::disk(config('filesystems.evidence_disk', 'local'))->delete($path);
             }
             throw $exception;
         }
@@ -137,7 +137,7 @@ class StockApprovalService
                 ]);
             });
         } catch (Throwable $exception) {
-            Storage::disk('local')->delete($path);
+            Storage::disk(config('filesystems.evidence_disk', 'local'))->delete($path);
             throw $exception;
         }
     }
@@ -182,7 +182,8 @@ class StockApprovalService
 
     private function storePhoto(UploadedFile $photo): string
     {
-        $path = $photo->store('pengesahan-stok', 'local');
+        $diskName = config('filesystems.evidence_disk', 'local');
+        $path = $photo->store('pengesahan-stok', $diskName);
         if (!$path) {
             throw ValidationException::withMessages(['foto' => 'Foto tidak berhasil disimpan. Coba unggah ulang.']);
         }
