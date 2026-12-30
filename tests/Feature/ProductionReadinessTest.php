@@ -127,7 +127,10 @@ class ProductionReadinessTest extends TestCase
 
     public function test_vercel_runs_near_the_database_and_ships_its_ca_certificate(): void
     {
-        $this->assertSame(['sin1'], json_decode(file_get_contents(base_path('vercel.json')), true)['regions']);
+        $vercel = json_decode(file_get_contents(base_path('vercel.json')), true);
+        $this->assertSame(['sin1'], $vercel['regions']);
+        // vercel-php 0.9.0 belum mendukung Fluid compute: setiap request gagal 500 (vercel-community/php#650).
+        $this->assertFalse($vercel['fluid']);
         $certificate = openssl_x509_parse(file_get_contents(database_path('certs/isrg-root-x1.pem')));
         $this->assertSame('ISRG Root X1', $certificate['subject']['CN']);
         $this->assertStringContainsString('/database/certs/isrg-root-x1.pem', file_get_contents(base_path('api/index.php')));
