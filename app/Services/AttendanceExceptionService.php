@@ -99,7 +99,7 @@ class AttendanceExceptionService
             });
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('local')->delete($path);
+                Storage::disk(config('filesystems.evidence_disk', 'local'))->delete($path);
             }
             throw $exception;
         }
@@ -153,7 +153,7 @@ class AttendanceExceptionService
             });
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('local')->delete($path);
+                Storage::disk(config('filesystems.evidence_disk', 'local'))->delete($path);
             }
             throw $exception;
         }

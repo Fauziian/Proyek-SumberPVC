@@ -17,7 +17,7 @@ export default function StockEvidenceFields({ previous, onPrevious, onPhoto }: P
     <label className="block text-xs font-semibold text-slate-700">Foto bukti pendukung
       <input required type="file" accept="image/jpeg,image/png" onChange={event => onPhoto(event.target.files?.[0] ?? null)}
         className="mt-1 block w-full rounded-lg border border-slate-200 p-2 text-xs font-normal" />
-      <span className="mt-1 block font-normal text-slate-500">JPG atau PNG, maksimum 5 MB.</span>
+      <span className="mt-1 block font-normal text-slate-500">JPG atau PNG, maksimum 4 MB.</span>
     </label>
     <label className="block text-xs font-semibold text-slate-700">Nomor pengajuan asal (opsional)
       <input value={previous} onChange={event => onPrevious(event.target.value)} type="number" min={1} placeholder="Angka setelah MS-"

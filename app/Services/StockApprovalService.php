@@ -20,7 +20,7 @@ class StockApprovalService
 
     public static function photoRules(): array
     {
-        return ['required', 'file', 'mimes:jpg,jpeg,png', 'image', 'max:5120', 'dimensions:max_width=5000,max_height=5000'];
+        return ['required', 'file', 'mimes:jpg,jpeg,png', 'image', 'max:4096', 'dimensions:max_width=5000,max_height=5000'];
     }
 
     public function submit(User $user, string $type, array $data, UploadedFile $photo, ?int $previousId): PengajuanStok

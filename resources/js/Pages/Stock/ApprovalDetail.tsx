@@ -114,7 +114,7 @@ export default function ApprovalDetail({ pengajuan: item, stok, ada_foto_kepala,
           {value === "sahkan" ? "Setujui" : "Tolak"}
         </button>)}
       </div>
-      {wajib_foto_pengesahan && form.data.keputusan === "sahkan" && <label className="block text-xs font-semibold">Foto dokumen bertanda tangan (JPG/PNG, maks. 5 MB)
+      {wajib_foto_pengesahan && form.data.keputusan === "sahkan" && <label className="block text-xs font-semibold">Foto dokumen bertanda tangan (JPG/PNG, maks. 4 MB)
         <input required className="mt-1 block max-w-full text-xs" type="file" accept="image/jpeg,image/png"
           onChange={event => form.setData("foto", event.target.files?.[0] ?? null)} />
       </label>}

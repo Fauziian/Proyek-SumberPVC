@@ -125,6 +125,6 @@ class AttendanceExceptionController extends Controller
 
     private function proofRules(): array
     {
-        return ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'];
+        return ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:4096'];
     }
 }
