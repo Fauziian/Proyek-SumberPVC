@@ -64,7 +64,7 @@ export default function Exceptions(props: Props) {
           {sick && <label>Surat keterangan (opsional saat mencatat)
             <input type="file" accept="image/jpeg,image/png,application/pdf" className="mt-2 block max-w-full text-xs font-normal"
               onChange={event => form.setData("bukti", event.target.files?.[0] ?? null)} />
-            <span className="mt-2 block font-normal text-slate-500">JPG, PNG, atau PDF hingga 5 MB. Hanya HR yang dapat mengunduh.</span>
+            <span className="mt-2 block font-normal text-slate-500">JPG, PNG, atau PDF hingga 4 MB. Hanya HR yang dapat mengunduh.</span>
           </label>}
         </div>
         {Object.entries(form.errors).map(([key, error]) => <p key={key} className="text-xs text-rose-700">{error}</p>)}
