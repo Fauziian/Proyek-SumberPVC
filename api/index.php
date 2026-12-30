@@ -35,6 +35,15 @@ foreach ([
     $_SERVER[$key] = $value;
 }
 
+// TiDB Cloud wajib TLS. Pakai sertifikat CA dari project, kecuali env menunjuk ke berkas lain.
+$databaseCa = getenv('MYSQL_ATTR_SSL_CA') ?: ($_ENV['MYSQL_ATTR_SSL_CA'] ?? '');
+if ($databaseCa === '') {
+    $databaseCa = dirname(__DIR__) . '/database/certs/isrg-root-x1.pem';
+    putenv('MYSQL_ATTR_SSL_CA=' . $databaseCa);
+    $_ENV['MYSQL_ATTR_SSL_CA'] = $databaseCa;
+    $_SERVER['MYSQL_ATTR_SSL_CA'] = $databaseCa;
+}
+
 // If using SQLite file on serverless, ensure writable database copy in /tmp
 $dbConnection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? ($_SERVER['DB_CONNECTION'] ?? 'mysql'));
 if ($dbConnection === 'sqlite') {

@@ -125,6 +125,14 @@ class ProductionReadinessTest extends TestCase
         $this->assertCount(1, Storage::disk('b2')->allFiles('bukti-absensi'));
     }
 
+    public function test_vercel_runs_near_the_database_and_ships_its_ca_certificate(): void
+    {
+        $this->assertSame(['sin1'], json_decode(file_get_contents(base_path('vercel.json')), true)['regions']);
+        $certificate = openssl_x509_parse(file_get_contents(database_path('certs/isrg-root-x1.pem')));
+        $this->assertSame('ISRG Root X1', $certificate['subject']['CN']);
+        $this->assertStringContainsString('/database/certs/isrg-root-x1.pem', file_get_contents(base_path('api/index.php')));
+    }
+
     public function test_uploads_stay_below_the_vercel_request_limit(): void
     {
         $passes = fn (int $kilobytes) => Validator::make(
