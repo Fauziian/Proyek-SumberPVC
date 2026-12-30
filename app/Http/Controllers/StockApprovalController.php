@@ -120,7 +120,7 @@ class StockApprovalController extends Controller
             'serah-terima' => $pengajuan->foto_serah_terima,
             default => $pengajuan->foto_bukti,
         };
-        $disk = Storage::disk('local');
+        $disk = Storage::disk(config('filesystems.evidence_disk', 'local'));
         abort_unless($path && $disk->exists($path), 404);
 
         return $disk->response($path, null, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
@@ -137,7 +137,7 @@ class StockApprovalController extends Controller
         $path = $pengajuan->foto_pimpinan ?? $pengajuan->foto_kepala;
         $signatory = $pengajuan->foto_pimpinan || (!$final && $pengajuan->langsungKePimpinan()) ? 'Pimpinan' : 'Kepala Gudang';
         if ($final && $path) {
-            $disk = Storage::disk('local');
+            $disk = Storage::disk(config('filesystems.evidence_disk', 'local'));
             abort_unless($disk->exists($path), 404, 'Foto pengesahan tidak ditemukan.');
             $photo = 'data:'.$disk->mimeType($path).';base64,'.base64_encode($disk->get($path));
         }
