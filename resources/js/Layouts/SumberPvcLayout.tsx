@@ -77,6 +77,7 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
   const [isMobile, setIsMobile] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [showU, setShowU] = useState(false);
+  const loggingOut = useRef(false);
   const uRef = useRef<HTMLDivElement>(null);
 
   // Deteksi ukuran layar untuk mobile responsiveness
@@ -150,8 +151,11 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  // Satu permintaan saja: permintaan kedua memakai sesi yang sudah dihapus dan ditolak 419.
   const handleLogout = () => {
-    router.post(route("logout"));
+    if (loggingOut.current) return;
+    loggingOut.current = true;
+    router.post(route("logout"), {}, { onFinish: () => { loggingOut.current = false; } });
   };
 
   const navItems = navByRole[role] || [];
@@ -286,7 +290,7 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
       {/* CONTENT AREA */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden">
         {/* TOPBAR */}
-        <header className="h-14 bg-white border-b border-slate-200/80 flex items-center px-4 md:px-6 justify-between flex-shrink-0 z-10">
+        <header className="h-14 bg-white border-b border-slate-200/80 flex items-center px-4 md:px-6 justify-between flex-shrink-0 z-20">
           <div className="flex items-center gap-2">
             {isMobile && (
               <button
@@ -330,14 +334,7 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
                   <div className="py-1">
                     <button
                       type="button"
-                      onMouseDown={(e) => {
-                        e.stopPropagation();
-                        handleLogout();
-                      }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleLogout();
-                      }}
+                      onClick={handleLogout}
                       className="w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-red-50 flex items-center gap-2.5 font-semibold transition-colors cursor-pointer"
                     >
                       <LogOut size={13} strokeWidth={2} />
