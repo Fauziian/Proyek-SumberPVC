@@ -114,7 +114,7 @@ class AttendanceExceptionController extends Controller
 
     public function proof(Ketidakhadiran $ketidakhadiran): StreamedResponse
     {
-        $disk = Storage::disk('local');
+        $disk = Storage::disk(config('filesystems.evidence_disk', 'local'));
         abort_unless($ketidakhadiran->bukti && $disk->exists($ketidakhadiran->bukti), 404);
 
         return $disk->download($ketidakhadiran->bukti, 'bukti-absensi-'.$ketidakhadiran->id.'.'.pathinfo($ketidakhadiran->bukti, PATHINFO_EXTENSION), [

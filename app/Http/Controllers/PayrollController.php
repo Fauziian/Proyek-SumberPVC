@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Absensi;
 use App\Models\Karyawan;
 use Illuminate\Support\Facades\DB;
 use App\Models\KomponenGaji;
@@ -142,6 +143,18 @@ class PayrollController extends Controller
 
             if ($current->status === 'final') {
                 return back()->with('error', 'Status slip gaji sudah FINAL.');
+            }
+
+            $start = Carbon::createFromFormat('Y-m', $current->periode)->startOfMonth()->toDateString();
+            $end = Carbon::createFromFormat('Y-m', $current->periode)->endOfMonth()->toDateString();
+            $hasOpenAttendance = Absensi::where('id_karyawan', $current->id_karyawan)
+                ->where('sudah_pulang', false)
+                ->whereDate('tanggal', '>=', $start)
+                ->whereDate('tanggal', '<=', $end)
+                ->exists();
+
+            if ($hasOpenAttendance) {
+                return back()->with('error', "Slip gaji periode {$current->periode} belum dapat difinalisasi karena masih ada absensi berstatus Masuk (belum Pulang).");
             }
 
             $current->update(['status' => 'final']);
