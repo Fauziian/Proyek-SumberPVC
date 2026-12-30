@@ -467,6 +467,9 @@ class StockController extends Controller
 
     public function exportStockReportPdf(Request $request)
     {
+        // Ratusan varian dalam satu periode melewati batas bawaan PHP 128 MB saat PDF disusun.
+        ini_set('memory_limit', '512M');
+
         $data = $this->stockReportData($request);
         return Pdf::loadView('pdf.stock-report', $data)
             ->setPaper('a4', 'landscape')

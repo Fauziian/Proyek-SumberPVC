@@ -125,6 +125,18 @@ class ProductionReadinessTest extends TestCase
         $this->assertCount(1, Storage::disk('b2')->allFiles('bukti-absensi'));
     }
 
+    public function test_stock_report_pdf_handles_the_full_demo_catalog(): void
+    {
+        $this->setPasswords();
+        $this->seed([ProductionAccountSeeder::class, ProductionDemoSeeder::class]);
+
+        $response = $this->actingAs(User::where('role', 'leadership')->firstOrFail())
+            ->get(route('stock.report.pdf', ['type' => 'monthly']));
+
+        $response->assertOk()->assertHeader('content-type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+    }
+
     public function test_vercel_runs_near_the_database_and_ships_its_ca_certificate(): void
     {
         $vercel = json_decode(file_get_contents(base_path('vercel.json')), true);
