@@ -117,11 +117,11 @@ class WarehouseStockTest extends TestCase
         $this->assertSame(4, $size39->fresh()->stok_saat_ini);
         $this->assertSame(2, $size40->fresh()->stok_saat_ini);
         $this->assertDatabaseHas('penyesuaian_stok', ['id_barang' => $size40->id, 'jumlah' => -1]);
-        $this->get(route('stock.available', ['ukuran' => 40, 'status' => 'menipis']))
+        $this->get(route('stock.available', ['ukuran' => 40, 'status' => 'kritis']))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->has('items.data', 1)
                 ->where('items.data.0.id', $size40->id)
-                ->where('items.data.0.status_stok', 'menipis'));
+                ->where('items.data.0.status_stok', 'kritis'));
         $this->get(route('stock.weekly-report'))->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('totals.penyesuaian', -1)->where('totals.selisih', -4));
     }

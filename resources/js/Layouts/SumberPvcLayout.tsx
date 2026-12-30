@@ -56,7 +56,7 @@ const navByRole: Record<Role, NavItem[]> = {
 const roleLabels: Record<Role, string> = {
   admin: "Administrator",
   hr: "HR / Keuangan",
-  warehouse: "Kepala Staf Gudang",
+  warehouse: "Staf Gudang",
   warehouse_head: "Kepala Gudang",
   leadership: "Pimpinan",
 };
@@ -107,6 +107,37 @@ export default function SumberPvcLayout({ children }: { children: React.ReactNod
       toast.error(flash.error);
     }
   }, [flash]);
+
+  // BUG-001: Sinkronisasi pergantian akun/peran antar-tab pada peramban yang sama
+  useEffect(() => {
+    if (typeof window === "undefined" || !user?.id) {
+      return;
+    }
+    const key = "sumber_pvc_active_session";
+    const currentSignature = `${user.id}:${user.role}`;
+    localStorage.setItem(key, currentSignature);
+
+    const syncIfChanged = (incoming?: string | null) => {
+      if (incoming && incoming !== currentSignature) {
+        toast.info("Sesi pengguna berubah di tab lain. Menyinkronkan halaman...");
+        window.location.assign(route("dashboard"));
+      }
+    };
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === key) {
+        syncIfChanged(event.newValue);
+      }
+    };
+    const onFocus = () => syncIfChanged(localStorage.getItem(key));
+
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [user?.id, user?.role]);
 
   // Handle klik di luar user dropdown
   useEffect(() => {

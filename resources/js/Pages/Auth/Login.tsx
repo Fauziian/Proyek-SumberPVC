@@ -184,7 +184,7 @@ export default function Login({ status, guard, showDemoAccounts, canResetPasswor
             <section aria-labelledby="demo-accounts-heading" className="rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-xs text-slate-300">
               <h3 id="demo-accounts-heading" className="text-sm font-semibold text-slate-100">Akun demo</h3>
               <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2">
-                {[["Administrator", "admin"], ["HR / Keuangan", "hr"], ["Kepala Staf Gudang", "warehouse"], ["Pimpinan", "leader"]].map(([role, username]) =>
+                {[["Administrator", "admin"], ["HR / Keuangan", "hr"], ["Staf Gudang", "warehouse"], ["Pimpinan", "leader"]].map(([role, username]) =>
                   <div className="contents" key={username}>
                     <dt>{role}</dt>
                     <dd className="font-mono font-semibold text-blue-300">{username}</dd>

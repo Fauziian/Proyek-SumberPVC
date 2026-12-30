@@ -164,7 +164,7 @@ export default function Index({ users, filters }: IndexProps) {
   const roleLabels: Record<string, string> = {
     admin: "Administrator",
     hr: "HR / Keuangan",
-    warehouse: "Kepala Staf Gudang",
+    warehouse: "Staf Gudang",
     warehouse_head: "Kepala Gudang",
     leadership: "Pimpinan",
   };
@@ -210,7 +210,7 @@ export default function Index({ users, filters }: IndexProps) {
             <option value="">Semua Hak Akses (Role)</option>
             <option value="admin">Administrator</option>
             <option value="hr">HR / Keuangan</option>
-            <option value="warehouse">Kepala Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
+            <option value="warehouse">Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
           </select>
 
           <select
@@ -407,7 +407,7 @@ export default function Index({ users, filters }: IndexProps) {
                 >
                   <option value="admin">Administrator</option>
                   <option value="hr">HR / Keuangan</option>
-                  <option value="warehouse">Kepala Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
+                  <option value="warehouse">Staf Gudang</option><option value="warehouse_head">Kepala Gudang</option><option value="leadership">Pimpinan</option>
                 </select>
                 {editingUser?.id === currentUser.id && (
                   <span className="text-[9px] text-slate-400 italic">Anda tidak dapat mengubah role Anda sendiri.</span>

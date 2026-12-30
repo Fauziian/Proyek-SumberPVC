@@ -8,7 +8,7 @@ import { variantDetail, StockProduct } from "@/Components/ProductVariantFields";
 
 type Product = StockProduct & {
   satuan: string;
-  stok_saat_ini: number; stok_minimum: number; status_stok: "aman" | "menipis" | "kosong";
+  stok_saat_ini: number; stok_minimum: number; status_stok: "aman" | "menipis" | "kritis" | "kosong";
 };
 
 type Props = {
@@ -28,6 +28,7 @@ type Adjustment = {
 const statusStyle = {
   aman: "bg-green-50 text-green-700 border-green-200",
   menipis: "bg-amber-50 text-amber-700 border-amber-200",
+  kritis: "bg-orange-50 text-orange-700 border-orange-200",
   kosong: "bg-red-50 text-red-700 border-red-200",
 };
 
@@ -54,7 +55,7 @@ export default function Available({ items, filters, jenis_tali_jepit, ukuran_lis
     setSelected(item);
   }
 
-  const statusLabel = { aman: "Tersedia", menipis: "Menipis", kosong: "Habis" };
+  const statusLabel = { aman: "Tersedia", menipis: "Menipis", kritis: "Kritis", kosong: "Habis" };
 
   return <SumberPvcLayout>
     <Head title="Stok Barang Tersedia" />
@@ -80,7 +81,7 @@ export default function Available({ items, filters, jenis_tali_jepit, ukuran_lis
             <option value="">Semua ukuran</option>{ukuran_list.map(size => <option key={size} value={size}>{size}</option>)}
           </select>
           <select value={status} onChange={event => { setStatus(event.target.value); applyFilter(event.target.value); }} className="rounded-lg border-slate-200 py-2 text-xs sm:w-48">
-          <option value="">Semua status stok</option><option value="aman">Tersedia</option><option value="menipis">Stok menipis</option><option value="kosong">Habis</option>
+          <option value="">Semua status stok</option><option value="aman">Tersedia</option><option value="menipis">Stok menipis</option><option value="kritis">Stok kritis</option><option value="kosong">Habis</option>
           </select>
         </div>
       </div>

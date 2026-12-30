@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -49,8 +50,10 @@ class BarangPvc extends Model
 
     // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+    public const THRESHOLD_MENIPIS_MULTIPLIER = 1.3;
+
     /**
-     * Bedakan stok habis, stok di bawah/pada batas minimum, dan stok tersedia.
+     * Bedakan stok kosong, kritis (<= minimum), menipis (> minimum s.d. 1.3x minimum), dan aman.
      */
     public function getStatusStokAttribute(): string
     {
@@ -58,9 +61,28 @@ class BarangPvc extends Model
             return 'kosong';
         }
         if ($this->stok_saat_ini <= $this->stok_minimum) {
+            return 'kritis';
+        }
+        if ($this->stok_saat_ini <= ($this->stok_minimum * self::THRESHOLD_MENIPIS_MULTIPLIER)) {
             return 'menipis';
         }
         return 'aman';
+    }
+
+    /**
+     * Filter produk berdasarkan status stok dengan aturan seragam untuk daftar stok & dashboard.
+     */
+    public function scopeStatusStok(Builder $query, string $status): Builder
+    {
+        $menipis = 'stok_minimum * ' . self::THRESHOLD_MENIPIS_MULTIPLIER;
+
+        return match ($status) {
+            'kosong'  => $query->where('stok_saat_ini', 0),
+            'kritis'  => $query->where('stok_saat_ini', '>', 0)->whereColumn('stok_saat_ini', '<=', 'stok_minimum'),
+            'menipis' => $query->whereColumn('stok_saat_ini', '>', 'stok_minimum')->whereRaw("stok_saat_ini <= ({$menipis})"),
+            'aman'    => $query->whereRaw("stok_saat_ini > ({$menipis})"),
+            default   => $query,
+        };
     }
 
     public function scopeAktif(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder

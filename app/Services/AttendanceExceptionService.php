@@ -246,7 +246,8 @@ class AttendanceExceptionService
 
     private function storeFile(UploadedFile $file): string
     {
-        $path = $file->store('bukti-absensi', 'local');
+        $diskName = config('filesystems.evidence_disk', 'local');
+        $path = $file->store('bukti-absensi', $diskName);
         if (!$path) {
             $this->invalid('bukti', 'Bukti gagal disimpan.');
         }
