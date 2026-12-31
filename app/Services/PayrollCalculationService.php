@@ -19,7 +19,7 @@ class PayrollCalculationService
      */
     public function calculate(Karyawan $karyawan, string $periode): array
     {
-        $periodEnd = \Carbon\Carbon::createFromFormat('Y-m', $periode)->endOfMonth();
+        $periodEnd = \Carbon\Carbon::createFromFormat('!Y-m', $periode)->endOfMonth();
         $setting = SettingGaji::untukPeriode($periode);
         $kategoriMasaKerja = $karyawan->tanggal_masuk
             ? $karyawan->kategoriPadaTanggal($periodEnd)
@@ -28,8 +28,8 @@ class PayrollCalculationService
             ? $setting->tarif_per_jam_kategori_b
             : $setting->tarif_per_jam_kategori_a;
 
-        $start = \Carbon\Carbon::createFromFormat('Y-m', $periode)->startOfMonth()->toDateString();
-        $end = \Carbon\Carbon::createFromFormat('Y-m', $periode)->endOfMonth()->toDateString();
+        $start = \Carbon\Carbon::createFromFormat('!Y-m', $periode)->startOfMonth()->toDateString();
+        $end = \Carbon\Carbon::createFromFormat('!Y-m', $periode)->endOfMonth()->toDateString();
 
         $absensiList = Absensi::where('id_karyawan', $karyawan->id)
             ->whereDate('tanggal', '>=', $start)

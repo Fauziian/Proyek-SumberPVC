@@ -9,8 +9,10 @@ use App\Models\KomponenGaji;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class BugFixesRegressionTest extends TestCase
@@ -159,5 +161,101 @@ class BugFixesRegressionTest extends TestCase
 
         $files = Storage::disk('s3')->allFiles('pengesahan-stok');
         $this->assertCount(1, $files);
+    }
+
+    /** Tanggal 31 tidak boleh menggeser periode bulan yang lebih pendek ke bulan berikutnya. */
+    public static function tanggalProses(): array
+    {
+        return [
+            'November diproses tanggal 30' => ['2026-12-30 09:00', '2026-11'],
+            'November diproses tanggal 31' => ['2026-12-31 09:00', '2026-11'],
+            'Februari diproses tanggal 29' => ['2027-03-29 09:00', '2027-02'],
+        ];
+    }
+
+    #[DataProvider('tanggalProses')]
+    public function test_bug_005_payroll_uses_tenure_rate_and_correct_month_on_any_day(string $sekarang, string $periode): void
+    {
+        $this->travelTo(Carbon::parse($sekarang));
+        $hr = User::factory()->create(['role' => 'hr']);
+        $karyawan = $this->karyawanDenganAbsensi('2020-01-01', $periode.'-10', true);
+
+        $this->actingAs($hr)
+            ->post(route('payroll.calculate'), ['periode' => $periode])
+            ->assertSessionHas('success');
+
+        $slip = KomponenGaji::where('id_karyawan', $karyawan->id)->where('periode', $periode)->firstOrFail();
+        $this->assertEquals(17_000, $slip->tarif_per_jam);
+        $this->assertEquals(136_000, $slip->total_gaji);
+    }
+
+    #[DataProvider('tanggalProses')]
+    public function test_bug_006_finalize_is_rejected_for_open_attendance_on_any_day(string $sekarang, string $periode): void
+    {
+        $this->travelTo(Carbon::parse($sekarang));
+        $hr = User::factory()->create(['role' => 'hr']);
+        $karyawan = $this->karyawanDenganAbsensi('2024-01-01', $periode.'-10', false);
+        $slip = KomponenGaji::create([
+            'id_karyawan' => $karyawan->id,
+            'periode' => $periode,
+            'gaji_pokok' => 0,
+            'tunjangan' => 0,
+            'potongan' => 0,
+            'insentif_lembur' => 0,
+            'total_gaji' => 0,
+            'status' => 'draft',
+        ]);
+
+        $this->actingAs($hr)
+            ->put(route('payroll.finalize', $slip))
+            ->assertSessionHas('error');
+
+        $this->assertSame('draft', $slip->fresh()->status);
+    }
+
+    public function test_bug_006_finalize_recalculates_draft_after_checkout(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-31 09:00'));
+        $hr = User::factory()->create(['role' => 'hr']);
+        $karyawan = $this->karyawanDenganAbsensi('2024-01-01', '2026-11-10', false);
+
+        $this->actingAs($hr)->post(route('payroll.calculate'), ['periode' => '2026-11']);
+        $slip = KomponenGaji::where('id_karyawan', $karyawan->id)->firstOrFail();
+        $this->assertEquals(0, $slip->total_gaji);
+
+        $absensi = Absensi::where('id_karyawan', $karyawan->id)->firstOrFail();
+        $this->put(route('attendance.check-out', $absensi), ['durasi_jam' => 8])->assertSessionHas('success');
+        $this->put(route('payroll.finalize', $slip))->assertSessionHas('success');
+
+        $slip->refresh();
+        $this->assertSame('final', $slip->status);
+        $this->assertEquals(96_000, $slip->total_gaji);
+        $this->assertEquals(1, $slip->hari_hadir);
+        $this->assertCount(1, $slip->rincian['absensi']);
+    }
+
+    private function karyawanDenganAbsensi(string $tanggalMasuk, string $tanggal, bool $sudahPulang): Karyawan
+    {
+        $karyawan = Karyawan::create([
+            'nama' => 'Karyawan Uji',
+            'jabatan' => 'Operator',
+            'tanggal_masuk' => $tanggalMasuk,
+            'kategori_masa_kerja' => 'A',
+            'is_active' => true,
+        ]);
+
+        Absensi::create([
+            'id_karyawan' => $karyawan->id,
+            'tanggal' => $tanggal,
+            'jam_masuk' => '08:00',
+            'jam_keluar' => $sudahPulang ? '16:00' : '08:00',
+            'durasi_jam' => $sudahPulang ? 8 : 0,
+            'jam_normal' => $sudahPulang ? 8 : 0,
+            'jam_lembur' => 0,
+            'status_kehadiran' => 'Penuh',
+            'sudah_pulang' => $sudahPulang,
+        ]);
+
+        return $karyawan;
     }
 }
