@@ -74,7 +74,7 @@ class SettingGaji extends Model
      */
     public static function untukPeriode(string $periode): self
     {
-        $periodEnd = \Carbon\Carbon::createFromFormat('Y-m', $periode)->endOfMonth();
+        $periodEnd = \Carbon\Carbon::createFromFormat('!Y-m', $periode)->endOfMonth();
 
         return static::where('created_at', '<=', $periodEnd)
             ->orderByDesc('created_at')

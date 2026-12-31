@@ -79,8 +79,8 @@ class PayrollController extends Controller
         ]);
 
         $periode = $validated['periode'];
-        $start = Carbon::createFromFormat('Y-m', $periode)->startOfMonth();
-        $end = Carbon::createFromFormat('Y-m', $periode)->endOfMonth();
+        $start = Carbon::createFromFormat('!Y-m', $periode)->startOfMonth();
+        $end = Carbon::createFromFormat('!Y-m', $periode)->endOfMonth();
 
         // Ambil semua karyawan aktif atau yang memiliki absensi pada periode ini (S-06)
         $karyawans = Karyawan::where('is_active', true)
@@ -138,15 +138,15 @@ class PayrollController extends Controller
     public function finalize(KomponenGaji $payroll): RedirectResponse
     {
         return DB::transaction(function () use ($payroll) {
-            Karyawan::lockForUpdate()->findOrFail($payroll->id_karyawan);
+            $karyawan = Karyawan::lockForUpdate()->findOrFail($payroll->id_karyawan);
             $current = KomponenGaji::lockForUpdate()->findOrFail($payroll->id);
 
             if ($current->status === 'final') {
                 return back()->with('error', 'Status slip gaji sudah FINAL.');
             }
 
-            $start = Carbon::createFromFormat('Y-m', $current->periode)->startOfMonth()->toDateString();
-            $end = Carbon::createFromFormat('Y-m', $current->periode)->endOfMonth()->toDateString();
+            $start = Carbon::createFromFormat('!Y-m', $current->periode)->startOfMonth()->toDateString();
+            $end = Carbon::createFromFormat('!Y-m', $current->periode)->endOfMonth()->toDateString();
             $hasOpenAttendance = Absensi::where('id_karyawan', $current->id_karyawan)
                 ->where('sudah_pulang', false)
                 ->whereDate('tanggal', '>=', $start)
@@ -157,9 +157,17 @@ class PayrollController extends Controller
                 return back()->with('error', "Slip gaji periode {$current->periode} belum dapat difinalisasi karena masih ada absensi berstatus Masuk (belum Pulang).");
             }
 
+            // BUG-006: absensi bisa selesai setelah draf dibuat, jadi hitung ulang sebelum slip dikunci.
+            $totalDraf = (int) $current->total_gaji;
+            $current = $this->payrollService->generate($karyawan, $current->periode);
             $current->update(['status' => 'final']);
 
-            return back()->with('success', 'Status slip gaji berhasil diselesaikan (Final).');
+            $pesan = 'Status slip gaji berhasil diselesaikan (Final).';
+            if ((int) $current->total_gaji !== $totalDraf) {
+                $pesan .= ' Nominal diperbarui sesuai absensi terakhir: Rp'.number_format((int) $current->total_gaji, 0, ',', '.').'.';
+            }
+
+            return back()->with('success', $pesan);
         });
     }
 
