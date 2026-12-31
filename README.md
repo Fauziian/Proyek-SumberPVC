@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src=".github/assets/sumber-pvc-hero.svg" alt="Sumber-PVC 3D Enterprise Management System Hero Banner" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=210&section=header&text=SUMBER-PVC&fontSize=64&fontColor=FFFFFF&animation=twinkling&fontAlignY=38&desc=Sistem%20Informasi%20Administrasi%20Kepegawaian%20%26%20Gudang%20Pabrik%20PVC%20Outsole&descAlignY=62&descSize=16" width="100%" alt="Sumber-PVC Animated Banner" />
+
+<a href="https://sumberpvc.vercel.app">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=19&pause=1100&color=38BDF8&center=true&vCenter=true&width=900&lines=5+Peran+RBAC%3A+Admin+%E2%80%A2+HR+%E2%80%A2+Staf+Gudang+%E2%80%A2+Kepala+Gudang+%E2%80%A2+Pimpinan;Outsole%2C+Tali+Jepit+%26+Boloni+Gunung+(Ukuran+35%E2%80%9343+%E2%80%A2+Satuan+Kodi);Pengesahan+Stok+2+Tingkat+%2B+TTD+Digital+%2B+Backblaze+B2;Vercel+Serverless+%2B+TiDB+Cloud+MySQL+%2B+DomPDF+%2B+PhpSpreadsheet" alt="Sumber-PVC Animated Feature Highlights" />
+</a>
 
 <br/>
 
@@ -15,20 +19,21 @@
 
 <br/>
 
-<img src=".github/assets/sumber-pvc-marquee.svg" alt="Sumber-PVC Moving Feature Stream" width="100%" />
+<img src="https://skillicons.dev/icons?i=laravel,php,react,ts,tailwind,mysql,vercel,git" alt="Tech Stack Icons" />
+
+<br/><br/>
 
 <p>
-  <strong>Sistem Informasi Administrasi Kepegawaian &amp; Gudang Barang Jadi Pabrik PVC Outsole</strong><br/>
-  <em>Capstone Project — Metodologi Agile / Scrum oleh <strong>Tim Outsolers</strong></em>
+  <kbd>5 Peran Terisolasi</kbd> • <kbd>13 Model Eloquent</kbd> • <kbd>16 Tabel Domain</kbd> • <kbd>Ukuran 35–43 (Kodi)</kbd> • <kbd>TiDB + Backblaze B2</kbd>
 </p>
 
 <p>
   <a href="#-mengapa-sumber-pvc">Gambaran Pabrik</a> •
-  <a href="#-arsitektur-3d--fungsionalitas-berlapis">Arsitektur 3D</a> •
+  <a href="#-arsitektur-berlapis--stack-teknologi">Arsitektur Sistem</a> •
   <a href="#-matriks-hak-akses-5-peran-rbac">5 Peran RBAC</a> •
   <a href="#-alur-kerja--logika-bisnis-inti">Alur Bisnis</a> •
   <a href="#-panduan-instalasi--deployment">Instalasi</a> •
-  <a href="#-tim-pengembang-outsolers">Tim Outsolers</a>
+  <a href="#-tim-pengembang-tim-outsolers">Tim Outsolers</a>
 </p>
 
 </div>
@@ -43,18 +48,40 @@ Pabrik manufaktur sandal **PVC Outsole ("Sumber-PVC")** memproduksi dan mendistr
 | :--- | :--- |
 | Rekap absensi kertas & salah hitung tarif masa kerja `< 5 thn` vs `≥ 5 thn` | Presensi WIB (**8–15 jam**), pengelolaan **Ketidakhadiran (Izin/Sakit/Alpha)**, serta `PayrollCalculationService` otomatis berbasis tanggal akhir periode (`kategoriPadaTanggal`) + blokir finalisasi slip jika masih ada absensi berstatus *Masuk*. |
 | Selisih stok barang jadi & sulit melacak varian ukuran | Inventori berbasis **kodi** dan varian ukuran **35–43**, stok awal master `0` kodi (terpisah dari produksi), serta transaksi aman `DB::transaction` + `lockForUpdate` dengan 4 status (**Normal / Menipis / Kritis / Habis**). |
-| Mutasi gudang tanpa otorisasi & bukti foto mudah hilang | **Pengesahan Berjenjang 2 Tingkat** (*Staf Gudang $\rightarrow$ Kepala Gudang $\rightarrow$ Pimpinan*) dilengkapi **tanda tangan digital kanvas** serta foto bukti persisten di bucket privat **Backblaze B2** (`evidence_disk`). |
+| Mutasi gudang tanpa otorisasi & bukti foto mudah hilang | **Pengesahan Berjenjang 2 Tingkat** (*Staf Gudang → Kepala Gudang → Pimpinan*) dilengkapi **tanda tangan digital kanvas** serta foto bukti persisten di bucket privat **Backblaze B2** (`evidence_disk`). |
 | Keamanan akses lintas bagian & rekap laporan lambat | Isolasi **5 Peran RBAC** (`CheckRole` & `EnsureUserIsActive`), **Cooldown 30 detik + CAPTCHA**, kode pemulihan sandi, serta ekspor instan **Slip PDF**, **PDF Absensi**, **Laporan Harian WIB**, dan **Excel `PayrollWorkbook` 2-Sheet**. |
 
 ---
 
-## 🧊 Arsitektur 3D & Fungsionalitas Berlapis
+## 🧊 Arsitektur Berlapis & Stack Teknologi
 
-<div align="center">
-  <img src=".github/assets/sumber-pvc-3d-layers.svg" alt="Arsitektur 3D Berlapis Sumber-PVC" width="100%" />
-</div>
+```mermaid
+flowchart TB
+    subgraph L1["🖥️ LAYER 1 — PRESENTATION & 5-ROLE UI (React 18 + TypeScript + Inertia.js 2.0 + Recharts)"]
+        direction LR
+        R1["🛡️ Admin"]
+        R2["💼 HR / Keuangan"]
+        R3["📦 Staf Gudang"]
+        R4["✍️ Kepala Gudang"]
+        R5["👔 Pimpinan"]
+    end
 
-### Tech Stack Lengkap
+    subgraph L2["⚙️ LAYER 2 — LARAVEL 12 SERVERLESS ENGINE (Vercel sin1 • api/index.php)"]
+        direction LR
+        SEC["🔒 CheckRole • EnsureUserIsActive<br/>LoginProtection (30s Cooldown + CAPTCHA)"]
+        DOM["📊 PayrollCalculationService • StockApprovalService<br/>AttendanceExceptionService • StockService"]
+        EXP["📄 DomPDF (Slip/Absensi/BA PDF)<br/>PhpSpreadsheet (PayrollWorkbook 2-Sheet)"]
+    end
+
+    subgraph L3["☁️ LAYER 3 — CLOUD DATABASE & PRIVATE PERSISTENT STORAGE"]
+        direction LR
+        DB[("🗄️ TiDB Cloud MySQL (Singapore TLS)<br/>16 Tabel Domain • 28 Migrasi • 13 Model")]
+        B2[("🪣 Backblaze B2 Private Bucket (disk: b2)<br/>Foto Bukti Gudang, Surat Sakit & TTD Digital")]
+    end
+
+    L1 ==> L2
+    L2 ==> L3
+```
 
 | Lapisan | Teknologi & Versi | Peran Utama |
 | :--- | :--- | :--- |
@@ -158,7 +185,7 @@ sequenceDiagram
    ```
 
 4. **Migrasi Database & Seeding Akun**:
-   - Untuk **5 peran lengkap** (disarankan, isi `SEED_*_PASSWORD` min. 12 karakter di `.env` terlebih dahulu):
+   - Untuk **5 peran lengkap** (isi `SEED_*_PASSWORD` min. 12 karakter di `.env` terlebih dahulu):
      ```bash
      php artisan migrate
      php artisan db:seed --class=ProductionAccountSeeder
@@ -219,5 +246,9 @@ Cakupan suite pengujian meliputi autentikasi & cooldown/CAPTCHA (`Authentication
 | **QA / Tester & Programmer** | Ahmad Faiz Zaenuddin | `235008185` |
 
 <div align="center">
-  <sub>© 2026 Tim Outsolers — Capstone Project Sistem Informasi Pabrik PVC Outsole "Sumber-PVC" • Live di <a href="https://sumberpvc.vercel.app">sumberpvc.vercel.app</a></sub>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=110&section=footer" width="100%" alt="Sumber-PVC Footer" />
+
+<sub>© 2026 Tim Outsolers — Capstone Project Sistem Informasi Pabrik PVC Outsole "Sumber-PVC" • Live di <a href="https://sumberpvc.vercel.app">sumberpvc.vercel.app</a></sub>
+
 </div>
