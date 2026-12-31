@@ -11,6 +11,7 @@ use App\Models\KomponenGaji;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -139,7 +140,7 @@ class DashboardChartTest extends TestCase
         ]);
         KomponenGaji::create([
             'id_karyawan' => $karyawan->id,
-            'periode' => now()->subMonth()->format('Y-m'),
+            'periode' => now()->subMonthNoOverflow()->format('Y-m'),
             'gaji_pokok' => 500_000,
             'tunjangan' => 0,
             'potongan' => 0,
@@ -152,6 +153,44 @@ class DashboardChartTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->where('stats.total_gaji_bulan_ini', 0)
+            );
+    }
+
+    public static function tanggalKartuGaji(): array
+    {
+        return [
+            'tanggal 31 Desember' => ['2026-12-31', '2026-11'],
+            'tanggal 29 Maret' => ['2026-03-29', '2026-02'],
+            'pertengahan bulan' => ['2026-12-15', '2026-11'],
+            'awal tahun' => ['2027-01-31', '2026-12'],
+        ];
+    }
+
+    #[DataProvider('tanggalKartuGaji')]
+    public function test_hr_dashboard_shows_previous_month_payroll_on_any_date(string $hariIni, string $bulanLalu): void
+    {
+        $this->travelTo($hariIni.' 09:00:00');
+        $karyawan = Karyawan::create([
+            'nama' => 'Budi',
+            'jabatan' => 'Operator',
+            'tanggal_masuk' => '2024-01-01',
+            'kategori_masa_kerja' => 'A',
+            'is_active' => true,
+        ]);
+        foreach ([$bulanLalu => 500_000, substr($hariIni, 0, 7) => 900_000] as $periode => $total) {
+            KomponenGaji::create([
+                'id_karyawan' => $karyawan->id,
+                'periode' => $periode,
+                'gaji_pokok' => $total,
+                'total_gaji' => $total,
+                'status' => 'final',
+            ]);
+        }
+
+        $this->actingAs($this->user('hr'))->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('stats.total_payroll_bulan_lalu', 500_000)
             );
     }
 }

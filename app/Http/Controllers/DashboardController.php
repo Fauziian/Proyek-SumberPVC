@@ -61,7 +61,7 @@ class DashboardController extends Controller
                     ->where('status_kehadiran', 'Setengah Hari')
                     ->where('sudah_pulang', true)
                     ->count(),
-                'total_payroll_bulan_lalu' => KomponenGaji::where('periode', Carbon::now()->subMonth()->format('Y-m'))
+                'total_payroll_bulan_lalu' => KomponenGaji::where('periode', Carbon::now()->subMonthNoOverflow()->format('Y-m'))
                     ->sum('total_gaji'),
             ];
 
