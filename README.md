@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=210&section=header&text=SUMBER-PVC&fontSize=64&fontColor=FFFFFF&animation=twinkling&fontAlignY=38&desc=Sistem%20Informasi%20Administrasi%20Kepegawaian%20%26%20Gudang%20Pabrik%20PVC%20Outsole&descAlignY=62&descSize=16" width="100%" alt="Sumber-PVC Animated Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=210&section=header&text=SUMBER-PVC&fontSize=64&fontColor=FFFFFF&animation=twinkling&fontAlignY=38&desc=Sistem%20Informasi%20Administrasi%20Kepegawaian%20dan%20Gudang%20Pabrik%20PVC%20Outsole&descAlignY=62&descSize=16" width="100%" alt="Sumber-PVC Animated Banner" />
 
 <a href="https://sumberpvc.vercel.app">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=19&pause=1100&color=38BDF8&center=true&vCenter=true&width=900&lines=5+Peran+RBAC%3A+Admin+%E2%80%A2+HR+%E2%80%A2+Staf+Gudang+%E2%80%A2+Kepala+Gudang+%E2%80%A2+Pimpinan;Outsole%2C+Tali+Jepit+%26+Boloni+Gunung+(Ukuran+35%E2%80%9343+%E2%80%A2+Satuan+Kodi);Pengesahan+Stok+2+Tingkat+%2B+TTD+Digital+%2B+Backblaze+B2;Vercel+Serverless+%2B+TiDB+Cloud+MySQL+%2B+DomPDF+%2B+PhpSpreadsheet" alt="Sumber-PVC Animated Feature Highlights" />
